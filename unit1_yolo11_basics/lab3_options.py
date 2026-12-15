@@ -1,6 +1,6 @@
 """
-[1.4.1] 예측 옵션 바꿔 보기 – classes · conf · imgsz
-교안: 1단원 1.4.1
+[8.4.1] 예측 옵션 바꿔 보기 – classes · conf · imgsz
+교재: 8장 8.4.1
 
 ▶ 준비 : STEP 2(lab1_detect.py)를 먼저 실행
 ▶ 실행 : python lab3_options.py

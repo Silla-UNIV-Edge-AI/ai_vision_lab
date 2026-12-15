@@ -1,5 +1,5 @@
 #!/bin/bash
-# 2단원 RPS 스크립트를 Docker 컨테이너에서 실행 (Jetson Orin, USB 카메라 + GUI 창)
+# 9장 RPS 스크립트를 Docker 컨테이너에서 실행 (Jetson Orin, USB 카메라 + GUI 창)
 #
 # 사용법:
 #   ./run_docker.sh export    # export_trt.py  - TensorRT 엔진 만들기 (약 10분) → best.onnx · best.engine
@@ -14,8 +14,8 @@
 
 IMAGE="ultralytics-jetson:gui"
 NAME="rps"
-HOST_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # 이 스크립트가 있는 2단원 폴더 (~/ai_vision_lab/unit2_rps_finetuning)
-LAB_DIR="$(dirname "$HOST_DIR")"               # ai_vision_lab → /workspace 로 마운트 (다른 단원도 접근 가능)
+HOST_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # 이 스크립트가 있는 9장 실습 폴더 (~/ai_vision_lab/unit2_rps_finetuning)
+LAB_DIR="$(dirname "$HOST_DIR")"               # ai_vision_lab → /workspace 로 마운트 (다른 장의 실습 폴더도 접근 가능)
 UNIT_DIR="/workspace/$(basename "$HOST_DIR")"  # 컨테이너 안 작업 폴더
 ENGINE="best.engine"                           # export_trt.py 가 만들고 app_trt.py 가 읽는 엔진
 ENGINE_MARK=".engine_built_in_docker"         # 컨테이너에서 엔진을 만들었다는 표시

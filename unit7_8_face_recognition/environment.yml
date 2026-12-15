@@ -1,4 +1,4 @@
-# 실습 환경 한 번에 만들기 (통합 교안 7.2.8)
+# 실습 환경 한 번에 만들기 (교재 14.2.3, Jetson은 15.4.1)
 #   conda env create -f environment.yml
 #   conda activate face_env
 name: face_env

@@ -1,6 +1,6 @@
 """
 [실습 0-B] 얼굴 안에서 눈까지 찾기 – Haar Cascade + ROI
-교안: 통합 교안 7.3.5
+교재: 14장 14.3.5
 
 ▶ 준비 : img/haar/group.jpg  (여러 사람이 나온 사진 – 오바마·바이든)
 ▶ 실행 : python lab0b_haar_face_eye.py

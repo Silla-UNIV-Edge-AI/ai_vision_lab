@@ -1,11 +1,11 @@
 #!/bin/bash
-# [3.4 ③] Jetson Orin Nano에서 제 성능을 내는 실행 순서
+# [10.4 ③] Jetson Orin Nano에서 제 성능을 내는 실행 순서
 # ※ 한꺼번에 실행하는 스크립트가 아닙니다. 이 폴더(02_jetson_export)의 터미널에 한 줄씩 복사해서 실행하세요.
 #   ([호스트] = Jetson 터미널에서, [컨테이너] = ./run_docker.sh 로 들어간 컨테이너 안에서)
 echo "한 줄씩 복사해서 실행하세요: cat $0"
 exit 0
 
-# 0) [호스트] 3.4절 실습 폴더로 이동하고 3.1절의 모델 가져오기
+# 0) [호스트] 10.4절 실습 폴더로 이동하고 10.1절의 모델 가져오기
 cd ~/ai_vision_lab/unit3_deploy_jetson/02_jetson_export
 cp ../01_reuse_model/best.pt .
 

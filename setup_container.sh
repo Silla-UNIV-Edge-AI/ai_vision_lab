@@ -11,7 +11,7 @@ python3 -c "import onnxruntime" 2> /dev/null || $PIP --no-deps --force-reinstall
 echo ">> 2/3 결과 폴더 설정 – runs/ 를 실행한 폴더 아래에 저장"
 yolo settings runs_dir=runs > /dev/null
 
-echo ">> 3/3 roboflow · Jupyter Notebook 설치 (3.6절용 · 몇 분 걸립니다)"
+echo ">> 3/3 roboflow · Jupyter Notebook 설치 (교재 10.5절용 · 몇 분 걸립니다)"
 # roboflow 를 그냥 설치하면 opencv-python-headless 가 딸려 와 cv2 창이 안 뜨므로 --no-deps
 $PIP notebook pillow-avif-plugin python-dotenv requests-toolbelt filetype || FAIL=1
 $PIP --no-deps roboflow || FAIL=1

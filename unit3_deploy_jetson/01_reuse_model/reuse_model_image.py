@@ -1,6 +1,6 @@
 """
-[3.1] 저장한 모델로 사진 예측
-▶ 준비 : best.pt(2단원 결과), python prepare_my_hand.py 로 만든 사진
+[10.1.2] 저장한 모델로 사진 예측
+▶ 준비 : best.pt(9장 결과), python prepare_my_hand.py 로 만든 사진
 ▶ 실행 : python reuse_model_image.py
 ▶ 결과 : 예측 결과 창 (창을 클릭하고 아무 키나 누르면 종료)
 """

@@ -1,6 +1,6 @@
 """
 [실습 4] 얼굴 비교하기 – 같은 사람일까?
-교안: 통합 교안 8.1절
+교재: 15장 15.1.2
 
 ▶ 준비 : img/known/messi.jpg (기준 사진), img/unknown/messi2.jpg (같은 사람일까?)
 ▶ 실행 : python lab4_compare.py

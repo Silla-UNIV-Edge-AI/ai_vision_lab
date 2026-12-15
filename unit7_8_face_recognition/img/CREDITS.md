@@ -16,7 +16,7 @@
 ① SKT FLY AI Challenger 2022 「AI 프로젝트 수업」(김종현, 2022. 8.) Face Recognition 파트에서 추출했습니다.
    (예제 저장소: https://github.com/SKT-FLY-AI-2022/face_recognition_examples)
    `bill-steve-elon.jpg`와 세 사람의 사진은 강의 결과 화면에서 이름표를 지우고 잘라 낸 것이라, 이마 부분이 조금 흐릿합니다.
-   **이 사진들은 수업용입니다. 교안·자료를 외부에 배포할 때는 원저작권을 확인하세요.**
+   **이 사진들은 수업용입니다. 교재·자료를 외부에 배포할 때는 원저작권을 확인하세요.**
 
 ② ageitgey/face_recognition 예제 이미지 (미국 백악관·정부 공식 사진, 퍼블릭 도메인)
    https://github.com/ageitgey/face_recognition/tree/master/examples

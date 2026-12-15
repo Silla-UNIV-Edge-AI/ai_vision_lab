@@ -1,6 +1,6 @@
 """
 [STEP 2] 사진 4장 한 번에 탐지하기 – 준비 · 모델 불러오기 · 예측
-교안: 1단원 1.3 STEP 2
+교재: 8장 8.3.3 STEP 2
 
 ▶ 준비 : pip install ultralytics, test_image_dir.zip을 같은 폴더에 두기
 ▶ 실행 : python lab1_detect.py

@@ -1,6 +1,6 @@
 """
 [실습 2] 키포인트 숫자 읽기와 번호 확인
-교안: 4단원 4.8 (PC 기초 실습)
+교재: 11장 11.8.4 (PC 기초 실습)
 
 ▶ 준비 : pip install ultralytics, bus.jpg
 ▶ 실행 : python lab2_keypoints.py

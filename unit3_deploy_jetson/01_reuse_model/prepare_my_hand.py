@@ -1,6 +1,6 @@
 """
-[3.1] 잘라 둔 손 사진 3장을 예측해서 한 창에 나란히 보기
-▶ 준비 : best.pt(2단원 결과), my_hand_scissors.jpg · my_hand_rock.jpg · my_hand_paper.jpg
+[10.1.3] 잘라 둔 손 사진 3장을 예측해서 한 창에 나란히 보기
+▶ 준비 : best.pt(9장 결과), my_hand_scissors.jpg · my_hand_rock.jpg · my_hand_paper.jpg
 ▶ 실행 : python prepare_my_hand.py
 ▶ 결과 : 예측 결과 창 (창을 클릭하고 아무 키나 누르면 종료)
 """

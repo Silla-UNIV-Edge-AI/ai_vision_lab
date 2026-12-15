@@ -1,10 +1,10 @@
-# 📘 1단원 · 객체 탐지와 YOLO 첫걸음
+# 📘 8장 · 객체 탐지와 YOLO 첫걸음
 
-> 교안 1.3 · 1.4 · 부록 A | 실행 환경: PC · conda `yolo11_env`
+> 교재 8.3 · 8.4 | 실행 환경: PC · conda `yolo11_env`
 
 ---
 
-## 1. 준비 (1.3 STEP 1)
+## 1. 준비 (8.3.1 · 8.3.2 Anaconda 설치, 8.3.3 STEP 1)
 ```bash
 conda create -n yolo11_env python=3.10 -y  # 가상환경 yolo11_env 만들기 (처음 한 번만)
 conda activate yolo11_env                    # 켜기 → 프롬프트 앞에 (yolo11_env) 표시
@@ -18,15 +18,15 @@ cd ai_vision_lab/unit1_yolo11_basics   # 실습 폴더로 이동 (터미널을 �
 
 ## 2. 실습 파일
 
-| 순서 | 파일 | 하는 일 | 교안 |
+| 순서 | 파일 | 하는 일 | 교재 |
 |---|---|---|---|
-| ① | `lab1_detect.py` | 사진 준비 → `yolo11n.pt` 불러오기 → 4장 한 번에 예측 (runs/detect/predict) | 1.3 STEP 2 |
-| – | (파일 없음) | 결과 사진 읽기 – 박스 · 클래스 · 신뢰도 | 1.3 STEP 3 |
-| ② | `lab2_analyze.py` | 사진별 {이름: 개수}, 박스의 신뢰도 · 좌표 꺼내기 | 1.3 STEP 4 |
-| ③ | `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션 비교 | 1.4.1 |
-| ④ | `lab4_sources.py` | 인터넷 사진(강의 예제 zidane.jpg) / `webcam` 인자를 주면 웹캠 실시간 탐지 | 1.4.2 |
-| CLI | `terminal_commands.sh` | 설치 · 실행 순서 · CLI · 분할 모델 명령 모음 | 1.3 STEP 1, 1.4.3, 1.4.4 |
-| 한 번에 | `yolo11_pretrained_full.py` | ① + ②를 한 파일로 | 부록 A |
+| ① | `lab1_detect.py` | 사진 준비 → `yolo11n.pt` 불러오기 → 4장 한 번에 예측 (runs/detect/predict) | 8.3.3 STEP 2 |
+| – | (파일 없음) | 결과 사진 읽기 – 박스 · 클래스 · 신뢰도 | 8.3.3 STEP 3 |
+| ② | `lab2_analyze.py` | 사진별 {이름: 개수}, 박스의 신뢰도 · 좌표 꺼내기 | 8.3.3 STEP 4 |
+| ③ | `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션 비교 | 8.4.1 |
+| ④ | `lab4_sources.py` | 인터넷 사진(강의 예제 zidane.jpg) / `webcam` 인자를 주면 웹캠 실시간 탐지 | 8.4.2 |
+| CLI | `terminal_commands.sh` | 설치 · 실행 순서 · CLI · 분할 모델 명령 모음 | 8.3.3 STEP 1, 8.4.3, 8.4.4 |
+| 한 번에 | `yolo11_pretrained_full.py` | ① + ②를 한 파일로 (8.3.3 STEP 2~4를 합친 버전) | 8.3.3 |
 
 ```bash
 python lab4_sources.py           # 인터넷 사진 (인터넷 연결 필요)
@@ -52,4 +52,4 @@ laptop     0.96  (148, 19) - (548, 336)
 
 ---
 
-**다음 단계** → [`../unit2_rps_finetuning/`](../unit2_rps_finetuning/) · 내 데이터로 YOLO 학습하기 (Colab)
+**다음 단계** → [`../unit2_rps_finetuning/`](../unit2_rps_finetuning/) · 9장 내 데이터로 YOLO 학습하기 (Colab)

@@ -1,5 +1,6 @@
 """
 [실습 2-B] 숫자로 자세 판단하기 – y 비교 · 신뢰도 · 손 들기
+교재: 11장 11.8.6
 ▶ 실행 : python lab2b_pose_logic.py
 """
 from ultralytics import YOLO

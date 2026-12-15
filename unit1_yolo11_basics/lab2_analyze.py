@@ -1,6 +1,6 @@
 """
 [STEP 4] 탐지 결과를 코드로 읽기 – 이름별 개수 · 박스 좌표 · 신뢰도
-교안: 1단원 1.3 STEP 4
+교재: 8장 8.3.3 STEP 4
 
 ▶ 준비 : STEP 2(lab1_detect.py)를 먼저 실행해 test_image_dir 폴더 만들기
 ▶ 실행 : python lab2_analyze.py

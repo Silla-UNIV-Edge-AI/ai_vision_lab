@@ -1,6 +1,6 @@
 """
 [실습 5 – Pillow 버전] 한글 이름표 붙이기
-교안: 통합 교안 8.2.3
+교재: 15장 15.2.3
 
 ▶ 준비 : lab5_name_tag_cv2.py 와 같은 사진 + 한글 글꼴
          Windows 'malgun.ttf' / Mac '/System/Library/Fonts/Supplemental/AppleGothic.ttf'

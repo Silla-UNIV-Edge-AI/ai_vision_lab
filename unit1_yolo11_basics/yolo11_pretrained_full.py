@@ -1,6 +1,6 @@
 """
-[부록 A] 1단원 전체 실습 코드 – 1.3 STEP 2~4를 한 파일로
-교안: 부록 A (단계별 설명은 1.3절)
+[8장 전체 실습 코드] 8.3 STEP 2~4를 한 파일로 합친 버전
+교재: 8장 8.3.3 STEP 2~4 (단계별 설명은 8.3.3, 교재에는 전체 코드를 따로 싣지 않음)
 
 ▶ 준비 : pip install ultralytics, test_image_dir.zip을 같은 폴더에 두기
 ▶ 실행 : python yolo11_pretrained_full.py

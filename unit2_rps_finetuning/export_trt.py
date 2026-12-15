@@ -1,6 +1,6 @@
 """
-[2단원 보충] best.pt → TensorRT 엔진(best.engine) 만들기 – 교안 3.4 ③과 같은 변환
-▶ 준비 : best.pt(2단원 결과), Jetson의 Docker 컨테이너
+[9장 보충] best.pt → TensorRT 엔진(best.engine) 만들기 – 교재 10.3.3 · 10.4 ③과 같은 변환
+▶ 준비 : best.pt(9장 결과), Jetson의 Docker 컨테이너
 ▶ 실행 : ./run_docker.sh export   (약 8~10분, 처음 한 번)
 ▶ 결과 : best.onnx · best.engine (FP16, imgsz 416)
 """
@@ -11,7 +11,7 @@ from ultralytics import YOLO
 
 # 학습한 가중치 (스크립트 위치 기준 경로)
 PT_PATH = Path(__file__).parent / 'best.pt'
-IMGSZ = 416  # 교안의 학습 크기(2.2절)와 같은 값. 다른 크기로 학습한 best.pt 라면 그 값으로 바꿉니다
+IMGSZ = 416  # 교재의 학습 크기(9.2.3 STEP 5)와 같은 값. 다른 크기로 학습한 best.pt 라면 그 값으로 바꿉니다
 
 model = YOLO(PT_PATH)
 

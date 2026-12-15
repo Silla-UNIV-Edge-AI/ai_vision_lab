@@ -1,6 +1,6 @@
 """
 [실습 0-C] 웹캠으로 실시간 얼굴 찾기 – Haar Cascade
-교안: 통합 교안 7.3.6
+교재: 14장 14.3.6
 
 ▶ 준비 : 웹캠
 ▶ 실행 : python lab0c_haar_webcam.py

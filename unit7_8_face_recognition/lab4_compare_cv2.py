@@ -1,6 +1,6 @@
 """
 [실습 4 – OpenCV 버전] OpenCV로 사진을 읽어 비교하기
-교안: 통합 교안 8.1.2
+교재: 15장 15.1.4
 
 ▶ 준비 : img/known/messi.jpg, img/unknown/messi2.jpg
 ▶ 실행 : python lab4_compare_cv2.py

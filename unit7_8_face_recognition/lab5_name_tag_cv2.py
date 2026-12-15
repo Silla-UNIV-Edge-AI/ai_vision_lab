@@ -1,6 +1,6 @@
 """
 [실습 5] 얼굴 인식하기 – 사진 속 사람에게 이름표 붙이기 (OpenCV 버전)
-교안: 통합 교안 8.2.2
+교재: 15장 15.2.2
 
 ▶ 준비 : img/known/ 의 사진 6장, img/groups/bill-steve-elon.jpg
 ▶ 실행 : python lab5_name_tag_cv2.py

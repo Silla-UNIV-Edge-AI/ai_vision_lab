@@ -1,5 +1,6 @@
 """
 [실습 2-B CV] 한 사람(첫 번째)만 자세 판단 + 창으로 보기
+교재: 11장 11.8.7
 ▶ 실행 : python lab2b_pose_logic_cv.py   (아무 키나 누르면 종료)
 """
 import cv2
