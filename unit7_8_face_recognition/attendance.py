@@ -16,7 +16,7 @@ import numpy as np
 import face_recognition
 
 # ── [출석 기록] 이미 출석한 사람은 다시 적지 않기 ──
-checked = set()
+checked = set()   # 이미 출석한 사람 (중복 기록 방지)
 
 def mark_attendance(name):
     if name == 'Unknown' or name in checked:
@@ -25,6 +25,7 @@ def mark_attendance(name):
     with open('attendance.csv', 'a', newline='', encoding='utf-8-sig') as f:
         csv.writer(f).writerow([name, datetime.now().strftime('%Y-%m-%d %H:%M:%S')])
     print(f'{name} 출석 완료!')
+# 실습 6의 face_names.append(name) 아래에 mark_attendance(name) 한 줄 추가
 
 # ── 1. 등록하기 ──
 known_people = {

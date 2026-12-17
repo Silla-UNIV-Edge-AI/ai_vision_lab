@@ -4,6 +4,7 @@
 
 ▶ 준비 : lab5_name_tag_cv2.py 와 같은 사진 + 한글 글꼴
          Windows 'malgun.ttf' / Mac '/System/Library/Fonts/Supplemental/AppleGothic.ttf'
+         Linux·Jetson: sudo apt install fonts-nanum 후 '/usr/share/fonts/truetype/nanum/NanumGothic.ttf'
 ▶ 실행 : python lab5_name_tag_pil.py
 ▶ 결과 : 얼굴마다 노란 네모와 한글 이름표가 그려진 사진 창
 """
@@ -35,7 +36,7 @@ test_encodings = face_recognition.face_encodings(test_image, test_locations)
 # ── 3. 대조하기 + 4. 표시하기 (Pillow로 그리기) ──
 pil_image = Image.fromarray(test_image)
 draw = ImageDraw.Draw(pil_image)
-font = ImageFont.truetype('malgun.ttf', 20)   # Windows 맑은 고딕 (Mac은 위 경로 사용)
+font = ImageFont.truetype('malgun.ttf', 20)   # Windows 맑은 고딕 (Mac: AppleGothic.ttf, Linux·Jetson: fonts-nanum 설치 후 NanumGothic.ttf 경로)
 
 for (top, right, bottom, left), encoding in zip(test_locations, test_encodings):
     matches = face_recognition.compare_faces(known_face_encodings, encoding)
