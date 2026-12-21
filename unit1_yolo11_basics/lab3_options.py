@@ -8,15 +8,20 @@
 """
 from ultralytics import YOLO
 
-model = YOLO('yolo11n.pt')
+model = YOLO('yolo11n.pt')   # 사전 학습된 YOLO11n 모델 불러오기
 
 # ① 사람(0번)만, 신뢰도 0.5 이상 → 멀리 있는 작은 사람(0.38)은?
+#    classes=[0] : 0번 클래스(person)만 찾기
+#    conf        : 신뢰도가 이 값보다 낮은 박스는 버림 (기본값 0.25)
 for conf in (0.25, 0.5):
-    r = model('test_image_dir/test4.jpg', classes=[0], conf=conf, verbose=False)[0]
-    print(f'test4  사람만 conf={conf} : {len(r.boxes)}명')
-model('test_image_dir/test4.jpg', classes=[0], conf=0.5, save=True, verbose=False)
+    r = model('test_image_dir/test4.jpg', classes=[0], conf=conf, verbose=False)[0]   # [0] : 사진 1장의 결과
+    print(f'test4  사람만 conf={conf} : {len(r.boxes)}명')                              # 박스 수 = 찾은 사람 수
+
+model('test_image_dir/test4.jpg', classes=[0], conf=0.5, save=True, verbose=False)     # save=True : 결과 사진을 runs/detect에 저장
 
 # ② 입력 크기 키우기 → 뒤편의 작은 얼룩말이 더 잡힐까?
+#    imgsz : 모델에 넣기 전 사진을 줄이는 크기 (기본값 640)
+#            크게 하면 작은 물체를 더 잘 찾지만 그만큼 느려짐
 for size in (640, 1280):
     r = model('test_image_dir/test2.jpg', imgsz=size, verbose=False)[0]
     print(f'test2  imgsz={size} : 박스 {len(r.boxes)}개')
