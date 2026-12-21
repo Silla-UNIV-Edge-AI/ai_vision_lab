@@ -15,9 +15,9 @@ results = model(source='test_image_dir/*.jpg', verbose=False)   # 저장 · 로�
 
 # ① 사진마다 찾은 물체 세기
 for r in results:
-    nums = r.boxes.cls.cpu().numpy().astype(int)   # 박스마다 클래스 번호
+    nums = r.boxes.cls.cpu().numpy().astype(int)   # 박스마다 클래스 번호, numpy()는 cpu에서만 실행
     names = [model.names[n] for n in nums]         # 번호 → 이름
-    print(os.path.basename(r.path), dict(Counter(names)))
+    print(os.path.basename(r.path), dict(Counter(names)))  # 이름별 개수 세기, 예: {'person': 2, 'car': 1}
 
 # ② 박스 하나하나 꺼내기 (첫 번째 사진 test1.jpg)
 print('\n[test1.jpg 박스]')
