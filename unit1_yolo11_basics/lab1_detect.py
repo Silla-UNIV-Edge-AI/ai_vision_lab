@@ -1,25 +1,28 @@
 """
-[STEP 2] 사진 4장 한 번에 탐지하기 – 준비 · 모델 불러오기 · 예측
-교재: 8장 8.3.3 STEP 2
+사진 4장을 한꺼번에 탐지하고, 결과를 한 장씩 화면에 보여주는 예제
 
-▶ 준비 : pip install ultralytics, test_image_dir.zip을 같은 폴더에 두기
 ▶ 실행 : python lab1_detect.py
-▶ 결과 : runs/detect/predict 폴더에 박스가 그려진 사진 4장
+▶ 결과 : 물체에 네모 박스가 그려진 사진이 창으로 하나씩 뜸 (아무 키나 누르면 다음 사진)
 """
 import os
-import zipfile
+import cv2
 from ultralytics import YOLO
 
-# ① 실습 사진 준비 : test_image_dir.zip → test_image_dir 폴더
-if not os.path.isdir('test_image_dir'):
-    zipfile.ZipFile('test_image_dir.zip').extractall('test_image_dir')
-print('사진 :', sorted(os.listdir('test_image_dir')))
-
-# ② 사전 학습 모델 불러오기 (처음 실행 때 yolo11n.pt 자동 다운로드)
+# ① 모델 불러오기
+#    yolo11n.pt = 사람·자동차·개 등 80가지 물체를 미리 배운 YOLO 모델
 model = YOLO('yolo11n.pt')
-print('클래스 수 :', len(model.names))                    # 80 (COCO)
-print('0번, 63번 :', model.names[0], model.names[63])     # 번호 → 이름
 
-# ③ 예측 – 핵심은 이 한 줄!
-results = model(source='test_image_dir/*.jpg', save=True)
-print('결과 폴더 :', results[0].save_dir)
+# ② 예측 (= 사진 속 물체 찾기)
+#    '*.jpg' 는 "폴더 안의 jpg 사진 전부"라는 뜻 → 사진 4장을 한 번에 처리
+#    결과는 사진마다 하나씩, 총 4개가 리스트로 돌아옴
+#    save=True 로 바꾸면 박스 그린 사진을 runs/detect 폴더에 저장
+results = model('test_image_dir/*.jpg', save=False)
+
+# ③ 결과를 한 장씩 확인하기
+for r in results:                  # r = 사진 한 장의 탐지 결과
+    # 사진 파일 이름과 찾은 물체 개수 출력 (r.boxes = 찾은 물체 목록)
+    print(os.path.basename(r.path), '물체 수 :', len(r.boxes))
+    cv2.imshow('YOLO11 result', r.plot())   # 박스가 그려진 사진을 창으로 보여줌
+    cv2.waitKey(0)                          # 아무 키나 누르면 다음 사진
+
+cv2.destroyAllWindows()                     # 창 닫기
