@@ -2,7 +2,7 @@
 [8.4.1] 예측 옵션 바꿔 보기 – classes · conf · imgsz
 교재: 8장 8.4.1
 
-▶ 준비 : STEP 2(lab1_detect.py)를 먼저 실행
+▶ 준비 : 같은 폴더에 test_image_dir(실습 사진 4장)가 있어야 함
 ▶ 실행 : python lab3_options.py
 ▶ 결과 : 옵션에 따라 달라지는 박스 수 출력 (사람만 표시한 test4는 runs/detect에 저장)
 """

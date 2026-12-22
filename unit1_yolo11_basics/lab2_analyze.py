@@ -2,7 +2,7 @@
 [STEP 4] 탐지 결과를 코드로 읽기 – 이름별 개수 · 박스 좌표 · 신뢰도
 교재: 8장 8.3.3 STEP 4
 
-▶ 준비 : STEP 2(lab1_detect.py)를 먼저 실행해 test_image_dir 폴더 만들기
+▶ 준비 : 같은 폴더에 test_image_dir(실습 사진 4장)가 있어야 함
 ▶ 실행 : python lab2_analyze.py
 ▶ 결과 : 사진별 {이름: 개수}와 test1.jpg의 박스 정보 출력
 """
