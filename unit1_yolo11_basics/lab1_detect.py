@@ -1,5 +1,6 @@
 """
 사진 4장을 한꺼번에 탐지하고, 결과를 한 장씩 화면에 보여주는 예제
+Jetson Orin Nano에서 실행 바람
 
 ▶ 실행 : python lab1_detect.py
 ▶ 결과 : 물체에 네모 박스가 그려진 사진이 창으로 하나씩 뜸 (아무 키나 누르면 다음 사진)
@@ -18,11 +19,21 @@ model = YOLO('yolo11n.pt')
 #    save=True 로 바꾸면 박스 그린 사진을 runs/detect 폴더에 저장
 results = model('test_image_dir/*.jpg', save=False)
 
-# ③ 결과를 한 장씩 확인하기
-for r in results:                  # r = 사진 한 장의 탐지 결과
-    # 사진 파일 이름과 찾은 물체 개수 출력 (r.boxes = 찾은 물체 목록)
-    print(os.path.basename(r.path), '물체 수 :', len(r.boxes))
-    cv2.imshow('YOLO11 result', r.plot())   # 박스가 그려진 사진을 창으로 보여줌
-    cv2.waitKey(0)                          # 아무 키나 누르면 다음 사진
+# 첫번째 사진 처리
+r = results[0]
+print('type', type(results))
+print('len', len(r.boxes))
+print('path',os.path.basename(r.path))
+print('cls',r.boxes.cls)
+print('conf', r.boxes.conf)
+cv2.imshow('YOLO11 result', r.plot())
+cv2.waitKey(0)
 
-cv2.destroyAllWindows()                     # 창 닫기
+# # ③ 결과를 한 장씩 확인하기
+# for r in results:                  # r = 사진 한 장의 탐지 결과
+#     # 사진 파일 이름과 찾은 물체 개수 출력 (r.boxes = 찾은 물체 목록)
+#     print(os.path.basename(r.path), '물체 수 :', len(r.boxes))
+#     cv2.imshow('YOLO11 result', r.plot())   # 박스가 그려진 사진을 창으로 보여줌
+#     cv2.waitKey(0)                          # 아무 키나 누르면 다음 사진
+
+# cv2.destroyAllWindows()                     # 창 닫기
