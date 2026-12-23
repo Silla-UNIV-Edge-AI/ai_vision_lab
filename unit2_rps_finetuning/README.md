@@ -8,7 +8,7 @@
 1. colab.research.google.com → **파일 → 노트북 업로드** → `RPS_finetuning_step_by_step.ipynb`
 2. **런타임 → 런타임 유형 변경 → T4 GPU** (STEP 1)
 3. 왼쪽 🔑 **보안 비밀** 에 `ROBOFLOW_API_KEY` 추가 + 노트북 액세스 켜기 (Roboflow 가입: 교재 9.1.3, 키 발급: 9.2.2 STEP 2-3)
-4. 셀 ①부터 차례로 실행 (학습 셀 ⑦은 T4 기준 약 30분)
+4. 셀 ①부터 차례로 실행 (학습 셀 ⑦은 T4 기준 약 20~25분)
 5. 셀 ⑭에서 `best.pt`를 내려받아 10장에서 사용
 
 | 파일 | 내용 |
