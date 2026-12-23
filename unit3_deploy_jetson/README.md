@@ -23,6 +23,41 @@ Jetson 공통 준비(JetPack 6 · DisplayPort 화면 · 웹캠 · 성능 모드)
 ---
 
 ## 2. Docker 컨테이너에서 실행 (`run_docker.sh`) — 교재 10.1.1
+
+### 2.1 준비 — Docker 설치와 이미지 만들기 (Jetson마다 처음 한 번)
+Jetson 터미널에서 실행합니다(인터넷 필요). `docker images ultralytics-jetson` 을 실행했을 때 `gui` 가 보이면 이미 준비된 것이니 2.2로 넘어가세요.
+
+**① Docker 설치** — `docker --version` 이 버전을 보여 주면 이미 설치된 것이니 ②로 넘어가세요.
+```bash
+sudo apt update
+sudo apt install -y docker.io nvidia-container-toolkit
+sudo nvidia-ctk runtime configure --runtime=docker   # 컨테이너에서 GPU를 쓰도록 연결
+sudo systemctl restart docker
+sudo usermod -aG docker $USER                        # sudo 없이 docker 쓰기 (이 계정은 관리자 권한과 같아짐)
+sudo reboot                                          # 다시 켜져야 위 설정이 적용됨
+```
+
+**② 설치 확인** — 다시 켜진 뒤 실행합니다.
+```bash
+docker run --rm hello-world          # Hello from Docker! 가 나오면 성공
+docker info | grep -i runtimes       # nvidia 가 보이면 성공
+```
+
+**③ 이미지 만들기** — `~/ai_vision_lab/Dockerfile` 로 `ultralytics-jetson:gui` 를 만듭니다(약 7.6GB를 내려받아 오래 걸림).
+```bash
+cd ~/ai_vision_lab
+docker build -t ultralytics-jetson:gui - < Dockerfile    # 가운데 - 도 빠뜨리지 말 것
+docker images ultralytics-jetson                         # gui 가 보이면 성공
+```
+
+| 오류 메시지 | 해결 방법 |
+|---|---|
+| `docker: command not found` | Docker가 없음 → ① |
+| `permission denied` … `docker.sock` | `sudo usermod -aG docker $USER` 를 실행한 뒤 재부팅 |
+| `unknown or invalid runtime name: nvidia` | ①의 `sudo nvidia-ctk …` 와 `sudo systemctl restart docker` 를 다시 실행 |
+| `Unable to find image 'ultralytics-jetson:gui' locally` | 이미지가 없음 → ③ |
+
+### 2.2 컨테이너에 들어가기
 각 폴더에 같은 `run_docker.sh` 가 들어 있습니다(12 · 13장 `unit5_6_pose_lab` 의 것과도 같은 파일). 규칙은 하나입니다.
 **`./run_docker.sh` 로 컨테이너에 들어간 뒤, 그 안에서 평소처럼 명령을 실행하고 `exit` 로 나옵니다.**
 들어갈 때 있던 폴더가 그대로 컨테이너의 작업 폴더가 됩니다. USB 웹캠은 먼저 연결해 두세요.

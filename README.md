@@ -68,7 +68,7 @@
 |---|---|---|
 | **8** | PC · conda 가상환경 `yolo11_env` (Python 3.10) | Anaconda 설치(교재 8.3.1 · 8.3.2) → `conda create -n yolo11_env python=3.10 -y` → `conda activate yolo11_env` → `pip install ultralytics` (교재 8.3.3 STEP 1) |
 | **9** | Google Colab | 노트북 셀 안에서 설치 (Roboflow API Key 필요 — 교재 9.1.3) |
-| **10** | Jetson Orin Nano (JetPack 6) · Docker 컨테이너 | 각 실습 폴더의 `run_docker.sh` (교재 10.1.1, 이미지 `ultralytics-jetson:gui`) + 이 폴더의 `setup_container.sh` |
+| **10** | Jetson Orin Nano (JetPack 6) · Docker 컨테이너 | 각 실습 폴더의 `run_docker.sh` (교재 10.1.1, 이미지 `ultralytics-jetson:gui`) + 이 폴더의 `setup_container.sh` · 처음 한 번 Docker 설치와 이미지 만들기는 [`unit3_deploy_jetson/README.md` 2.1절](unit3_deploy_jetson/README.md) |
 | **11** | 8장과 같은 PC 환경 (conda `yolo11_env`) | 추가 설치 없음 |
 | **12 · 13** | 10장과 같은 Docker 컨테이너 | `unit5_6_pose_lab/run_docker.sh` (10장과 같은 파일, 교재 12.1.2) |
 | **14 · 15** | conda 가상환경 `face_env` (PC: Anaconda, Jetson: Miniforge) | `conda env create -f unit7_8_face_recognition/environment.yml` (교재 14.2.3, Jetson은 15.4.1) |
@@ -76,6 +76,7 @@
 ### 메모
 
 - `setup_container.sh`(이 폴더 바로 아래)는 Jetson 컨테이너를 처음 만들 때 `run_docker.sh`가 **한 번** 실행하는 준비 스크립트입니다(ONNX Runtime 교체 · roboflow · Jupyter 설치). **옮기거나 지우지 마세요.**
+- `Dockerfile`(이 폴더 바로 아래)은 실습용 이미지 `ultralytics-jetson:gui`를 만드는 파일입니다(9 · 10 · 12 · 13장의 Jetson 실습 공용).
 - 모델 파일(`yolo11n.pt`, `yolo11n-pose.pt`, `yolo11n-seg.pt`)은 처음 실행할 때 **자동으로 내려받아지므로** 이 묶음에 넣지 않았습니다(인터넷 필요).
 - 9 · 10장 데이터셋(가위바위보, Thumbs-up/down)은 용량이 커서 넣지 않았습니다. 노트북과 `download_dataset.py`가 Roboflow에서 직접 받습니다.
 - 웹캠 실습은 창이 뜨면 **q 키**로 끝냅니다. Jetson에서는 모니터(DisplayPort)가 연결되어 있어야 창이 보입니다.
@@ -111,7 +112,7 @@ cd ai_vision_lab/unit1_yolo11_basics
 # 각 폴더의 README.md 안내를 따르세요
 ```
 
-Jetson에서는 `~/ai_vision_lab`에 그대로 두면 모든 `run_docker.sh`가 바로 동작합니다.
+Jetson에서는 Docker와 이미지를 준비한 뒤([`unit3_deploy_jetson/README.md` 2.1절](unit3_deploy_jetson/README.md)) `~/ai_vision_lab`에 그대로 두면 모든 `run_docker.sh`가 바로 동작합니다.
 PC에서는 터미널(Anaconda Prompt)을 열었을 때의 폴더에 두세요.
 
 ---
