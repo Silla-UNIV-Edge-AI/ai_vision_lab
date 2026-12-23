@@ -32,5 +32,6 @@ fi
 docker start $NAME > /dev/null
 docker exec -it -e DISPLAY -w "$HERE" $NAME bash
 
-# 4) 나온 뒤 – 컨테이너(root)가 만든 파일을 내 계정 것으로 되돌리기
+# 4) 마무리 – 컨테이너에서 exit 하면 자동으로 실행됨
+#    컨테이너에서 만든 파일은 주인이 root 라서, Jetson 에서도 고치고 지울 수 있게 주인을 내 계정으로 바꿈
 docker exec $NAME chown -R $(id -u):$(id -g) "$HERE"
