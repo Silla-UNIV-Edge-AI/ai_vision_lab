@@ -7,8 +7,8 @@
 ## 1. 실행 방법 (Google Colab)
 1. colab.research.google.com → **파일 → 노트북 업로드** → `RPS_finetuning_step_by_step.ipynb`
 2. **런타임 → 런타임 유형 변경 → T4 GPU** (STEP 1)
-3. 왼쪽 🔑 **보안 비밀** 에 `ROBOFLOW_API_KEY` 추가 + 노트북 액세스 켜기 (Roboflow 가입: 교재 9.1.3, 키 발급: 9.2.2 STEP 2-1)
-4. 셀 ①부터 차례로 실행 (학습 셀 ⑦은 T4 기준 약 45분)
+3. 왼쪽 🔑 **보안 비밀** 에 `ROBOFLOW_API_KEY` 추가 + 노트북 액세스 켜기 (Roboflow 가입: 교재 9.1.3, 키 발급: 9.2.2 STEP 2-3)
+4. 셀 ①부터 차례로 실행 (학습 셀 ⑦은 T4 기준 약 30분)
 5. 셀 ⑭에서 `best.pt`를 내려받아 10장에서 사용
 
 | 파일 | 내용 |
@@ -17,7 +17,7 @@
 | `RPS_finetuning_full.ipynb` | 9.2 STEP 1~8을 한 노트북으로 합친 버전 – 한 번에 다시 실행할 때 |
 
 - 데이터셋: Roboflow Universe `roboflow-58fyf / rock-paper-scissors-sxsw` version 14 (노트북이 자동으로 내려받음)
-- 셀 ①이 안 되면 셀 ①-대안(다운로드 링크 + curl)을 사용합니다.
+- 셀 ①이 안 되면 셀 ② (대안: 다운로드 링크 + curl)을 사용합니다.
 - 학습 뒤 런타임이 다시 시작되면 STEP 7의 「모델 다시 불러오기」 셀을 먼저 실행하세요.
 
 ---
