@@ -1,7 +1,7 @@
 """
 [9장 보충] 가위 · 바위 · 보 실시간 탐지 앱 – TensorRT 엔진 (교재 10.4 ④ 실측 사례처럼 속도 비교)
-▶ 준비 : best.engine (./run_docker.sh export 로 만듦), USB 웹캠, Jetson의 Docker 컨테이너
-▶ 실행 : ./run_docker.sh app_trt
+▶ 준비 : best.engine (python export_trt.py 로 만듦), USB 웹캠, Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감)
+▶ 실행 : python app_trt.py
 ▶ 결과 : 박스 · 이름 · FPS 가 표시된 웹캠 창 (q 키로 종료)
 """
 from ultralytics import YOLO

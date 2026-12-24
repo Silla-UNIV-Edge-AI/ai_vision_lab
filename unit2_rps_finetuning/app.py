@@ -1,7 +1,7 @@
 """
 [9장 보충] 가위 · 바위 · 보 실시간 탐지 앱 – ONNX 모델 (교재 10.4 ④ 실측 사례처럼 속도 비교)
-▶ 준비 : best.onnx (./run_docker.sh export 로 만듦), USB 웹캠, Jetson의 Docker 컨테이너
-▶ 실행 : ./run_docker.sh app
+▶ 준비 : best.onnx (python export_trt.py 로 만듦), USB 웹캠, Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감)
+▶ 실행 : python app.py
 ▶ 결과 : 박스 · 이름 · FPS 가 표시된 웹캠 창 (q 키로 종료)
 """
 from ultralytics import YOLO
