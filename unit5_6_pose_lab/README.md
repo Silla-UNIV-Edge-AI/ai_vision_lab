@@ -28,7 +28,7 @@
 | 실습 4 | `angle.py` | 세 점으로 각도 (실습 5 · 6에서 import) | 13.1 |
 | 실습 5 | `lab5_arm_angle.py` | 오른쪽 팔꿈치 각도 | 13.2 |
 | 실습 6 | `lab6_squat.py` | 스쿼트 횟수 세기 | 13.3 |
-| 실습 7 | `lab7_tensorrt.py`, `speed_compare.sh` | TensorRT 변환 · 속도 비교 | 13.4 |
+| 실습 7 | `lab7_tensorrt.py`, `speed_compare.py` | TensorRT 변환 · 속도를 재서 표로 비교 | 13.4 |
 
 ---
 

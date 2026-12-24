@@ -55,7 +55,7 @@
 10장  unit3_deploy_jetson       Jetson에서 ./run_docker.sh 로 컨테이너 진입 → best.pt 재사용(01) → TensorRT 변환(02) → 👍/👎 프로젝트(03)
 11장  unit4_pose_basics         PC(conda yolo11_env)에서 lab1 → lab2 → lab2b (박스 vs 관절 · 숫자 · 번호 · 자세 판단)
 12장  unit5_6_pose_lab          10장과 같은 ./run_docker.sh 로 컨테이너 진입 → jetson_check → jetson_check_cv → lab3 → lab3b
-13장  unit5_6_pose_lab          angle.py → lab5 → lab6 → lab7 (speed_compare.sh 로 속도 비교)
+13장  unit5_6_pose_lab          angle.py → lab5 → lab6 → lab7 (speed_compare.py 로 속도 비교)
 14장  unit7_8_face_recognition  environment.yml 로 환경 → check_env.py → lab0a … lab3
 15장  unit7_8_face_recognition  lab4 … lab6 → Jetson에서 lab6 → 미니 프로젝트
 ```
