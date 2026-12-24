@@ -17,6 +17,7 @@ Jetson 공통 준비(JetPack 6 · DisplayPort 화면 · 웹캠 · 성능 모드)
 | `01_reuse_model/colab_cli_commands.txt` | 학습 · 검증 · 추론을 CLI 한 줄로 (Colab) | 10.2 |
 | `02_jetson_export/jetson_export_and_run.sh` | 성능 모드 → TensorRT FP16 변환 → .pt · .onnx · .engine 웹캠 추론 비교 → jtop | 10.3 · 10.4 ③ |
 | `02_jetson_export/speed_compare.py` | .pt · .onnx · .engine 의 속도(추론 시간 · FPS)를 웹캠으로 재서 표로 보기 | 10.4 ③ |
+| `02_jetson_export/timing_template.py` | 전처리 · 추론 · 후처리 구간별 시간 재기 (틀) | 10.4 ④ |
 | `03_thumbs_project/` | 👍/👎 응용 프로젝트 (아래) | 10.5 |
 | `run_docker.sh` | Docker 컨테이너(`ai_vision`)에 들어가기 – 10 · 12 · 13장 공용 (아래) | 10.1.1 · 10.6 |
 
