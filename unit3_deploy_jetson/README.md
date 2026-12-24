@@ -19,7 +19,7 @@ Jetson 공통 준비(JetPack 6 · DisplayPort 화면 · 웹캠 · 성능 모드)
 | `02_jetson_export/speed_compare.py` | .pt · .onnx · .engine 의 속도(추론 시간 · FPS)를 웹캠으로 재서 표로 보기 | 10.4 ③ |
 | `02_jetson_export/timing_template.py` | 전처리 · 추론 · 후처리 구간별 시간 재기 (틀) | 10.4 ④ |
 | `03_thumbs_project/` | 👍/👎 응용 프로젝트 (아래) | 10.5 |
-| `run_docker.sh` | Docker 컨테이너(`ai_vision`)에 들어가기 – 10 · 12 · 13장 공용 (아래) | 10.1.1 · 10.6 |
+| `run_docker.sh` | Docker 컨테이너(`ai_vision`)에 들어가기 – 9장 보충 · 10 · 12 · 13장 공용 (아래) | 10.1.1 · 10.6 |
 
 ---
 
@@ -62,7 +62,7 @@ docker images ultralytics-jetson                         # gui 가 보이면 성
 | `Unable to find image 'ultralytics-jetson:gui' locally` | 이미지가 없음 → ③ |
 
 ### 2.2 컨테이너에 들어가기
-각 폴더에 같은 `run_docker.sh` 가 들어 있습니다(12 · 13장 `unit5_6_pose_lab` 의 것과도 같은 파일). 규칙은 하나입니다.
+각 폴더에 같은 `run_docker.sh` 가 들어 있습니다(9장 보충 `unit2_rps_finetuning`, 12 · 13장 `unit5_6_pose_lab` 의 것과도 같은 파일). 규칙은 하나입니다.
 **`./run_docker.sh` 로 컨테이너에 들어간 뒤, 그 안에서 평소처럼 명령을 실행하고 `exit` 로 나옵니다.**
 들어갈 때 있던 폴더가 그대로 컨테이너의 작업 폴더가 됩니다. USB 웹캠은 먼저 연결해 두세요.
 ```bash

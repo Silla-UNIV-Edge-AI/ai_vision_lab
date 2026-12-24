@@ -34,7 +34,7 @@
 | 폴더 | 교재 | 실행 장소 | 주요 파일 |
 |---|---|---|---|
 | [`unit1_yolo11_basics/`](unit1_yolo11_basics/) | 8장 (8.3 · 8.4) | PC 또는 Jetson | `lab1_detect.py` ~ `lab4_sources.py`, `yolo11_pretrained_full.py`, 실습 사진 `test_image_dir.zip` |
-| [`unit2_rps_finetuning/`](unit2_rps_finetuning/) | 9장 (9.2) | Google Colab (T4 GPU) | `RPS_finetuning_step_by_step.ipynb`(셀 ①~⑭), `RPS_finetuning_full.ipynb` · (보충) Jetson 실시간 앱 `app.py` · `app_trt.py` |
+| [`unit2_rps_finetuning/`](unit2_rps_finetuning/) | 9장 (9.2) | Google Colab (T4 GPU) · (보충) Jetson Orin Nano (Docker) | `RPS_finetuning_step_by_step.ipynb`(셀 ①~⑭), `RPS_finetuning_full.ipynb` · (보충) Jetson 실시간 앱 `run_docker.sh`, `export_trt.py`, `app.py` · `app_trt.py` |
 | [`unit3_deploy_jetson/`](unit3_deploy_jetson/) | 10장 | Colab + Jetson Orin Nano (Docker) | `01_reuse_model/`(10.1 · 10.2), `02_jetson_export/`(10.3 · 10.4), `03_thumbs_project/`(10.5 👍/👎 응용 프로젝트), `run_docker.sh`(10.1.1) |
 | [`unit4_pose_basics/`](unit4_pose_basics/) | 11장 (11.8) | PC (8장 환경) | 기초 실습 `lab1_first_pose.py` · `lab2_keypoints.py` · `lab2b_pose_logic.py`와 창으로 보는 `_cv.py` 3개, `bus.jpg`, 기대 결과 그림 |
 | [`unit5_6_pose_lab/`](unit5_6_pose_lab/) | 12 · 13장 | Jetson Orin Nano (Docker) | `run_docker.sh`, `jetson_check.py` · `jetson_check_cv.py`, `lab3_webcam.py` · `lab3b_realtime_info.py`, `angle.py`, `lab5` ~ `lab7`, `bus.jpg` |
@@ -67,7 +67,7 @@
 | 장 | 환경 | 설치 방법 |
 |---|---|---|
 | **8** | PC · conda 가상환경 `yolo11_env` (Python 3.10) | Miniforge 설치(교재 8.3.1 · 8.3.2) → `conda create -n yolo11_env python=3.10 -y` → `conda activate yolo11_env` → `pip install ultralytics` (교재 8.3.4 STEP 1) |
-| **9** | Google Colab | 노트북 셀 안에서 설치 (Roboflow API Key 필요 — 교재 9.1.3) |
+| **9** | Google Colab | 노트북 셀 안에서 설치 (Roboflow API Key 필요 — 교재 9.1.3) · (보충) Jetson 실시간 앱은 10장과 같은 Docker 컨테이너 (`unit2_rps_finetuning/run_docker.sh`, 10장과 같은 파일) |
 | **10** | Jetson Orin Nano (JetPack 6) · Docker 컨테이너 | 각 실습 폴더의 `run_docker.sh` (교재 10.1.1, 이미지 `ultralytics-jetson:gui`) + 이 폴더의 `setup_container.sh` · 처음 한 번 Docker 설치와 이미지 만들기는 [`unit3_deploy_jetson/README.md` 2.1절](unit3_deploy_jetson/README.md) |
 | **11** | 8장과 같은 PC 환경 (conda `yolo11_env`) | 추가 설치 없음 |
 | **12 · 13** | 10장과 같은 Docker 컨테이너 | `unit5_6_pose_lab/run_docker.sh` (10장과 같은 파일, 교재 12.1.2) |
