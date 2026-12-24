@@ -34,5 +34,5 @@ for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine', 'yolo11s-pose.engine']:
 
 print(f"\n{'model':<20}{'inference':>12}{'total':>12}{'FPS':>8}{'speedup':>10}")
 for name, infer, total in rows:
-    speedup = rows[0][1] / infer        # 첫 줄(yolo11n-pose.pt)보다 몇 배 빠른가
+    speedup = rows[0][2] / total        # 첫 줄(yolo11n-pose.pt)보다 전체 시간이 몇 배 빠른가
     print(f'{name:<20}{infer:>9.1f} ms{total:>9.1f} ms{1000 / total:>8.0f}{speedup:>9.1f}x')
