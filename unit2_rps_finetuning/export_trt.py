@@ -1,7 +1,7 @@
 """
 [9장 보충] best.pt → TensorRT 엔진(best.engine) 만들기 – 교재 10.3.3 · 10.4 ③과 같은 변환
 ▶ 준비 : best.pt(9장 결과), Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감)
-▶ 실행 : python export_trt.py   (약 8~10분, 처음 한 번)
+▶ 실행 : python3 export_trt.py   (약 8~10분, 처음 한 번)
 ▶ 결과 : best.onnx · best.engine (FP16, imgsz 416)
 """
 from pathlib import Path

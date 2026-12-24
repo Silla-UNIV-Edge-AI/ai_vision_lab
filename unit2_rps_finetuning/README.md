@@ -31,24 +31,24 @@ cd ~/ai_vision_lab/unit2_rps_finetuning
 ./run_docker.sh           # 컨테이너에 들어가기 → 프롬프트가 root@… 로 바뀌면 성공
 
 # 아래는 모두 컨테이너 안에서
-python export_trt.py      # ① TensorRT 엔진 만들기 (약 8~10분, 처음 한 번) → best.onnx · best.engine
-python app.py             # ONNX 모델로 실시간 추론
-python app_trt.py         # TensorRT 엔진으로 실시간 추론 (가장 빠름)
+python3 export_trt.py     # ① TensorRT 엔진 만들기 (약 8~10분, 처음 한 번) → best.onnx · best.engine
+python3 app.py            # ONNX 모델로 실시간 추론
+python3 app_trt.py        # TensorRT 엔진으로 실시간 추론 (가장 빠름)
 exit                      # 나오기
 ```
 
 | 명령 | 내용 |
 |---|---|
 | `./run_docker.sh` | 컨테이너에 들어가기 (없으면 만들고 들어감) |
-| `python export_trt.py` | `best.pt` → `best.onnx` · `best.engine` (FP16, imgsz 416) |
-| `python app.py` | `best.onnx` 로 추론 |
-| `python app_trt.py` | `best.engine` 으로 추론 |
+| `python3 export_trt.py` | `best.pt` → `best.onnx` · `best.engine` (FP16, imgsz 416) |
+| `python3 app.py` | `best.onnx` 로 추론 |
+| `python3 app_trt.py` | `best.engine` 으로 추론 |
 
 - 10 · 12 · 13장과 **같은 컨테이너(`ai_vision`) · 같은 스크립트**입니다. 처음 준비와 자세한 설명은 [`../unit3_deploy_jetson/README.md`](../unit3_deploy_jetson/README.md) 2절을 보세요.
 - 추론 창은 **q** 키로 닫습니다 (교재의 다른 웹캠 실습과 같음).
 - `ai_vision_lab` 폴더의 위치를 옮겼다면 `docker rm -f ai_vision` 으로 지운 뒤 다시 실행하세요 (폴더 연결은 컨테이너를 만들 때 정해집니다).
 - 예전 스크립트로 만든 컨테이너(`rps`)가 남아 있으면 `docker rm -f rps` 로 지워도 됩니다.
-- 예전 규칙(imgsz 480)으로 만든 `best.onnx` · `best_.engine` 이 남아 있다면 지우고 컨테이너 안에서 `python export_trt.py` 를 다시 실행하세요.
+- 예전 규칙(imgsz 480)으로 만든 `best.onnx` · `best_.engine` 이 남아 있다면 지우고 컨테이너 안에서 `python3 export_trt.py` 를 다시 실행하세요.
 - `.engine` 파일은 만든 환경의 TensorRT 버전에서만 동작합니다 (컨테이너 10.7, 호스트 conda 환경 10.3). 그래서 `app_trt.py` 를 실행하기 전에 같은 컨테이너에서 `export_trt.py` 로 엔진을 만들어야 합니다.
 - 창이 뜨지 않으면 호스트에서 `xhost +SI:localuser:root` 를 실행하세요 (스크립트가 매번 자동 실행합니다).
 
