@@ -22,15 +22,18 @@ sudo jetson_clocks         # 클럭 최대 고정
 yolo export model=best.pt format=engine half=True imgsz=416
 ls -lh best.*              # 세 파일이 모두 있는지 확인
 
-# 4) [컨테이너] 세 형식을 같은 웹캠으로 차례로 실행 → 속도 기록 (source=0 → 첫 번째 카메라, 창은 q 키로 닫는다)
+# 4) [컨테이너] 세 형식을 같은 웹캠으로 차례로 실행 → 잘 찾는지 확인 (source=0 → 첫 번째 카메라, 창은 q 키로 닫는다)
 #    순서: PyTorch 원본(.pt) → ONNX(.onnx) → TensorRT FP16(.engine)
 #    결과 영상(runs/detect/predict/0.avi)을 저장하지 않으려면 명령 끝에 save=False 를 붙입니다.
 yolo predict model=best.pt     source=0 imgsz=416 show=True
 yolo predict model=best.onnx   source=0 imgsz=416 show=True
 yolo predict model=best.engine source=0 imgsz=416 show=True
+
+# 5) [컨테이너] 세 형식의 속도를 재서 표로 보기 (창은 뜨지 않음) → 교재의 내 속도 기록 표에 적기
+python3 speed_compare.py
 exit                       # 나오기 → Jetson 터미널로 돌아옴
 
-# 5) [호스트] GPU·메모리 사용량 실시간 확인 (jtop 은 컨테이너가 아니라 호스트에서)
+# 6) [호스트] GPU·메모리 사용량 실시간 확인 (jtop 은 컨테이너가 아니라 호스트에서)
 sudo pip3 install -U jetson-stats     # 처음 한 번만 설치
 sudo reboot                           # 설치 후 재부팅해야 jtop 서비스가 켜짐
 jtop                                  # 재부팅 후 실행 (q 로 종료)
