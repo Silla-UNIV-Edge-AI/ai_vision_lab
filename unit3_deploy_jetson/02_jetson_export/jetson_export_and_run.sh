@@ -29,7 +29,7 @@ yolo predict model=best.pt     source=0 imgsz=416 show=True
 yolo predict model=best.onnx   source=0 imgsz=416 show=True
 yolo predict model=best.engine source=0 imgsz=416 show=True
 
-# 5) [컨테이너] 세 형식의 속도를 재서 표로 보기 (창은 뜨지 않음) → 교재의 내 속도 기록 표에 적기
+# 5) [컨테이너] 세 형식의 속도를 재서 표로 보기 (웹캠 창이 함께 뜸) → 교재의 내 속도 기록 표에 적기
 python3 speed_compare.py
 exit                       # 나오기 → Jetson 터미널로 돌아옴
 

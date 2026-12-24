@@ -19,7 +19,7 @@ for name in ['best.pt', 'best.onnx', 'best.engine']:
     results = YOLO(name, task='detect')(
         0,                              # 첫 번째 웹캠
         imgsz=416, rect=False,          # 세 형식 모두 416x416 으로 똑같이 계산
-        stream=True, verbose=False)
+        stream=True, verbose=False, show=True)
     for i, r in enumerate(results):
         if i >= SKIP:
             infer += r.speed['inference']     # 모델 추론 시간 (ms)
