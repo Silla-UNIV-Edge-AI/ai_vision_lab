@@ -1,13 +1,13 @@
 # 8장 터미널 명령 모음 (복사해서 한 줄씩 실행)
 
-# ── 8.3.3 STEP 1 설치 (Anaconda 설치는 8.3.1 · 8.3.2) ──
+# ── 8.3.4 STEP 1 설치 (Miniforge 설치는 8.3.1 · 8.3.2) ──
 conda create -n yolo11_env python=3.10 -y  # 가상환경 yolo11_env 만들기 (처음 한 번만)
 conda activate yolo11_env                    # 켜기 → 프롬프트 앞에 (yolo11_env) 표시
 pip install ultralytics                      # (yolo11_env) 안에 Ultralytics 설치
 
 cd ai_vision_lab/unit1_yolo11_basics   # 실습 폴더로 이동 (터미널을 열면 홈 폴더에서 시작)
 
-# ── 8.3.3 실습 파일 실행 ──
+# ── 8.3.4 실습 파일 실행 ──
 python lab1_detect.py                # STEP 2  준비 · 모델 · 예측
 python lab2_analyze.py               # STEP 4  결과를 코드로 읽기
 

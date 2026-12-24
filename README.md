@@ -12,7 +12,7 @@
 
 > 📂 **폴더 위치** — 이 `ai_vision_lab` 폴더를 **홈 폴더**에 둡니다.
 > - Jetson: `~/ai_vision_lab`
-> - PC: 터미널(Anaconda Prompt)을 열었을 때의 폴더 아래 `ai_vision_lab`
+> - PC: 터미널(Miniforge Prompt)을 열었을 때의 폴더 아래 `ai_vision_lab`
 >
 > 교재의 모든 경로는 이 위치를 기준으로 합니다.
 
@@ -38,10 +38,10 @@
 | [`unit3_deploy_jetson/`](unit3_deploy_jetson/) | 10장 | Colab + Jetson Orin Nano (Docker) | `01_reuse_model/`(10.1 · 10.2), `02_jetson_export/`(10.3 · 10.4), `03_thumbs_project/`(10.5 👍/👎 응용 프로젝트), `run_docker.sh`(10.1.1) |
 | [`unit4_pose_basics/`](unit4_pose_basics/) | 11장 (11.8) | PC (8장 환경) | 기초 실습 `lab1_first_pose.py` · `lab2_keypoints.py` · `lab2b_pose_logic.py`와 창으로 보는 `_cv.py` 3개, `bus.jpg`, 기대 결과 그림 |
 | [`unit5_6_pose_lab/`](unit5_6_pose_lab/) | 12 · 13장 | Jetson Orin Nano (Docker) | `run_docker.sh`, `jetson_check.py` · `jetson_check_cv.py`, `lab3_webcam.py` · `lab3b_realtime_info.py`, `angle.py`, `lab5` ~ `lab7`, `bus.jpg` |
-| [`unit7_8_face_recognition/`](unit7_8_face_recognition/) | 14 · 15장 | PC(Anaconda) → Jetson(Miniforge) | `lab0a` ~ `lab6`, 미니 프로젝트 2개, 실습 사진 `img/` |
+| [`unit7_8_face_recognition/`](unit7_8_face_recognition/) | 14 · 15장 | PC → Jetson (Miniforge) | `lab0a` ~ `lab6`, 미니 프로젝트 2개, 실습 사진 `img/` |
 
 > **실습 번호 메모**
-> - 8장 실습 파일은 `lab1`~`lab4` (8.3.3 STEP 2 · 4, 8.4.1 · 8.4.2)
+> - 8장 실습 파일은 `lab1`~`lab4` (8.3.4 STEP 2 · 4, 8.4.1 · 8.4.2)
 > - 자세 추정(11~13장)은 **얼굴 인식과 따로** 번호를 셉니다. 11장 PC 기초 실습은 실습 1 · 2 · 2-B (각 CV 실습 포함), 12장 Jetson은 실습 3 · 3-B, 13장은 실습 4~7.
 > - 14 · 15장 얼굴 인식은 실습 0 ~ 7.
 
@@ -66,12 +66,12 @@
 
 | 장 | 환경 | 설치 방법 |
 |---|---|---|
-| **8** | PC · conda 가상환경 `yolo11_env` (Python 3.10) | Anaconda 설치(교재 8.3.1 · 8.3.2) → `conda create -n yolo11_env python=3.10 -y` → `conda activate yolo11_env` → `pip install ultralytics` (교재 8.3.3 STEP 1) |
+| **8** | PC · conda 가상환경 `yolo11_env` (Python 3.10) | Miniforge 설치(교재 8.3.1 · 8.3.2) → `conda create -n yolo11_env python=3.10 -y` → `conda activate yolo11_env` → `pip install ultralytics` (교재 8.3.4 STEP 1) |
 | **9** | Google Colab | 노트북 셀 안에서 설치 (Roboflow API Key 필요 — 교재 9.1.3) |
 | **10** | Jetson Orin Nano (JetPack 6) · Docker 컨테이너 | 각 실습 폴더의 `run_docker.sh` (교재 10.1.1, 이미지 `ultralytics-jetson:gui`) + 이 폴더의 `setup_container.sh` · 처음 한 번 Docker 설치와 이미지 만들기는 [`unit3_deploy_jetson/README.md` 2.1절](unit3_deploy_jetson/README.md) |
 | **11** | 8장과 같은 PC 환경 (conda `yolo11_env`) | 추가 설치 없음 |
 | **12 · 13** | 10장과 같은 Docker 컨테이너 | `unit5_6_pose_lab/run_docker.sh` (10장과 같은 파일, 교재 12.1.2) |
-| **14 · 15** | conda 가상환경 `face_env` (PC: Anaconda, Jetson: Miniforge) | `conda env create -f unit7_8_face_recognition/environment.yml` (교재 14.2.3, Jetson은 15.4.1) |
+| **14 · 15** | conda 가상환경 `face_env` (PC · Jetson 모두 Miniforge) | `conda env create -f unit7_8_face_recognition/environment.yml` (교재 14.2.3, Jetson은 15.4.1) |
 
 ### 메모
 
@@ -113,7 +113,7 @@ cd ai_vision_lab/unit1_yolo11_basics
 ```
 
 Jetson에서는 Docker와 이미지를 준비한 뒤([`unit3_deploy_jetson/README.md` 2.1절](unit3_deploy_jetson/README.md)) `~/ai_vision_lab`에 그대로 두면 모든 `run_docker.sh`가 바로 동작합니다.
-PC에서는 터미널(Anaconda Prompt)을 열었을 때의 폴더에 두세요.
+PC에서는 터미널(Miniforge Prompt)을 열었을 때의 폴더에 두세요.
 
 ---
 

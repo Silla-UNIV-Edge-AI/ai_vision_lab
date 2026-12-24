@@ -1,6 +1,6 @@
 # 📘 14 · 15장 · 내 얼굴을 알아보는 AI 만들기
 
-> 교재 14 · 15장 (얼굴 인식) | 실행 환경: PC(Anaconda) → Jetson(Miniforge) · conda `face_env`
+> 교재 14 · 15장 (얼굴 인식) | 실행 환경: PC → Jetson (Miniforge) · conda `face_env`
 
 교재 14 · 15장(얼굴 인식)의 모든 실습 코드입니다.
 파일 이름 순서(lab0 → lab6)가 곧 수업 순서입니다.
