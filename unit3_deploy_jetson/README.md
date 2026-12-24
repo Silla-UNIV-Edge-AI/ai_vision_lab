@@ -24,6 +24,9 @@ Jetson 공통 준비(JetPack 6 · DisplayPort 화면 · 웹캠 · 성능 모드)
 
 ## 2. Docker 컨테이너에서 실행 (`run_docker.sh`) — 교재 10.1.1
 
+> **⏰ 수업 전에 한 번 실행해 두세요.** 처음에는 이미지(약 7.6GB)와 추가 패키지를 내려받느라 오래 걸립니다. 웹캠을 꽂고 인터넷에 연결한 상태에서 2.1의 이미지 만들기와 2.2의 `./run_docker.sh` 를 미리 한 번 실행하고, `>> 준비 완료` 가 나오면 `exit` 로 나옵니다. 그러면 수업에서는 `./run_docker.sh` 만 실행하면 됩니다.
+> 준비되었는지 확인: `docker images ultralytics-jetson` 에 `gui`, `docker ps -a` 에 `ai_vision` 이 보이면 됩니다.
+
 ### 2.1 준비 — Docker 설치와 이미지 만들기 (Jetson마다 처음 한 번)
 Jetson 터미널에서 실행합니다(인터넷 필요). `docker images ultralytics-jetson` 을 실행했을 때 `gui` 가 보이면 이미 준비된 것이니 2.2로 넘어가세요.
 
