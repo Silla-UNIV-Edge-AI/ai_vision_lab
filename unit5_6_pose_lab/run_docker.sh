@@ -5,7 +5,7 @@
 #   사용법 : 실습 폴더에서 ./run_docker.sh  →  python3 파일.py · yolo ...  →  exit
 #   지우기 : docker rm -f ai_vision   (컨테이너를 다시 만들고 싶을 때)
 
-IMAGE="ultralytics-jetson:gui"      # 실습용 Docker 이미지
+IMAGE="ultralytics-jetson:gui"      # 실습용 Docker 이미지, tag : gui
 NAME="ai_vision"                    # 컨테이너 이름
 CAM="/dev/video0"                   # USB 웹캠 (ls /dev/video* 로 확인)
 LAB_DIR="$HOME/ai_vision_lab"       # 실습 코드 폴더 → 컨테이너 안에서는 /workspace
