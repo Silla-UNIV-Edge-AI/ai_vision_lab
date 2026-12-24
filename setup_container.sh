@@ -1,4 +1,6 @@
 #!/bin/bash
+# AI 비전 실습용 컨테이너의 초기 환경 설정 (ONNX Runtime 호환 문제 해결, YOLO 결과 폴더 지정, roboflow · Jupyter 설치)
+#
 # 컨테이너를 처음 만들 때 run_docker.sh 가 한 번 실행합니다 (컨테이너 안에서 실행 · 인터넷 필요)
 # 실패했다면 컨테이너 안에서 다시 실행:  bash /workspace/setup_container.sh
 PIP="pip install -q --root-user-action=ignore"

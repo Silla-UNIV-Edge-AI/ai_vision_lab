@@ -1,5 +1,7 @@
 #!/bin/bash
 # Jetson 실습(10 · 12 · 13장) – Docker 컨테이너에 들어가기
+# 실습용 컨테이너를 만들고(처음 한 번) 그 안으로 들어가는 스크립트
+#
 #   사용법 : 실습 폴더에서 ./run_docker.sh  →  python3 파일.py · yolo ...  →  exit
 #   지우기 : docker rm -f ai_vision   (컨테이너를 다시 만들고 싶을 때)
 
