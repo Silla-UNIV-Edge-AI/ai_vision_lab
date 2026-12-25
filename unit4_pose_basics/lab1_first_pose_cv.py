@@ -8,6 +8,6 @@ from ultralytics import YOLO
 
 pose = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
 
-cv2.imshow("pose", pose.plot())
+cv2.imshow("pose", pose.plot(boxes=False))   # 관절 점 + 뼈대만 (박스 없음)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
