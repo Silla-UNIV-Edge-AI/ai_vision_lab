@@ -22,7 +22,7 @@ ls -lh best.*
 # STEP 10. 예측 (모델: best.engine 자동 선택)
 python3 predict.py my_photo.jpg --show       # 사진 → my_photo_result.jpg
 python3 predict.py --webcam                  # 웹캠 실시간 (q 종료, FPS 표시)
-python3 predict.py --webcam --conf 0.3       # 놓치는 손이 많을 때
+python3 predict.py --webcam --conf 0.15      # 놓치는 손이 많을 때
 python3 predict.py --webcam --conf 0.7       # 엉뚱한 것을 잡을 때
 # CPU 추론 (.engine 은 GPU 전용)
 python3 predict.py my_photo.jpg --model best.onnx --device cpu

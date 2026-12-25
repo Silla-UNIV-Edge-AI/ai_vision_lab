@@ -115,7 +115,11 @@ exit
 
 STEP 9 · 10의 명령은 `run_examples.sh` 에 모아 두었습니다.
 
+- 노트북에는 Colab(T4)에서 실행한 결과가 저장되어 있습니다(20 epoch, 검증 mAP50 0.978 · mAP50-95 0.720). 내 결과와 비교해 보세요.
+- 이 폴더의 `best.pt` 는 미리 학습해 둔 엄지 모델입니다. 직접 학습한 `best_thumbs.pt` 가 있으면 덮어쓰고, 없으면 그대로 STEP 9의 변환부터 하면 됩니다.
+- 예측할 손 사진은 직접 찍어 `my_photo.jpg` 라는 이름으로 이 폴더에 넣습니다(저장소에는 들어 있지 않음).
 - `predict.py`는 모델을 지정하지 않으면 `best.engine → best.onnx → best.pt` 순서로 찾아 쓰고, 고른 파일을 첫 줄에 보여 줍니다.
+- 신뢰도 기준은 기본 0.25입니다. 놓치는 손이 많으면 `--conf 0.15` 로 낮추고, 엉뚱한 것을 잡으면 `--conf 0.7` 로 높입니다.
 - `.engine` 파일은 **변환한 그 Jetson · 그 환경 전용**입니다. `best.pt`를 바꾸면 다시 변환하세요.
 - 데이터셋: Roboflow Universe `mendeteksi-thumbs-up-thumbs-down / thumbs-up-thumbs-down-zobmd` version 3 (CC BY 4.0)
 

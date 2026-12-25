@@ -9,7 +9,7 @@
     python predict.py 사진.jpg --show             # 결과 창으로 보기
     python predict.py --webcam                    # USB 웹캠 실시간 (q 종료, FPS 표시)
     python predict.py --webcam --cam 1            # /dev/video1 사용 (Docker: run_docker.sh 의 CAM 도 바꾸고 컨테이너를 다시 만듦)
-    python predict.py 사진.jpg --conf 0.3         # 신뢰도 기준 조정 (기본 0.5)
+    python predict.py 사진.jpg --conf 0.3         # 신뢰도 기준 조정 (기본 0.25)
     python predict.py 사진.jpg --model best.onnx --device cpu   # CPU 추론 (.engine은 GPU 전용)
 ▶ 결과 : 모델: best.engine
          Thumbs-up    conf=0.93 box=(120, 85, 410, 460)
@@ -27,7 +27,7 @@ parser.add_argument("image", nargs="?", help="예측할 사진 파일")
 parser.add_argument("--webcam", action="store_true", help="USB 웹캠 실시간 예측")
 parser.add_argument("--cam", type=int, default=0, help="카메라 번호 (기본 0 = /dev/video0)")
 parser.add_argument("--model", help="모델 파일 (기본: best.engine → best.onnx → best.pt)")
-parser.add_argument("--conf", type=float, default=0.5, help="신뢰도 기준 (기본 0.5)")
+parser.add_argument("--conf", type=float, default=0.25, help="신뢰도 기준 (기본 0.25)")
 parser.add_argument("--device", help="0 = GPU, cpu = CPU")
 parser.add_argument("--show", action="store_true", help="결과를 창으로 보기")
 args = parser.parse_args()
