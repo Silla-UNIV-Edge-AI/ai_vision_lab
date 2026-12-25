@@ -22,7 +22,7 @@ while True:
     if not ok:
         break
     result = model(frame, verbose=False)[0]
-    image = result.plot()
+    image = result.plot(boxes=False)   # 점과 뼈대만 (박스 없음)
 
     if len(result.boxes) > 0:
         p = result.keypoints.xy[0].tolist()

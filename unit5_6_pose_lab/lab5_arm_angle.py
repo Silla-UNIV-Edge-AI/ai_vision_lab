@@ -19,7 +19,7 @@ while True:
     if not ok:
         break
     result = model(frame, verbose=False)[0]
-    image = result.plot()
+    image = result.plot(boxes=False)   # 점과 뼈대만 (박스 없음)
 
     if len(result.boxes) > 0:                     # 사람이 1명 이상 있으면
         p = result.keypoints.xy[0].tolist()       # 첫 번째 사람의 점 17개

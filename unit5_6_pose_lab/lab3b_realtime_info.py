@@ -20,7 +20,7 @@ while True:
     if not ok:
         break
     result = model(frame, verbose=False)[0]      # 2) AI로 관절 찾기
-    image = result.plot()                        # 3) 점과 뼈대 그리기
+    image = result.plot(boxes=False)             # 3) 점과 뼈대만 그리기 (박스 없음)
 
     # 4) 숫자 정보 계산
     now = time.time()
