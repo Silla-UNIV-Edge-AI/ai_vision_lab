@@ -30,11 +30,15 @@
 | 실습 6 | `lab6_squat.py` | 스쿼트 횟수 세기 | 13.3 |
 | 실습 7 | `lab7_tensorrt.py`, `speed_compare.py` | TensorRT 변환 · 속도를 재서 표로 비교 | 13.4 |
 
+결과 그림과 웹캠 창에는 **바운딩 박스 없이 관절 점과 뼈대만** 나옵니다. 박스도 보려면 아래 옵션을 지우면 됩니다.
+- `jetson_check.py`, `jetson_check_cv.py`, 실습 3 · 3-B · 5 · 6 → `boxes=False`
+- 실습 7 (`lab7_tensorrt.py`, `speed_compare.py`) → `show_boxes=False`
+
 ---
 
 ## 3. 기대 결과
 
-- `jetson_check.py` → `GPU 사용 가능: True`, GPU 이름(Orin), 3회차 이후 추론 시간이 PC보다 짧음, 사람 4명
+- `jetson_check.py` → `GPU 사용 가능: True`, GPU 이름(Orin), 3회차 이후 추론 시간이 PC보다 짧음, 사람 4명, `result_jetson.jpg` 저장 (관절 점 + 뼈대, 박스 없음)
 - `angle.py` → `90.0`, `180.0`, `5.710593137499633`
 - 웹캠 실습은 **q 키**로 종료합니다. 관절 번호는 교재 11.3(17개의 키포인트) 참고.
 - `GPU 사용 가능: False`가 나오면 `exit` 후 `docker rm -f ai_vision` 으로 컨테이너를 지우고 다시 들어가세요(`--runtime=nvidia` 필요, 교재 10.1.1 · 부록 A).
