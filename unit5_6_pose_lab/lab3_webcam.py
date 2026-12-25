@@ -18,7 +18,7 @@ while True:
     if not ok:
         break
     result = model(frame, verbose=False)[0]  # 2) AI로 관절 찾기
-    image = result.plot()                    # 3) 점과 뼈대 그리기
+    image = result.plot(boxes=False)         # 3) 점과 뼈대만 그리기 (박스 없음)
     cv2.imshow("Pose", image)                # 4) 화면에 보여주기
     if cv2.waitKey(1) == ord("q"):           # q 키를 누르면 끝
         break
