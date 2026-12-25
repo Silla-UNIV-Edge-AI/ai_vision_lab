@@ -40,7 +40,14 @@ for a, b in SKELETON:
 for i, (x, y) in enumerate(points):
     if scores[i] < 0.5:
         continue
-    cv2.circle(image, (int(x), int(y)), 4, (0, 0, 255), -1)
+    # 손 들기(UP/DOWN) 판단에 쓰는 두 점은 크고 분명한 색으로 강조
+    if i == 6:        # 오른어깨 : 시안
+        radius, color = 8, (255, 255, 0)
+    elif i == 10:     # 오른손목 : 마젠타
+        radius, color = 8, (255, 0, 255)
+    else:
+        radius, color = 4, (0, 0, 255)
+    cv2.circle(image, (int(x), int(y)), radius, color, -1)
 
 cv2.putText(image, status, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
 cv2.imshow("pose logic (person 0)", image)

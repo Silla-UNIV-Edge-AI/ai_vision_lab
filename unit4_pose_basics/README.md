@@ -22,12 +22,14 @@ python lab2b_pose_logic.py           # 이어서 lab2b_pose_logic_cv.py
 
 | 실습 | 파일 | 확인하는 이론 | 교재 | 결과 |
 |---|---|---|---|---|
-| 실습 1 | `lab1_first_pose.py` | 객체 탐지(박스) vs 키포인트 검출(박스 + 관절 점) | 11.8.2 (← 11.1.3) | `detect.jpg`, `pose.jpg`, 결과 모양 (4, 17, 2) |
+| 실습 1 | `lab1_first_pose.py` | 객체 탐지(박스) vs 키포인트 검출(박스 + 관절 점) | 11.8.2 (← 11.1.3) | `detect.jpg`(박스만), `pose.jpg`(관절 점 + 뼈대, 박스 없음), 결과 모양 (4, 17, 2) |
 | 실습 1-CV | `lab1_first_pose_cv.py` | 결과 그림을 파일 대신 창으로 보기 | 11.8.3 | 결과 창 (아무 키로 종료) |
 | 실습 2 | `lab2_keypoints.py` | 17개 번호 · 좌우 규칙, 좌표 · 신뢰도 | 11.8.4 (← 11.3 · 11.4) | 17줄 좌표 출력 + `numbers.jpg` |
 | 실습 2-CV | `lab2_keypoints_cv.py` | 모든 사람의 점 · 번호 · 뼈대를 직접 그려 창으로 보기 | 11.8.5 | 결과 창 |
+| 실습 2-CV 응용 | `lab2_keypoints_cv_modify.py` | 몸통에 X자 선(5-12, 6-11)을 마젠타로 추가 | 11.8.5 | 결과 창 |
 | 실습 2-B | `lab2b_pose_logic.py` | y는 아래로 커짐, 신뢰도 거르기, 좌표로 손 들기 판단 | 11.8.6 (← 11.4 · 11.3) | 터미널 출력 |
-| 실습 2-B CV | `lab2b_pose_logic_cv.py` | 판단 결과를 첫 번째 사람 위에 그려 창으로 보기 | 11.8.7 | 결과 창 |
+| 실습 2-B CV | `lab2b_pose_logic_cv.py` | 판단 결과를 첫 번째 사람 위에 그려 창으로 보기 (오른어깨 시안 · 오른손목 마젠타로 강조) | 11.8.7 | 결과 창 |
+| 실습 2-B CV 응용 | `lab2b_pose_logic_cv_modify.py` | 가운데 사람(인덱스 2)의 오른손 · 왼손을 모두 판단 (UP 초록 · DOWN 빨강) | 11.8.7 | 결과 창 |
 
 `expected_results/` 폴더에 실행하면 나와야 하는 그림(detect.jpg · pose.jpg · numbers.jpg)이 있습니다. 내 결과와 비교해 보세요.
 

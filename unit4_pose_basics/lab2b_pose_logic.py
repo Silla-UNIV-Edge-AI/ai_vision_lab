@@ -16,6 +16,7 @@ scores = result.keypoints.conf[0].tolist()
 
 # 1) 주의! 화면에서는 y가 아래로 갈수록 커진다.
 #    → 머리(코)는 y가 작고, 발은 y가 크다.
+# points[0][0]은 코의 x, points[0][1]은 코의 y 좌표
 print("코 y =", round(points[0][1]), "/ 오른발목 y =", round(points[16][1]))
 
 # 2) 신뢰도 0.5 미만은 "못 찾은 점"으로 취급 (좌표가 엉터리일 수 있음)
