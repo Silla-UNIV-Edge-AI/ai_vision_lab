@@ -21,5 +21,5 @@ for i in range(5):
     print(f"{i + 1}회차 추론 시간: {result.speed['inference']:.1f} ms")
 
 # 3) 결과 저장 – 11장 PC 결과(사람 4명)와 같은지 확인
-result.save("result_jetson.jpg")
+result.save("result_jetson.jpg", boxes=False)   # 관절 점 + 뼈대만 (박스 없음)
 print("찾은 사람 수:", len(result.boxes), "명 → result_jetson.jpg 저장")
