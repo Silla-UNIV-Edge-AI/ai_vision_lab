@@ -1,9 +1,10 @@
 """
-[10.5.2 ⑥] Thumbs-up / Thumbs-down 예측 – 사진 또는 USB 웹캠
-교재: 10장 10.5.2 (실행 방법 – 예측)
+[10.5 STEP 9 · 10] Thumbs-up / Thumbs-down 예측 – 사진 또는 USB 웹캠
+교재: 10장 10.5.5
 
-▶ 준비 : train.ipynb로 만든 모델 (best.engine → best.onnx → best.pt 순으로 있는 것을 자동 선택)
-▶ 실행 : (Docker 컨테이너 안에서는 python3 predict.py … – 교재 10.5.2)
+▶ 준비 : Colab에서 학습한 best.pt 를 이 폴더에 복사 → best.engine 으로 변환
+         (모델은 best.engine → best.onnx → best.pt 순으로 있는 것을 자동 선택)
+▶ 실행 : (Docker 컨테이너 안에서는 python3 predict.py … – 교재 10.5.5)
     python predict.py 사진.jpg                    # 결과 → 사진과 같은 폴더에 사진_result.jpg
     python predict.py 사진.jpg --show             # 결과 창으로 보기
     python predict.py --webcam                    # USB 웹캠 실시간 (q 종료, FPS 표시)
@@ -31,13 +32,14 @@ parser.add_argument("--device", help="0 = GPU, cpu = CPU")
 parser.add_argument("--show", action="store_true", help="결과를 창으로 보기")
 args = parser.parse_args()
 
-# 2) 모델 고르기 – 이 폴더 → 학습 폴더 순으로, 빠른 형식부터
+# 2) 모델 고르기 – 빠른 형식부터 (runs/… 는 Jetson에서 직접 학습했을 때의 폴더)
 weights = "runs/detect/thumb/weights"
 candidates = [args.model] if args.model else [
-    "best.engine", f"{weights}/best.engine", "best.onnx", f"{weights}/best.onnx", f"{weights}/best.pt"]
+    "best.engine", f"{weights}/best.engine", "best.onnx", f"{weights}/best.onnx",
+    "best.pt", f"{weights}/best.pt"]
 model_path = next((m for m in candidates if os.path.exists(m)), None)
 if model_path is None:
-    raise SystemExit("모델 파일이 없습니다. train.ipynb로 먼저 학습 · 변환하세요.")
+    raise SystemExit("모델 파일이 없습니다. Colab에서 받은 best_thumbs.pt 를 이 폴더에 best.pt 로 복사하세요 (교재 10.5.5 STEP 9).")
 print("모델:", model_path)
 model = YOLO(model_path, task="detect")
 

@@ -83,11 +83,10 @@ yolo predict model=best.engine source=0 imgsz=416 show=True
 python3 speed_compare.py                 # 세 형식의 속도를 재서 표로 보기
 exit
 
-cd ../03_thumbs_project
+cd ../03_thumbs_project                  # 학습은 Colab에서 (3절)
+cp ~/Downloads/best_thumbs.pt best.pt    # Colab에서 받은 엄지 모델
 ./run_docker.sh                          # 들어가기 (아래는 모두 컨테이너 안)
-export ROBOFLOW_API_KEY=내키
-python3 download_dataset.py
-jupyter notebook                         # Jetson 브라우저에서 http://localhost:8888 → train.ipynb (종료 Ctrl+C)
+yolo export model=best.pt format=engine half=True imgsz=640 workspace=2
 python3 predict.py --webcam
 exit
 ```
@@ -107,19 +106,29 @@ exit
 
 ---
 
-## 3. 03_thumbs_project — 순서
+## 3. 03_thumbs_project — 9장과 같은 방법으로 학습하고 Jetson에서 예측 (교재 10.5)
+| STEP | 하는 곳 | 하는 일 |
+|---|---|---|
+| 1 ~ 8 | Colab (T4 GPU) | `Thumbs_finetuning_step_by_step.ipynb` — 9장 노트북과 STEP · 셀 번호가 같음 → `best_thumbs.pt` 내려받기 |
+| 9 | Jetson (Docker) | `best_thumbs.pt` 를 이 폴더에 `best.pt` 로 복사 → TensorRT 변환 (`imgsz=640`) |
+| 10 | Jetson (Docker) | `predict.py` 로 사진 · 웹캠 예측 |
+
+STEP 9 · 10의 명령은 `run_examples.sh` 에 모아 두었습니다.
+
+- `predict.py`는 모델을 지정하지 않으면 `best.engine → best.onnx → best.pt` 순서로 찾아 쓰고, 고른 파일을 첫 줄에 보여 줍니다.
+- `.engine` 파일은 **변환한 그 Jetson · 그 환경 전용**입니다. `best.pt`를 바꾸면 다시 변환하세요.
+- 데이터셋: Roboflow Universe `mendeteksi-thumbs-up-thumbs-down / thumbs-up-thumbs-down-zobmd` version 3 (CC BY 4.0)
+
+### (선택) Jetson에서 직접 학습하기
+메모리(8GB)가 빠듯하고 Colab보다 오래 걸립니다. 컨테이너 안에서 실행합니다.
 ```bash
-pip install -r requirements.txt            # 호스트 conda 환경만. Docker 컨테이너는 설치하지 말 것 (처음 만들 때 설치됨)
 export ROBOFLOW_API_KEY=내키
-python download_dataset.py                 # ① dataset/ 폴더 받기 (CC BY 4.0)
-jupyter notebook train.ipynb               # ②~⑤ 환경 확인 → 학습 → 평가 → ONNX · TensorRT 변환
-python predict.py dataset/test/images/사진이름.jpg   # ⑥ 사진 예측 → 사진이름_result.jpg
-python predict.py --webcam                 # ⑥ 웹캠 실시간 (q 종료, FPS 표시)
+python3 download_dataset.py                # dataset/ 폴더 받기
+jupyter notebook                           # Jetson 브라우저 http://localhost:8888 → train.ipynb (종료 Ctrl+C)
+python3 predict.py --webcam
 ```
-- 위 명령은 호스트 conda 환경 기준입니다. Docker 컨테이너에서는 `./run_docker.sh` 로 들어가 `python3 …` · `jupyter notebook` 으로 실행합니다 (위 "Docker 컨테이너에서 실행" 참고).
-- `predict.py`는 모델을 지정하지 않으면 `best.engine → best.onnx → best.pt` 순서로, 이 폴더와 `runs/detect/thumb/weights/`에서 찾아 씁니다. 노트북 ⑤가 변환 파일을 이 폴더로 복사합니다.
-- `.engine` 파일은 **변환한 그 Jetson 전용**입니다. 다른 장비에서는 다시 변환하세요.
-- 수업에서는 안내 · 시연을 하고, 학습(20 epoch)은 수업 외 과제로 진행합니다(교재 10.5).
+- 노트북 마지막 셀이 `best.onnx` · `best.engine` 을 이 폴더로 복사합니다.
+- 호스트 conda 환경(교재 부록 C)에서 할 때만 `pip install -r requirements.txt` 를 먼저 실행합니다. 컨테이너에서는 실행하지 마세요.
 
 ---
 
