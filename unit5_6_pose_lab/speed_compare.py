@@ -22,7 +22,7 @@ for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine', 'yolo11s-pose.engine']:
     results = YOLO(name, task='pose')(
         0,                              # 첫 번째 웹캠
         imgsz=640, rect=False,          # 모든 모델을 640x640 으로 똑같이 계산
-        stream=True, verbose=False, show=True)
+        stream=True, verbose=False, show=True, show_boxes=False)   # 창에는 점과 뼈대만 (박스 없음)
     for i, r in enumerate(results):
         if i >= SKIP:
             infer += r.speed['inference']     # 모델 추론 시간 (ms)

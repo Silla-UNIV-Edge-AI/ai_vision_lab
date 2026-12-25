@@ -13,4 +13,4 @@ model = YOLO("yolo11n-pose.pt")
 model.export(format="engine", half=True)      # .pt -> .engine (몇 분 걸림)
 
 fast_model = YOLO("yolo11n-pose.engine")      # 변환된 엔진 불러오기
-fast_model.predict(source=0, show=True)       # 웹캠으로 실행 (속도 비교해 보기)
+fast_model.predict(source=0, show=True, show_boxes=False)   # 웹캠으로 실행 (속도 비교해 보기, 박스 없음)
