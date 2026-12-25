@@ -4,7 +4,7 @@
 
 ▶ 준비 : PC에서 pip install ultralytics (8장과 같은 환경), bus.jpg
 ▶ 실행 : python lab1_first_pose.py
-▶ 결과 : detect.jpg(박스만) · pose.jpg(박스 + 관절 점) 저장, 결과 숫자 출력
+▶ 결과 : detect.jpg(박스만) · pose.jpg(관절 점 + 뼈대) 저장, 결과 숫자 출력
 """
 from ultralytics import YOLO
 
@@ -18,7 +18,7 @@ pose = pose_model("bus.jpg", verbose=False)[0]
 
 # 3) 결과 그림 저장
 det.save("detect.jpg")     # 박스만
-pose.save("pose.jpg", boxes=False)      # 박스 + 관절 점 + 뼈대
+pose.save("pose.jpg", boxes=False)      # 관절 점 + 뼈대
 
 # 4) 결과 숫자 비교
 print("[객체 탐지] 찾은 물체:", [det.names[int(c)] for c in det.boxes.cls])
