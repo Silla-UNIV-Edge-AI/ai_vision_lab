@@ -23,5 +23,5 @@ for i in range(5):
 
 # 3) 결과를 화면에 보여 주기 – 11장 PC 결과(사람 4명)와 같은지 확인
 print("찾은 사람 수:", len(result.boxes), "명")
-cv2.imshow("Jetson Pose", result.plot(boxes=False))   # 점과 뼈대만 그린 그림을 창으로 보기 (박스 없음)
-cv2.waitKey(0)                             # 키를 누를 때까지 기다림
+cv2.imshow("Jetson Pose", result.plot(boxes=False))   # 관절 점 + 뼈대만 (박스 없음)
+cv2.waitKey(0)                                        # 키를 누를 때까지 기다림
