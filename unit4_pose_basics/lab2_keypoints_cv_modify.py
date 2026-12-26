@@ -28,7 +28,9 @@ DEFAULT_COLOR = (0, 255, 255)    # 노랑 (B, G, R)
 X_COLOR       = (255, 0, 255)    # 마젠타 - X자 선 전용
 X_PAIRS       = {(5, 12), (6, 11)}
 
-result = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
+model = YOLO("yolo11n-pose.pt")
+model("bus.jpg", verbose=False)              # 첫 추론은 준비 시간이 들어가 느리므로 FPS 계산에서 뺌
+result = model("bus.jpg", verbose=False)[0]
 all_points = result.keypoints.xy.tolist()
 all_scores = result.keypoints.conf.tolist()
 
@@ -56,5 +58,7 @@ for points, scores in zip(all_points, all_scores):
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
 
 cv2.imshow("keypoints", image)
+fps = 1000 / sum(result.speed.values())     # 전처리 + 모델 추론 + 후처리 (ms) → FPS
+cv2.setWindowTitle("keypoints", f"keypoints | yolo11n-pose.pt (PyTorch) | {fps:.0f} FPS")
 cv2.waitKey(0)
 cv2.destroyAllWindows()

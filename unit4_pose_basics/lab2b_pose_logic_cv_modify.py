@@ -18,7 +18,9 @@ SKELETON = [(0,1),(0,2),(1,3),(2,4),(5,6),(5,7),(7,9),(6,8),(8,10),
 
 PERSON = 2   # 0 = 첫 번째, 2 = 세 번째(가운데) 사람
 
-result = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
+model = YOLO("yolo11n-pose.pt")
+model("bus.jpg", verbose=False)              # 첫 추론은 준비 시간이 들어가 느리므로 FPS 계산에서 뺌
+result = model("bus.jpg", verbose=False)[0]
 points = result.keypoints.xy[PERSON].tolist()      # 가운데 사람의 관절 17개
 scores = result.keypoints.conf[PERSON].tolist()
 
@@ -80,5 +82,7 @@ cv2.putText(image, left_status,  (text_x, int(points[16][1]) + 80),
             cv2.FONT_HERSHEY_SIMPLEX, 0.8, left_color,  2)
 
 cv2.imshow(f"pose logic (person {PERSON})", image)
+fps = 1000 / sum(result.speed.values())     # 전처리 + 모델 추론 + 후처리 (ms) → FPS
+cv2.setWindowTitle(f"pose logic (person {PERSON})", f"pose logic (person {PERSON}) | yolo11n-pose.pt (PyTorch) | {fps:.0f} FPS")
 cv2.waitKey(0)
 cv2.destroyAllWindows()

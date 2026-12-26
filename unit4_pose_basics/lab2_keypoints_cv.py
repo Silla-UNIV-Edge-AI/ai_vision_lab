@@ -15,7 +15,9 @@ SKELETON = [(0,1),(0,2),(1,3),(2,4),                     # 얼굴
             (5,6),(5,11),(6,12),(11,12),                 # 몸통
             (11,13),(13,15),(12,14),(14,16)]             # 다리
 
-result = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
+model = YOLO("yolo11n-pose.pt")
+model("bus.jpg", verbose=False)              # 첫 추론은 준비 시간이 들어가 느리므로 FPS 계산에서 뺌
+result = model("bus.jpg", verbose=False)[0]
 all_points = result.keypoints.xy.tolist()
 all_scores = result.keypoints.conf.tolist()
 
@@ -42,5 +44,7 @@ for points, scores in zip(all_points, all_scores):
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
 
 cv2.imshow("keypoints", image)
+fps = 1000 / sum(result.speed.values())     # 전처리 + 모델 추론 + 후처리 (ms) → FPS
+cv2.setWindowTitle("keypoints", f"keypoints | yolo11n-pose.pt (PyTorch) | {fps:.0f} FPS")
 cv2.waitKey(0)
 cv2.destroyAllWindows()

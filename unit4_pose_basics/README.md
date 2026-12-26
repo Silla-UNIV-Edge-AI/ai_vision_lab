@@ -31,6 +31,8 @@ python lab2b_pose_logic.py           # 이어서 lab2b_pose_logic_cv.py
 | 실습 2-B CV | `lab2b_pose_logic_cv.py` | 판단 결과를 첫 번째 사람 위에 그려 창으로 보기 – 뼈대 · 점 · 글자, 박스 없음 (오른어깨 시안 · 오른손목 마젠타로 강조) | 11.8.7 | 결과 창 |
 | 실습 2-B CV 응용 | `lab2b_pose_logic_cv_modify.py` | 가운데 사람(인덱스 2)의 오른손 · 왼손을 모두 판단, 박스 없음 (UP 초록 · DOWN 빨강) | 11.8.7 | 결과 창 |
 
+창으로 보는 파일(`_cv`)은 창 제목에 `keypoints | yolo11n-pose.pt (PyTorch) | 32 FPS`처럼 모델명과 FPS가 나옵니다. FPS는 두 번째 추론의 전처리 + 추론 + 후처리 시간으로 계산하며, PC 성능에 따라 다릅니다.
+
 `expected_results/` 폴더에 실행하면 나와야 하는 그림(detect.jpg · pose.jpg · numbers.jpg)이 있습니다. 내 결과와 비교해 보세요.
 
 ---
