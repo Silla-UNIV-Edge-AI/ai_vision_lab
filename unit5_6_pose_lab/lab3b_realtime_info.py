@@ -11,9 +11,12 @@ import time
 import cv2
 from ultralytics import YOLO
 
-model = YOLO("yolo11n-pose.pt")     # 13장 실습 7 뒤에는 "yolo11n-pose.engine"으로 바꿔 비교
+name = "yolo11n-pose.pt"            # 13장 실습 7 뒤에는 "yolo11n-pose.engine"으로 바꿔 비교
+engine = "TensorRT" if name.endswith(".engine") else "PyTorch"
+model = YOLO(name)
 cap = cv2.VideoCapture(0)
 prev = time.time()
+times = []                          # 최근 15프레임의 한 장당 걸린 시간 (초)
 
 while True:
     ok, frame = cap.read()                       # 1) 카메라에서 사진 한 장 받기
@@ -25,6 +28,7 @@ while True:
     # 4) 숫자 정보 계산
     now = time.time()
     fps = 1 / (now - prev)                       # 1초에 몇 장을 처리하나
+    times.append(now - prev)
     prev = now
     people = len(result.boxes)                   # 찾은 사람 수
     ms = result.speed["inference"]               # AI 계산(추론)에 걸린 시간
@@ -41,6 +45,9 @@ while True:
         cv2.putText(image, label, pos, cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)    # 초록 글자
 
     cv2.imshow("Pose Info", image)               # 6) 화면에 보여 주기
+    if len(times) == 15:                         # 15프레임(약 0.5초)마다 창 제목 : 모델명 (엔진) | 실시간 FPS
+        cv2.setWindowTitle("Pose Info", f"Pose Info | {name} ({engine}) | {15 / sum(times):.0f} FPS")
+        times = []
     if cv2.waitKey(1) == ord("q"):               # q 키를 누르면 끝
         break
 
