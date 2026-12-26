@@ -100,11 +100,7 @@ exit                                        # (컨테이너 안) 나오기
    ```bash
    yolo predict model=yolo11n-pose.engine source=0 show=True show_boxes=False
    ```
-2. (선택) `yolo11s`도 비교하려면 먼저 변환합니다. 하지 않으면 그 줄은 건너뜁니다.
-   ```bash
-   yolo export model=yolo11s-pose.pt format=engine half=True
-   ```
-3. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 내며, 다 재면 저절로 다음 모델로 넘어갑니다. **q**를 누르면 그 모델의 측정만 일찍 끝납니다.
+2. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 내며, 다 재면 저절로 다음 모델로 넘어갑니다. **q**를 누르면 그 모델의 측정만 일찍 끝납니다.
 
 | 표의 칸 | 뜻 |
 |---|---|
@@ -127,7 +123,7 @@ exit                                        # (컨테이너 안) 나오기
 | 웹캠 창이 뜨지 않고 바로 끝남 | 카메라를 열지 못한 것입니다. 웹캠을 뺐다 꽂았다면 컨테이너를 다시 만듭니다(아래) |
 | 창이 뜨지 않음 (`cannot open display`) | SSH로 접속했다면 들어가기 전에 `export DISPLAY=:0`처럼 Jetson 모니터의 값을 지정합니다(모니터의 터미널에서 `echo $DISPLAY`로 확인) |
 | `ModuleNotFoundError: No module named 'angle'` | `angle.py`가 있는 이 폴더에서 실행합니다 |
-| `… 파일이 없어 건너뜁니다` (`speed_compare.py`) | `lab7_tensorrt.py`를 먼저 실행해 모델 파일을 만듭니다. `yolo11s-pose.engine`은 선택이므로 없어도 됩니다 |
+| `… 파일이 없어 건너뜁니다` (`speed_compare.py`) | `lab7_tensorrt.py`를 먼저 실행해 모델 파일을 만듭니다. |
 
 **컨테이너 다시 만들기** – 카메라와 GPU는 컨테이너를 만들 때 연결됩니다.
 ```bash

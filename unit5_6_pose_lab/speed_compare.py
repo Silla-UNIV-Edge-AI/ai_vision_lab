@@ -3,7 +3,6 @@
 교재: 13장 13.4 (10.4 ③의 speed_compare.py 에서 모델 이름 · task · imgsz · show_boxes 를 바꾼 코드)
 
 ▶ 준비 : lab7_tensorrt.py 를 먼저 실행해 yolo11n-pose.engine 을 만들어 둠
-         yolo11s 도 비교하려면 : yolo export model=yolo11s-pose.pt format=engine half=True
 ▶ 실행 : python3 speed_compare.py   (컨테이너 안)
 """
 import os
@@ -13,7 +12,7 @@ from ultralytics import YOLO
 SKIP, COUNT = 30, 200   # 처음 30프레임(준비 구간)은 빼고, 다음 200프레임의 평균을 냄
 
 rows = []
-for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine', 'yolo11s-pose.engine']:
+for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine']:
     if not os.path.exists(name):
         print(name, '파일이 없어 건너뜁니다')
         continue
