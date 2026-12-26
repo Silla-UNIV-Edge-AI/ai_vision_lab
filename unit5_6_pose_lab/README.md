@@ -100,7 +100,7 @@ exit                                        # (컨테이너 안) 나오기
    ```bash
    yolo predict model=yolo11n-pose.engine source=0 show=True show_boxes=False
    ```
-2. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 내며, 다 재면 저절로 다음 모델로 넘어갑니다. **q**를 누르면 그 모델의 측정만 일찍 끝납니다.
+2. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 내며, 다 재면 저절로 다음 모델로 넘어갑니다. **q**를 누르면 그 모델의 측정만 일찍 끝납니다. 창 제목에는 `yolo11n-pose.engine (TensorRT) | 106 FPS`처럼 모델명과 실시간 FPS(표의 `FPS`와 같은 계산)가 나옵니다.
 
 | 표의 칸 | 뜻 |
 |---|---|
