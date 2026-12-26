@@ -13,6 +13,7 @@ from angle import get_angle
 
 model = YOLO("yolo11n-pose.pt")
 cap = cv2.VideoCapture(0)
+times = []         # 최근 15프레임의 처리 시간 (ms)
 
 while True:
     ok, frame = cap.read()
@@ -36,6 +37,12 @@ while True:
                         cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 100, 255), 2)    # 주홍 글자 (BGR)
 
     cv2.imshow("Arm Angle", image)
+
+    times.append(sum(result.speed.values()))      # 전처리 + 모델 추론 + 후처리 (ms)
+    if len(times) == 15:                          # 15프레임(약 0.5초)마다 창 제목 : 모델명 (엔진) | 실시간 FPS
+        cv2.setWindowTitle("Arm Angle", f"Arm Angle | yolo11n-pose.pt (PyTorch) | {15000 / sum(times):.0f} FPS")
+        times = []
+
     if cv2.waitKey(1) == ord("q"):
         break
 
