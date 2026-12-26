@@ -96,7 +96,7 @@ exit                                        # (컨테이너 안) 나오기
 - 오른쪽 다리를 보므로 **오른쪽 옆모습**이 카메라를 향하게 서고, 발목까지 화면에 들어오게 합니다.
 
 ### 실습 7 – `lab7_tensorrt.py` · `speed_compare.py`
-1. `python3 lab7_tensorrt.py` – 실행할 때마다 엔진을 새로 만듭니다(몇 분). 이미 만든 엔진으로 웹캠만 다시 보려면 아래 명령을 씁니다.
+1. `python3 lab7_tensorrt.py` – 실행할 때마다 엔진을 새로 만듭니다(몇 분). 이어서 뜨는 웹캠 창의 제목에 모델명과 실시간 FPS가 나옵니다. 이미 만든 엔진으로 웹캠만 다시 보려면 아래 명령을 씁니다(제목에 FPS는 나오지 않음).
    ```bash
    yolo predict model=yolo11n-pose.engine source=0 show=True show_boxes=False
    ```
