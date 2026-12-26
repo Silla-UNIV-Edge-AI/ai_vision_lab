@@ -18,7 +18,7 @@ pose = pose_model("bus.jpg", verbose=False)[0]
 
 # 3) 결과 그림 저장
 det.save("detect.jpg")     # 박스만
-pose.save("pose.jpg", boxes=False)      # 관절 점 + 뼈대
+pose.save("pose.jpg", boxes=False)      # 관절 점 + 뼈대 (박스 없음)
 
 # 4) 결과 숫자 비교
 print("[객체 탐지] 찾은 물체:", [det.names[int(c)] for c in det.boxes.cls])

@@ -3,9 +3,9 @@
 교재: 11장 11.8.7 (직접 바꿔 보기)
 
 변경점
-  1) 세 곳의 [0] 을 [2] 로 바꿔 '가운데(세 번째) 사람' 을 대상으로 한다.
+  1) 두 곳(xy · conf)의 [0] 을 [2] 로 바꿔 '가운데(세 번째) 사람' 을 대상으로 한다.
   2) 왼손(왼어깨 5 · 왼손목 9) 도 판단해
-     LEFT HAND UP / DOWN 을 박스 아래 (x1, y2 + 25) 에 표시한다.
+     LEFT HAND UP / DOWN 을 발 아래 (text_x, 오른발목 y + 80) 에 표시한다.
   3) 판단에 쓰는 네 점(5·6·9·10) 은 크게/다른 색으로 강조.
 
 ▶ 실행 : python lab2b_pose_logic_cv_modify.py   (아무 키나 누르면 종료)
@@ -21,7 +21,6 @@ PERSON = 2   # 0 = 첫 번째, 2 = 세 번째(가운데) 사람
 result = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
 points = result.keypoints.xy[PERSON].tolist()      # 가운데 사람의 관절 17개
 scores = result.keypoints.conf[PERSON].tolist()
-box    = result.boxes.xyxy[PERSON].tolist()        # 가운데 사람의 박스
 
 # 1) y는 아래로 갈수록 커진다
 print("코 y =", round(points[0][1]), "/ 오른발목 y =", round(points[16][1]))
@@ -43,10 +42,8 @@ left_status  = "LEFT HAND UP"  if l_wrist_y < l_shoulder_y else "LEFT HAND DOWN"
 print(right_status)
 print(left_status)
 
-# 4) 가운데 사람만 그리기
+# 4) 가운데 사람만 그리기 – 뼈대 · 점 · 글자 (박스 없음)
 image = result.orig_img.copy()
-x1, y1, x2, y2 = map(int, box)
-cv2.rectangle(image, (x1, y1), (x2, y2), (255, 0, 0), 2)
 
 # 뼈대 선
 for a, b in SKELETON:
@@ -71,13 +68,15 @@ for i, (x, y) in enumerate(points):
         radius, color = 4, (0, 0, 255)
     cv2.circle(image, (int(x), int(y)), radius, color, -1)
 
-# 상태 문자열 : 오른손은 박스 위, 왼손은 박스 아래
+# 상태 문자열 : 오른손은 머리 위, 왼손은 발 아래
 # UP = 초록, DOWN = 빨강 으로 양손 모두 색 구분
 right_color = (0, 255, 0) if r_wrist_y < r_shoulder_y else (0, 0, 255)
 left_color  = (0, 255, 0) if l_wrist_y < l_shoulder_y else (0, 0, 255)
-cv2.putText(image, right_status, (x1, y1 - 10),
+text_x = int(points[0][0]) - 90                  # 글자 위치 = 머리 위 (코에서 왼쪽 90, 위로 55)
+text_y = int(points[0][1]) - 55
+cv2.putText(image, right_status, (text_x, text_y),
             cv2.FONT_HERSHEY_SIMPLEX, 0.8, right_color, 2)
-cv2.putText(image, left_status,  (x1, y2 + 25),
+cv2.putText(image, left_status,  (text_x, int(points[16][1]) + 80),
             cv2.FONT_HERSHEY_SIMPLEX, 0.8, left_color,  2)
 
 cv2.imshow(f"pose logic (person {PERSON})", image)

@@ -12,7 +12,6 @@ SKELETON = [(0,1),(0,2),(1,3),(2,4),(5,6),(5,7),(7,9),(6,8),(8,10),
 result = YOLO("yolo11n-pose.pt")("bus.jpg", verbose=False)[0]
 points = result.keypoints.xy[0].tolist()         # 첫 번째 사람만
 scores = result.keypoints.conf[0].tolist()
-box    = result.boxes.xyxy[0].tolist()           # 첫 번째 사람의 박스
 
 # 1) y는 아래로 갈수록 커진다
 print("코 y =", round(points[0][1]), "/ 오른발목 y =", round(points[16][1]))
@@ -28,10 +27,8 @@ print("오른손목 y =", round(wrist_y), "/ 오른어깨 y =", round(shoulder_y
 status = "RIGHT HAND UP" if wrist_y < shoulder_y else "RIGHT HAND DOWN"
 print(status)
 
-# 4) 첫 번째 사람만 그리기
+# 4) 첫 번째 사람만 그리기 – 뼈대 · 점 · 글자
 image = result.orig_img.copy()
-x1, y1, x2, y2 = map(int, box)
-cv2.rectangle(image, (x1, y1), (x2, y2), (255, 0, 0), 2)
 for a, b in SKELETON:
     if scores[a] < 0.5 or scores[b] < 0.5:
         continue
@@ -40,16 +37,17 @@ for a, b in SKELETON:
 for i, (x, y) in enumerate(points):
     if scores[i] < 0.5:
         continue
-    # 손 들기(UP/DOWN) 판단에 쓰는 두 점은 크고 분명한 색으로 강조
-    if i == 6:        # 오른어깨 : 시안
-        radius, color = 8, (255, 255, 0)
-    elif i == 10:     # 오른손목 : 마젠타
-        radius, color = 8, (255, 0, 255)
-    else:
-        radius, color = 4, (0, 0, 255)
+    radius, color = 4, (0, 0, 255)       # 보통 점 = 빨강
+    if i == 6:
+        radius, color = 8, (255, 255, 0)     # 오른어깨 = 하늘색 큰 점
+    if i == 10:
+        radius, color = 8, (255, 0, 255)     # 오른손목 = 분홍 큰 점
     cv2.circle(image, (int(x), int(y)), radius, color, -1)
 
-cv2.putText(image, status, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+text_x = int(points[0][0]) - 90      # 글자 위치 = 머리 위 (코에서 왼쪽 90, 위로 55)
+text_y = int(points[0][1]) - 55
+cv2.putText(image, status, (text_x, text_y),
+            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
 cv2.imshow("pose logic (person 0)", image)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
