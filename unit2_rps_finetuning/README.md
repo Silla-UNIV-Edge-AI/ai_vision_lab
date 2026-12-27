@@ -23,7 +23,7 @@
 ---
 
 ## 2. (보충) Jetson에서 실시간 앱으로 실행하기 (Docker)
-교재 10.4 ④ 「실측 사례」처럼 ONNX와 TensorRT의 실시간 속도(FPS)를 비교해 보는 두 앱입니다. 변환 규칙은 교재 10.3.3 · 10.4 ③과 같습니다(`imgsz=416`, FP16, 파일 이름 `best.onnx` · `best.engine`).
+교재 10.4 ④ 「실측 사례」처럼 PyTorch · ONNX · TensorRT의 실시간 속도(FPS)를 비교해 보는 세 앱입니다. 세 앱 모두 입력 크기는 416입니다(`app_pt.py` 는 코드에서 `imgsz=416` 지정). 변환 규칙은 교재 10.3.3 · 10.4 ③과 같습니다(`imgsz=416`, FP16, 파일 이름 `best.onnx` · `best.engine`).
 Colab에서 내려받은 `best.pt`를 이 폴더에 넣고, USB 카메라를 연결한 뒤 이 폴더에서 실행합니다.
 
 ```bash
@@ -32,7 +32,8 @@ cd ~/ai_vision_lab/unit2_rps_finetuning
 
 # 아래는 모두 컨테이너 안에서
 python3 export_trt.py     # ① TensorRT 엔진 만들기 (약 8~10분, 처음 한 번) → best.onnx · best.engine
-python3 app.py            # ONNX 모델로 실시간 추론
+python3 app_pt.py         # PyTorch 모델(best.pt)로 실시간 추론
+python3 app_onnx.py       # ONNX 모델로 실시간 추론
 python3 app_trt.py        # TensorRT 엔진으로 실시간 추론 (가장 빠름)
 exit                      # 나오기
 ```
@@ -41,7 +42,8 @@ exit                      # 나오기
 |---|---|
 | `./run_docker.sh` | 컨테이너에 들어가기 (없으면 만들고 들어감) |
 | `python3 export_trt.py` | `best.pt` → `best.onnx` · `best.engine` (FP16, imgsz 416) |
-| `python3 app.py` | `best.onnx` 로 추론 |
+| `python3 app_pt.py` | `best.pt` 로 추론 (imgsz 416) |
+| `python3 app_onnx.py` | `best.onnx` 로 추론 |
 | `python3 app_trt.py` | `best.engine` 으로 추론 |
 
 - 10 · 12 · 13장과 **같은 컨테이너(`ai_vision`) · 같은 스크립트**입니다. 처음 준비와 자세한 설명은 [`../unit3_deploy_jetson/README.md`](../unit3_deploy_jetson/README.md) 2절을 보세요.

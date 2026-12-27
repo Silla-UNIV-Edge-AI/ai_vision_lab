@@ -34,7 +34,7 @@
 | 폴더 | 교재 | 실행 장소 | 주요 파일 |
 |---|---|---|---|
 | [`unit1_yolo11_basics/`](unit1_yolo11_basics/) | 8장 (8.3 · 8.4) | PC 또는 Jetson | `lab1_detect.py` ~ `lab4_sources.py`, `yolo11_pretrained_full.py`, 실습 사진 `test_image_dir.zip` |
-| [`unit2_rps_finetuning/`](unit2_rps_finetuning/) | 9장 (9.2) | Google Colab (T4 GPU) · (보충) Jetson Orin Nano (Docker) | `RPS_finetuning_step_by_step.ipynb`(셀 ①~⑭), `RPS_finetuning_full.ipynb` · (보충) Jetson 실시간 앱 `run_docker.sh`, `export_trt.py`, `app.py` · `app_trt.py` |
+| [`unit2_rps_finetuning/`](unit2_rps_finetuning/) | 9장 (9.2) | Google Colab (T4 GPU) · (보충) Jetson Orin Nano (Docker) | `RPS_finetuning_step_by_step.ipynb`(셀 ①~⑭), `RPS_finetuning_full.ipynb` · (보충) Jetson 실시간 앱 `run_docker.sh`, `export_trt.py`, `app_pt.py` · `app_onnx.py` · `app_trt.py` |
 | [`unit3_deploy_jetson/`](unit3_deploy_jetson/) | 10장 | Colab + Jetson Orin Nano (Docker) | `01_reuse_model/`(10.1 · 10.2), `02_jetson_export/`(10.3 · 10.4), `03_thumbs_project/`(10.5 👍/👎 응용 프로젝트), `run_docker.sh`(10.1.1) |
 | [`unit4_pose_basics/`](unit4_pose_basics/) | 11장 (11.8) | PC (8장 환경) | 기초 실습 `lab1_first_pose.py` · `lab2_keypoints.py` · `lab2b_pose_logic.py`와 창으로 보는 `_cv.py` 3개, `bus.jpg`, 기대 결과 그림 |
 | [`unit5_6_pose_lab/`](unit5_6_pose_lab/) | 12 · 13장 | Jetson Orin Nano (Docker) | `run_docker.sh`, `jetson_check.py` · `jetson_check_cv.py`, `lab3_webcam.py` · `lab3b_realtime_info.py`, `angle.py`, `lab5` ~ `lab7`, `bus.jpg` |
