@@ -24,8 +24,9 @@ while True:
         print("Failed to grab frame.")
         break
 
-    # imgsz=416 : best.onnx · best.engine 과 같은 입력 크기로 비교 (지정하지 않으면 학습 크기 480 으로 추론)
-    result = model(frame, imgsz=416, conf=0.5, verbose=False)[0]
+    # imgsz=416, rect=False : best.onnx · best.engine 과 같은 입력 크기(416×416)로 비교
+    # (imgsz 를 지정하지 않으면 학습 크기 480 으로, rect=False 가 없으면 416×320 으로 추론)
+    result = model(frame, imgsz=416, rect=False, conf=0.5, verbose=False)[0]
 
     # Scissors만 주황색, 나머지 클래스는 기본 색상
     annotator = Annotator(frame.copy())

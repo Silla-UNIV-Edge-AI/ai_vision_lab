@@ -23,7 +23,7 @@
 ---
 
 ## 2. (보충) Jetson에서 실시간 앱으로 실행하기 (Docker)
-교재 10.4 ④ 「실측 사례」처럼 PyTorch · ONNX · TensorRT의 실시간 속도(FPS)를 비교해 보는 세 앱입니다. 세 앱 모두 `imgsz=416` 이지만, 640×480 웹캠 화면을 `app_pt.py` 는 416×320으로, 나머지 두 앱은 416×416으로 줄여서 추론합니다. 변환 규칙은 교재 10.3.3 · 10.4 ③과 같습니다(`imgsz=416`, FP16, 파일 이름 `best.onnx` · `best.engine`).
+교재 10.4 ④ 「실측 사례」처럼 PyTorch · ONNX · TensorRT의 실시간 속도(FPS)를 비교해 보는 세 앱입니다. 세 앱 모두 입력 크기는 416×416입니다(`app_pt.py` 는 코드에서 `imgsz=416, rect=False` 지정). 변환 규칙은 교재 10.3.3 · 10.4 ③과 같습니다(`imgsz=416`, FP16, 파일 이름 `best.onnx` · `best.engine`).
 Colab에서 내려받은 `best.pt`를 이 폴더에 넣고, USB 카메라를 연결한 뒤 이 폴더에서 실행합니다.
 
 ```bash
@@ -42,7 +42,7 @@ exit                      # 나오기
 |---|---|
 | `./run_docker.sh` | 컨테이너에 들어가기 (없으면 만들고 들어감) |
 | `python3 export_trt.py` | `best.pt` → `best.onnx` · `best.engine` (FP16, imgsz 416) |
-| `python3 app_pt.py` | `best.pt` 로 추론 (imgsz 416) |
+| `python3 app_pt.py` | `best.pt` 로 추론 (입력 416×416) |
 | `python3 app_onnx.py` | `best.onnx` 로 추론 |
 | `python3 app_trt.py` | `best.engine` 으로 추론 |
 
@@ -56,7 +56,7 @@ exit                      # 나오기
 
 - 환산 FPS = 1000 ÷ 전체 시간(ms). 웹캠 읽기와 화면 표시 시간은 뺀 값입니다.
 - 앱 화면의 FPS는 웹캠 속도(최대 30 FPS)를 넘지 못합니다. 밝은 조명에서 잰 앱 FPS는 세 앱 모두 약 30, 조명을 밝게 하기 전에는 모두 약 15였습니다. 앱 FPS가 낮으면 먼저 조명을 밝게 해 보고, 모델 속도는 위 표의 ms로 비교하세요.
-- `best.pt` 는 `rect=False` 로 입력을 416×416에 맞춰 쟀습니다. 지정하지 않으면 416×320으로 추론하며, 이때도 추론 시간은 24.3 ms로 거의 같았습니다.
+- `best.pt` 는 `app_pt.py` 와 같이 `rect=False` 로 입력을 416×416에 맞춰 쟀습니다. 지정하지 않으면 640×480 웹캠 화면을 416×320으로 추론하며, 이때도 추론 시간은 24.3 ms로 거의 같았습니다.
 - 사진 1장으로 잰 속도 비교이며, 정확도는 비교하지 않았습니다. `best.pt` 는 기본 정밀도(FP32)로 실행했습니다.
 
 - 10 · 12 · 13장과 **같은 컨테이너(`ai_vision`) · 같은 스크립트**입니다. 처음 준비와 자세한 설명은 [`../unit3_deploy_jetson/README.md`](../unit3_deploy_jetson/README.md) 2절을 보세요.
