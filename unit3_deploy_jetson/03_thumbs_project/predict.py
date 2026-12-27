@@ -17,6 +17,7 @@
 """
 import argparse
 import os
+import time
 
 import cv2
 from ultralytics import YOLO
@@ -47,10 +48,17 @@ model = YOLO(model_path, task="detect")
 if args.webcam:
     if not cv2.VideoCapture(args.cam).isOpened():
         raise SystemExit(f"카메라 {args.cam}번을 열 수 없습니다. ls /dev/video* 로 번호를 확인하세요.")
+    fps = 0
+    prev_time = time.time()
     for result in model(args.cam, conf=args.conf, device=args.device, stream=True, verbose=False):
         image = result.plot()
-        fps = 1000 / sum(result.speed.values())          # 전처리+추론+후처리 시간(ms)으로 FPS 계산
-        cv2.putText(image, f"FPS {fps:.1f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+
+        # FPS 계산 (숫자가 깜빡이지 않도록 이전 값과 섞어서 부드럽게)
+        now = time.time()
+        fps = 0.9 * fps + 0.1 * (1 / (now - prev_time))
+        prev_time = now
+
+        cv2.putText(image, f"FPS {fps:.1f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         cv2.imshow("Thumbs", image)
         if cv2.waitKey(1) == ord("q"):                    # q 키로 종료
             break
