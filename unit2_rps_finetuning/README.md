@@ -46,6 +46,18 @@ exit                      # 나오기
 | `python3 app_onnx.py` | `best.onnx` 로 추론 |
 | `python3 app_trt.py` | `best.engine` 으로 추론 |
 
+**속도 측정 결과** (Jetson Orin Nano, MAXN_SUPER, 컨테이너 안, 2026-12-27 · 같은 웹캠 사진 1장, 입력 416, 모델당 80번 × 3회 평균)
+
+| 모델 | 추론 | 전처리 · 후처리 포함 | 환산 FPS | PyTorch 대비 |
+|---|---|---|---|---|
+| `best.pt` (PyTorch) | 23.6 ms | 26.3 ms | 약 38 | 1.0배 |
+| `best.onnx` (ONNX) | 14.0 ms | 16.7 ms | 약 60 | 1.6배 |
+| `best.engine` (TensorRT, FP16) | 3.4 ms | 6.8 ms | 약 147 | 3.9배 |
+
+- 환산 FPS = 1000 ÷ 전체 시간(ms). 웹캠 읽기와 화면 표시 시간은 뺀 값입니다.
+- 앱 화면의 FPS는 웹캠 속도(최대 30 FPS)를 넘지 못합니다. 같은 날 웹캠으로 잰 앱 FPS는 세 앱 모두 약 15였으므로, 모델 속도는 위 표의 ms로 비교하세요.
+- 손이 탐지되지 않은 사진으로 잰 속도 비교이며, 정확도는 비교하지 않았습니다. `best.pt` 는 기본 정밀도(FP32)로 실행했습니다.
+
 - 10 · 12 · 13장과 **같은 컨테이너(`ai_vision`) · 같은 스크립트**입니다. 처음 준비와 자세한 설명은 [`../unit3_deploy_jetson/README.md`](../unit3_deploy_jetson/README.md) 2절을 보세요.
 - 추론 창은 **q** 키로 닫습니다 (교재의 다른 웹캠 실습과 같음).
 - `ai_vision_lab` 폴더의 위치를 옮겼다면 `docker rm -f ai_vision` 으로 지운 뒤 다시 실행하세요 (폴더 연결은 컨테이너를 만들 때 정해집니다).
