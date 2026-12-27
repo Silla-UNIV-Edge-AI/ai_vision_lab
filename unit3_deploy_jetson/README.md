@@ -111,7 +111,7 @@ exit
 |---|---|---|
 | 1 ~ 8 | Colab (T4 GPU) | `Thumbs_finetuning_step_by_step.ipynb` — 9장 노트북과 STEP · 셀 번호가 같음 → `best_thumbs.pt` 내려받기 |
 | 9 | Jetson (Docker) | `best_thumbs.pt` 를 이 폴더에 `best.pt` 로 복사 → TensorRT 변환 (`imgsz=640`) |
-| 10 | Jetson (Docker) | `predict.py` 로 사진 · 웹캠 예측 |
+| 10 | Jetson (Docker) | `predict.py` 로 사진 · 웹캠 예측 (웹캠은 실시간 FPS 표시) |
 
 STEP 9 · 10의 명령은 `run_examples.sh` 에 모아 두었습니다.
 
@@ -119,6 +119,7 @@ STEP 9 · 10의 명령은 `run_examples.sh` 에 모아 두었습니다.
 - 이 폴더의 `best.pt` 는 미리 학습해 둔 엄지 모델입니다. 직접 학습한 `best_thumbs.pt` 가 있으면 덮어쓰고, 없으면 그대로 STEP 9의 변환부터 하면 됩니다.
 - 예측할 손 사진 `my_photo.jpg` 는 예시(👍 1장)가 들어 있습니다. 직접 찍은 사진으로 해 보려면 같은 이름으로 덮어쓰세요.
 - `predict.py`는 모델을 지정하지 않으면 `best.engine → best.onnx → best.pt` 순서로 찾아 쓰고, 고른 파일을 첫 줄에 보여 줍니다.
+- `predict.py --webcam` 은 화면 왼쪽 위에 실시간 FPS를 표시합니다. 프레임 사이의 실제 시간으로 잰 값이라 웹캠 속도(보통 30 FPS)를 크게 넘지 않습니다. 모델만의 속도는 `02_jetson_export/speed_compare.py` 로 비교하세요.
 - 신뢰도 기준은 기본 0.25입니다. 놓치는 손이 많으면 `--conf 0.15` 로 낮추고, 엉뚱한 것을 잡으면 `--conf 0.7` 로 높입니다.
 - `.engine` 파일은 **변환한 그 Jetson · 그 환경 전용**입니다. `best.pt`를 바꾸면 다시 변환하세요.
 - 데이터셋: Roboflow Universe `mendeteksi-thumbs-up-thumbs-down / thumbs-up-thumbs-down-zobmd` version 3 (CC BY 4.0)
