@@ -11,7 +11,7 @@ import cv2
 from ultralytics import YOLO
 
 SKIP, COUNT = 30, 200   # 처음 30프레임(준비 구간)은 빼고, 다음 200프레임의 평균을 냄
-TITLE = 15              # 창 제목의 FPS 는 15프레임(약 0.5초)마다 새로 고침
+REFRESH = 15            # 화면의 FPS 는 15프레임(약 0.5초)마다 새로 고침
 
 rows = []
 for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine']:
@@ -21,23 +21,28 @@ for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine']:
     print(name, '측정 중 ...')
     engine = 'TensorRT' if name.endswith('.engine') else 'PyTorch'
     infer = total = n = 0               # n = 잰 프레임 수
-    recent = 0                          # 최근 15프레임의 처리 시간 합 (ms)
+    recent = fps = 0                    # recent = 최근 15프레임의 처리 시간 합 (ms)
     results = YOLO(name, task='pose')(
         0,                              # 첫 번째 웹캠
         imgsz=640, rect=False,          # 모든 모델을 640x640 으로 똑같이 계산
-        stream=True, verbose=False, show=True, show_boxes=False)   # 창에는 점과 뼈대만 (박스 없음)
+        stream=True, verbose=False)
     for i, r in enumerate(results):
         recent += sum(r.speed.values())
-        if (i + 1) % TITLE == 0:        # 창 제목 : 모델명 (엔진) | 실시간 FPS
-            cv2.setWindowTitle(r.path, f'{name} ({engine}) | {1000 * TITLE / recent:.0f} FPS')
+        if (i + 1) % REFRESH == 0:
+            fps = 1000 * REFRESH / recent
             recent = 0
+        frame = r.plot(boxes=False)     # 창에는 점과 뼈대만 (박스 없음)
+        cv2.putText(frame, f'FPS {fps:.1f}', (10, 30),   # 화면 왼쪽 위 : 실시간 FPS
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.imshow(f'{name} ({engine})', frame)
         if i >= SKIP:
             infer += r.speed['inference']     # 모델 추론 시간 (ms)
             total += sum(r.speed.values())    # 전처리 + 모델 추론 + 후처리 (ms)
             n += 1
-        if n == COUNT:
+        if cv2.waitKey(1) == ord('q') or n == COUNT:
             break
-    results.close()                     # 웹캠을 닫고 다음 모델로
+    results.close()                     # 웹캠과 창을 닫고 다음 모델로
+    cv2.destroyAllWindows()
     if n:                               # q 로 일찍 닫으면 그때까지 잰 만큼만 평균
         rows.append((name, infer / n, total / n))
 
