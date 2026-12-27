@@ -52,7 +52,7 @@ exit                                        # (컨테이너 안) 나오기
 | 실습 5 | `lab5_arm_angle.py` | 오른쪽 팔꿈치 각도 (6 · 8 · 10번) | `Arm Angle` 창 | **q** | 13.2 |
 | 실습 6 | `lab6_squat.py` | 오른쪽 무릎 각도(12 · 14 · 16번)로 스쿼트 횟수 세기 | `Squat Counter` 창 | **q** | 13.3 |
 | 실습 7 | `lab7_tensorrt.py` | `.pt` → `.engine` 변환 후 웹캠 실행 | `yolo11n-pose.engine` + 웹캠 창 | **q** | 13.4 |
-| 실습 7 (속도) | `speed_compare.py` | `.pt`와 `.engine`의 속도를 웹캠으로 재서 비교 | 터미널에 표 | 저절로 끝남 | 13.4 |
+| 실습 7 (속도) | `speed_compare.py` | `.pt`와 `.engine`의 속도를 웹캠으로 재서 비교 | 웹캠 창 + 터미널에 표 | `.pt`는 저절로, `.engine`은 **q** | 13.4 |
 
 그 밖의 파일: `run_docker.sh`(컨테이너 들어가기, 10장과 같은 파일), `bus.jpg`(예제 사진)
 
@@ -100,7 +100,7 @@ exit                                        # (컨테이너 안) 나오기
    ```bash
    yolo predict model=yolo11n-pose.engine source=0 show=True show_boxes=False
    ```
-2. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 내며, 다 재면 저절로 다음 모델로 넘어갑니다. **q**를 누르면 그 모델의 측정만 일찍 끝납니다. 화면 왼쪽 위에는 `FPS 106.0`처럼 실시간 FPS(표의 `FPS`와 같은 계산)가, 창 제목에는 `yolo11n-pose.engine (TensorRT)`처럼 모델명이 나옵니다.
+2. `python3 speed_compare.py` – 모델마다 처음 30프레임을 빼고 다음 200프레임의 평균을 냅니다. `.pt`는 다 재면 저절로 `.engine`으로 넘어가고, `.engine` 창은 측정이 끝나도 **q**를 누를 때까지 계속 나옵니다. **q**로 창을 닫으면 표가 나옵니다. 측정 중에 **q**를 누르면 그 모델의 측정만 일찍 끝납니다. 화면 왼쪽 위에는 `FPS 106.0`처럼 실시간 FPS(표의 `FPS`와 같은 계산)가, 창 제목에는 `yolo11n-pose.engine (TensorRT)`처럼 모델명이 나옵니다.
 
 | 표의 칸 | 뜻 |
 |---|---|

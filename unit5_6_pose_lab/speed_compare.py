@@ -4,6 +4,7 @@
 
 ▶ 준비 : lab7_tensorrt.py 를 먼저 실행해 yolo11n-pose.engine 을 만들어 둠
 ▶ 실행 : python3 speed_compare.py   (컨테이너 안)
+▶ 결과 : .pt 창은 다 재면 저절로 닫히고, .engine 창은 q 키를 누를 때까지 계속 나옴 → 닫으면 표 출력
 """
 import os
 
@@ -35,11 +36,13 @@ for name in ['yolo11n-pose.pt', 'yolo11n-pose.engine']:
         cv2.putText(frame, f'FPS {fps:.1f}', (10, 30),   # 화면 왼쪽 위 : 실시간 FPS
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         cv2.imshow(f'{name} ({engine})', frame)
-        if i >= SKIP:
+        if SKIP <= i < SKIP + COUNT:
             infer += r.speed['inference']     # 모델 추론 시간 (ms)
             total += sum(r.speed.values())    # 전처리 + 모델 추론 + 후처리 (ms)
             n += 1
-        if cv2.waitKey(1) == ord('q') or n == COUNT:
+            if n == COUNT and engine == 'TensorRT':
+                print('측정 끝 – 창에서 q 키를 누르면 표가 나옵니다')
+        if cv2.waitKey(1) == ord('q') or (n == COUNT and engine == 'PyTorch'):   # .engine 창은 q 로만 닫음
             break
     results.close()                     # 웹캠과 창을 닫고 다음 모델로
     cv2.destroyAllWindows()
