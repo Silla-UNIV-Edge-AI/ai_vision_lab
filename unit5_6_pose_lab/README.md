@@ -58,7 +58,7 @@ exit                                        # (컨테이너 안) 나오기
 
 - 키는 **결과 창을 클릭한 뒤** 누릅니다.
 - `lab5_arm_angle.py`와 `lab6_squat.py`는 `angle.py`를 불러 쓰므로 **같은 폴더**에 있어야 합니다.
-- 실습 3 · 3-B · 5 · 6의 창 제목에는 `Arm Angle | yolo11n-pose.pt (PyTorch) | 32 FPS`처럼 모델명과 실시간 FPS(처리 속도, 3-B만 화면의 `FPS`와 같은 전체 속도)가 함께 나옵니다. `jetson_check_cv.py`는 사진 한 장이라 3~5회차 평균 FPS가 나옵니다.
+- 실습 3 · 3-B · 5 · 6 · 7은 화면 왼쪽 위에 실시간 FPS(처리 속도, 3-B만 카메라 읽기 · 화면 출력까지 포함한 전체 속도)가, 창 제목에 `Arm Angle | yolo11n-pose.pt (PyTorch)`처럼 모델명이 나옵니다. `jetson_check_cv.py`는 사진 한 장이라 창 제목에 3~5회차 평균 FPS가 나옵니다.
 - 관절 번호는 교재 11.3을 참고하세요. 왼쪽 · 오른쪽은 화면이 아니라 **사람 기준**입니다.
 
 ### 결과 그림에는 바운딩 박스가 없습니다
@@ -66,8 +66,7 @@ exit                                        # (컨테이너 안) 나오기
 
 | 파일 | 옵션 |
 |---|---|
-| `jetson_check.py` · `jetson_check_cv.py` · 실습 3 · 3-B · 5 · 6 · `speed_compare.py` | `boxes=False` |
-| `lab7_tensorrt.py` | `show_boxes=False` |
+| `jetson_check.py` · `jetson_check_cv.py` · 실습 3 · 3-B · 5 · 6 · 7 · `speed_compare.py` | `boxes=False` |
 
 ---
 
@@ -97,7 +96,7 @@ exit                                        # (컨테이너 안) 나오기
 - 오른쪽 다리를 보므로 **오른쪽 옆모습**이 카메라를 향하게 서고, 발목까지 화면에 들어오게 합니다.
 
 ### 실습 7 – `lab7_tensorrt.py` · `speed_compare.py`
-1. `python3 lab7_tensorrt.py` – 실행할 때마다 엔진을 새로 만듭니다(몇 분). 이어서 뜨는 웹캠 창의 제목에 모델명과 실시간 FPS가 나옵니다. 이미 만든 엔진으로 웹캠만 다시 보려면 아래 명령을 씁니다(제목에 FPS는 나오지 않음).
+1. `python3 lab7_tensorrt.py` – 실행할 때마다 엔진을 새로 만듭니다(몇 분). 이어서 뜨는 웹캠 화면의 왼쪽 위에 실시간 FPS가, 창 제목에 모델명이 나옵니다. 이미 만든 엔진으로 웹캠만 다시 보려면 아래 명령을 씁니다(FPS는 나오지 않음).
    ```bash
    yolo predict model=yolo11n-pose.engine source=0 show=True show_boxes=False
    ```

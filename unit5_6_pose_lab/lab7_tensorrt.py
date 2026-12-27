@@ -15,10 +15,17 @@ model.export(format="engine", half=True)      # .pt -> .engine (몇 분 걸림)
 
 fast_model = YOLO("yolo11n-pose.engine")      # 변환된 엔진 불러오기
 # 웹캠으로 실행 (q 키로 종료) – stream=True: 지난 장면을 메모리에 쌓지 않음
-# 창에 점과 뼈대만 보여 줌 (박스 없음)
-recent = 0                                    # 최근 15프레임의 처리 시간 합 (ms)
-for i, result in enumerate(fast_model.predict(source=0, show=True, show_boxes=False, stream=True)):
+recent = fps = 0                              # recent = 최근 15프레임의 처리 시간 합 (ms)
+for i, result in enumerate(fast_model.predict(source=0, stream=True)):
     recent += sum(result.speed.values())      # 전처리 + 모델 추론 + 후처리 (ms)
-    if (i + 1) % 15 == 0:                     # 15프레임(약 0.5초)마다 창 제목 : 모델명 (엔진) | 실시간 FPS
-        cv2.setWindowTitle(result.path, f"yolo11n-pose.engine (TensorRT) | {15000 / recent:.0f} FPS")
+    if (i + 1) % 15 == 0:                     # 15프레임(약 0.5초)마다 FPS 새로 고침
+        fps = 15000 / recent
         recent = 0
+    image = result.plot(boxes=False)          # 점과 뼈대만 그리기 (박스 없음)
+    cv2.putText(image, f"FPS {fps:.1f}", (10, 30),   # 화면 왼쪽 위 : 실시간 FPS
+                cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    cv2.imshow("yolo11n-pose.engine (TensorRT)", image)
+    if cv2.waitKey(1) == ord("q"):            # q 키를 누르면 끝
+        break
+
+cv2.destroyAllWindows()
