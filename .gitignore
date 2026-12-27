@@ -9,6 +9,16 @@ runs/
 *.engine
 *.onnx
 
+# 자동으로 내려받는 사전 학습 모델 (직접 학습한 best.pt 는 커밋함)
+yolo11n.pt
+yolo11n-pose.pt
+
+# 실습을 실행하면 생기는 결과 그림 (expected_results/ 의 그림은 커밋함)
+/unit4_pose_basics/detect.jpg
+/unit4_pose_basics/numbers.jpg
+/unit4_pose_basics/pose.jpg
+/unit5_6_pose_lab/result_jetson.jpg
+
 # 데이터셋 (Roboflow 등에서 받는 큰 폴더)
 dataset/
 **/dataset/
