@@ -85,6 +85,7 @@ import ...
 | `Please install face_recognition_models ...` | 최신 setuptools 문제 → `pip install "setuptools<81"` |
 | `module 'cv2' has no attribute 'CascadeClassifier'` | OpenCV 5가 설치됨 → `pip install "opencv-python<5"` |
 | `IndexError: list index out of range` | 사진에서 얼굴을 못 찾음 → 정면·밝은 사진으로 교체 |
+| `A call to cuDNN failed` (Jetson) | GPU용 dlib이 설치됨 → `conda install -n face_env -c conda-forge "dlib=*=cpu*"` |
 | `ModuleNotFoundError` | `conda activate face_env`를 먼저 실행 |
 | 웹캠 화면이 안 뜸 | `VideoCapture(0)`을 `(1)`로 바꿔 보기 |
 | 한글 이름이 `???`로 깨짐 | `lab5_name_tag_pil.py` 사용 |
