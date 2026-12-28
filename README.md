@@ -51,9 +51,9 @@
 
 | 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
 |:---:|---|---|---|
-| **8장** | YOLO는 사진 전체를 한 번에 보고 물체를 찾는다 | 미리 학습된 YOLO11로 사진 · 웹캠에서 물체 찾기 | [`unit1_yolo11_basics`](unit1_yolo11_basics/)<br>PC · Jetson |
-| **9장** | **전이학습** – 이미 배운 모델을 내 데이터로 다시 학습시킨다 | 가위 · 바위 · 보 모델 `best.pt` 만들기 | [`unit2_rps_finetuning`](unit2_rps_finetuning/)<br>Colab |
-| **10장** | **TensorRT** – 모델을 Jetson의 GPU에 맞게 바꾸면 빨라진다 | 모델 형식별 속도 비교, 엄지 올림 · 내림 프로젝트 | [`unit3_deploy_jetson`](unit3_deploy_jetson/)<br>Jetson · Colab |
+| **8&#8288;장** | YOLO는 사진 전체를 한 번에 보고 물체를 찾는다 | 미리 학습된 YOLO11로 사진 · 웹캠에서 물체 찾기 | [`unit1_yolo11_basics`](unit1_yolo11_basics/)<br>PC · Jetson |
+| **9&#8288;장** | **전이학습** – 이미 배운 모델을 내 데이터로 다시 학습시킨다 | 가위 · 바위 · 보 모델 `best.pt` 만들기 | [`unit2_rps_finetuning`](unit2_rps_finetuning/)<br>Colab |
+| **10&#8288;장** | **TensorRT** – 모델을 Jetson의 GPU에 맞게 바꾸면 빨라진다 | 모델 형식별 속도 비교, 엄지 올림 · 내림 프로젝트 | [`unit3_deploy_jetson`](unit3_deploy_jetson/)<br>Jetson · Colab |
 
 ### 2부 · 자세 추정
 
@@ -61,9 +61,9 @@
 
 | 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
 |:---:|---|---|---|
-| **11장** | 관절마다 번호 · 좌표 · 신뢰도가 나온다 | 관절 좌표를 읽어 손을 들었는지 판단하기 | [`unit4_pose_basics`](unit4_pose_basics/)<br>PC |
-| **12장** | 같은 모델을 Jetson의 GPU로 실시간 실행한다 | 웹캠 자세 추정, 사람 수 · FPS 표시 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
-| **13장** | 세 점의 좌표로 **관절 각도**를 구한다 | 팔꿈치 각도 재기, 스쿼트 횟수 세기 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
+| **11&#8288;장** | 관절마다 번호 · 좌표 · 신뢰도가 나온다 | 관절 좌표를 읽어 손을 들었는지 판단하기 | [`unit4_pose_basics`](unit4_pose_basics/)<br>PC |
+| **12&#8288;장** | 같은 모델을 Jetson의 GPU로 실시간 실행한다 | 웹캠 자세 추정, 사람 수 · FPS 표시 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
+| **13&#8288;장** | 세 점의 좌표로 **관절 각도**를 구한다 | 팔꿈치 각도 재기, 스쿼트 횟수 세기 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
 
 ### 3부 · 얼굴 인식
 
@@ -71,8 +71,8 @@
 
 | 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
 |:---:|---|---|---|
-| **14장** | **얼굴 검출** – 얼굴의 위치와 눈 · 코 · 입의 점을 찾는다 | 사람 수 세기, 얼굴만 오려 저장하기 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
-| **15장** | **얼굴 임베딩** – 얼굴을 숫자 128개로 바꿔, 거리가 가까우면 같은 사람으로 본다 | 이름표 붙이기, 웹캠 얼굴 인식, 출석부 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
+| **14&#8288;장** | **얼굴 검출** – 얼굴의 위치와 눈 · 코 · 입의 점을 찾는다 | 사람 수 세기, 얼굴만 오려 저장하기 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
+| **15&#8288;장** | **얼굴 임베딩** – 얼굴을 숫자 128개로 바꿔, 서로 가까우면 같은 사람으로 본다 | 이름표 붙이기, 웹캠 얼굴 인식, 출석부 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
 
 <details>
 <summary><b>맨 위 폴더에 있는 파일</b></summary>
