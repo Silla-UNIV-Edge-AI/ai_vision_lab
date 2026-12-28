@@ -9,6 +9,8 @@
 
 ## 1. 처음 한 번만: 환경 만들기 (교재 14.2절, Jetson은 15.4.1)
 
+### 1-1. 설치하기
+
 ```bash
 cd ai_vision_lab/unit7_8_face_recognition   # 실습 폴더로 이동 (Jetson: cd ~/ai_vision_lab/unit7_8_face_recognition)
 conda env create -f environment.yml     # 가상환경(face_env) + 라이브러리 한 번에 설치
@@ -17,7 +19,46 @@ python check_env.py                     # '모든 준비 완료!'가 나오면 �
 python webcam_test.py                   # 웹캠 화면이 뜨면 성공 (q로 종료)
 ```
 
-> OpenCV는 **4.x**(`opencv-python<5`)를 사용합니다. OpenCV 5부터는 실습 0의 `cv2.CascadeClassifier`가 빠져 있습니다.
+### 1-2. 무엇이 설치되나요?
+
+`environment.yml`이 아래 라이브러리를 한 번에 설치합니다. 확인한 버전은 Jetson(JetPack 6.2.3)의 `face_env` 기준입니다.
+
+| 라이브러리 | 설치 방법 | 버전 조건 | 확인한 버전 | 하는 일 |
+|---|---|---|---|---|
+| Python | conda | `3.10` | 3.10.22 | 실행 환경 |
+| dlib | conda | **CPU 빌드** (`dlib=*=cpu*`) | 20.0.1 | 얼굴 찾기·68개 점·얼굴 바코드 계산 |
+| NumPy | conda | - | 2.2.6 | 배열 계산 |
+| Pillow | conda | - | 12.3.0 | 사진 처리, 한글 이름표 |
+| face_recognition | pip | - | 1.4.4 | dlib을 쉽게 쓰게 해 주는 라이브러리 |
+| setuptools | pip | `<81` | 80.10.2 | `face_recognition_models`에 필요 |
+| opencv-python | pip | `<5` | 4.14.0 | Haar Cascade, 웹캠, 화면 표시 |
+
+버전 조건이 있는 이유는 다음과 같습니다.
+
+- **dlib은 CPU 빌드**: conda가 GPU(CUDA) 빌드를 고르면 Jetson에서 `A call to cuDNN failed` 오류가 납니다.
+- **setuptools 81 미만**: `face_recognition_models`가 쓰는 `pkg_resources`가 필요합니다.
+- **OpenCV 5 미만**: OpenCV 5부터는 실습 0의 `cv2.CascadeClassifier`가 빠져 있습니다.
+
+### 1-3. 설치 확인하기
+
+`python check_env.py`의 출력에서 아래 두 가지를 확인하세요.
+
+- dlib 줄이 `GPU(CUDA) 사용: False` → CPU 빌드가 맞게 설치됨
+- 마지막 줄이 `모든 준비 완료!` → 설치 성공
+
+### 1-4. 이미 만든 환경 고치기
+
+`GPU(CUDA) 사용: True`로 나오면 환경을 새로 만들 필요 없이 dlib만 바꾸면 됩니다.
+
+```bash
+conda install -n face_env -c conda-forge "dlib=*=cpu*"
+```
+
+pip 라이브러리가 빠졌거나 버전이 다르면 `face_env`를 켠 상태에서 다시 설치합니다.
+
+```bash
+pip install face_recognition "opencv-python<5" "setuptools<81"
+```
 
 ## 2. 실습 사진 (교재 14.2.7)
 
