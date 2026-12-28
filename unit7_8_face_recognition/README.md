@@ -26,7 +26,7 @@ python webcam_test.py                   # 웹캠 화면이 뜨면 성공 (q로 �
 | 라이브러리 | 설치 방법 | 버전 조건 | 확인한 버전 | 하는 일 |
 |---|---|---|---|---|
 | Python | conda | `3.10` | 3.10.22 | 실행 환경 |
-| dlib | conda | **CPU 빌드** (`dlib=*=cpu*`) | 20.0.1 | 얼굴 찾기·68개 점·얼굴 바코드 계산 |
+| dlib | conda | **CPU 빌드** (`dlib=*=cpu*`) | 20.0.1 | 얼굴 찾기·68개 점·얼굴 임베딩 계산 |
 | NumPy | conda | - | 2.2.6 | 배열 계산 |
 | Pillow | conda | - | 12.3.0 | 사진 처리, 한글 이름표 |
 | face_recognition | pip | - | 1.4.4 | dlib을 쉽게 쓰게 해 주는 라이브러리 |

@@ -9,7 +9,7 @@
 import cv2
 import face_recognition
 
-# 1) OpenCV로 읽기 → BGR을 RGB로 바꾼 뒤 얼굴 바코드 만들기
+# 1) OpenCV로 읽기 → BGR을 RGB로 바꾼 뒤 얼굴 임베딩 만들기
 img = cv2.imread('./img/known/messi.jpg')
 rgb_img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 img_encoding = face_recognition.face_encodings(rgb_img)[0]

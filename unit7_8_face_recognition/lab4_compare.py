@@ -8,11 +8,11 @@
 """
 import face_recognition
 
-# 1) 기준이 되는 사람(아는 사람)의 얼굴 바코드 만들기
+# 1) 기준이 되는 사람(아는 사람)의 얼굴 임베딩 만들기
 known_image = face_recognition.load_image_file('./img/known/messi.jpg')
 known_encoding = face_recognition.face_encodings(known_image)[0]
 
-# 2) 맞혀 볼 사진의 얼굴 바코드 만들기
+# 2) 맞혀 볼 사진의 얼굴 임베딩 만들기
 unknown_image = face_recognition.load_image_file('./img/unknown/messi2.jpg')
 unknown_encoding = face_recognition.face_encodings(unknown_image)[0]
 
