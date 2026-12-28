@@ -1,56 +1,83 @@
-# 📘 8장 · 객체 탐지와 YOLO 첫걸음
+# 8장 · 객체 탐지와 YOLO 첫걸음
 
-> 교재 8.3 · 8.4 | 실행 환경: PC 또는 Jetson Orin Nano · conda `yolo11_env`
+[처음 화면](../README.md) | 다음: [9장](../unit2_rps_finetuning/) →
 
----
+미리 학습된 YOLO11 모델로 사진과 웹캠에서 물체를 찾습니다. 모델을 새로 학습하지 않습니다.
 
-## 1. 준비 (8.3.1 · 8.3.2 Miniforge 설치, 8.3.4 STEP 1)
-```bash
-conda create -n yolo11_env python=3.10 -y  # 가상환경 yolo11_env 만들기 (처음 한 번만)
-conda activate yolo11_env                    # 켜기 → 프롬프트 앞에 (yolo11_env) 표시
-pip install ultralytics                      # (yolo11_env) 안에 Ultralytics 설치
+| 교재 | 실행하는 곳 | 환경 | 준비물 |
+|:---:|---|---|---|
+| 8.3 · 8.4절 | PC (Jetson도 가능) | conda `yolo11_env` | 웹캠 (마지막 실습에만) |
 
-cd ai_vision_lab/unit1_yolo11_basics   # 실습 폴더로 이동 (터미널을 열면 홈 폴더에서 시작)
-```
-터미널을 새로 열 때마다 `conda activate yolo11_env`를 먼저 실행합니다. 이 폴더에서 아래 순서대로 `python 파일이름.py`로 실행합니다. 실습 사진 4장은 `test_image_dir/` 폴더에 들어 있습니다. 폴더가 없으면 `lab1_detect.py`가 `test_image_dir.zip`을 자동으로 풉니다.
+[바로 시작하기](#바로-시작하기) · [실습 파일](#실습-파일) · [기대 결과](#기대-결과) · [잘 안 될 때](#잘-안-될-때)
 
 ---
 
-## 2. 실습 파일
+## 바로 시작하기
 
-| 순서 | 파일 | 하는 일 | 교재 |
-|---|---|---|---|
-| ① | `lab1_detect.py` | 사진 준비 → `yolo11n.pt` 불러오기 → 4장 한 번에 예측 → 결과 사진을 `runs/detect/predict`에 저장 | 8.3.4 STEP 2 |
-| ①-1 | `lab1_detect_simple.py` 🖥️ | 사진 한 장(test1.jpg)만 예측 → 물체마다 이름 · 신뢰도 · 좌표 출력, 결과를 창으로 보기 | – |
-| – | (파일 없음) | 결과 사진 읽기 – 박스 · 클래스 · 신뢰도 (①이 저장한 결과 사진을 열어 봄) | 8.3.4 STEP 3 |
-| ② | `lab2_analyze.py` | 사진별 {이름: 개수}, 박스의 신뢰도 · 좌표 꺼내기 | 8.3.4 STEP 4 |
-| ③ | `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션 비교 (박스 수 출력) | 8.4.1 |
-| ③-1 | `lab3_options_img.py` 🖥️ | ③의 결과 사진을 창으로 하나씩 보기 (터미널에서 Enter → 다음 사진, Windows에서는 실행 안 됨) | 8.4.1 |
-| ④ | `lab4_sources.py` 🖥️ | 인터넷 사진(강의 예제 zidane.jpg) / `webcam` 인자를 주면 웹캠 실시간 탐지 | 8.4.2 |
-| CLI | `terminal_commands.sh` | 설치 · 실행 순서 · CLI · 분할 모델 명령 모음 | 8.3.4 STEP 1, 8.4.3, 8.4.4 |
-| 한 번에 | `yolo11_pretrained_full.py` | STEP 2~4를 한 파일로 : 압축 풀기 → 4장 예측 · 결과 사진 저장 → 사진별 개수 · 박스 정보 출력 | 8.3.4 |
-
-🖥️ 결과를 창으로 보여 주므로 모니터가 필요합니다. 화면 없이 SSH로 접속했다면 결과를 파일로 저장하는 `lab1_detect.py`나 `yolo11_pretrained_full.py`를 사용하세요.
-
-결과 사진은 `runs/detect/predict` 폴더에 저장되고, 다시 실행하면 `predict-2`처럼 번호가 붙은 새 폴더가 생깁니다. 정확한 위치는 실행할 때 출력됩니다.
+**1. 환경 만들기** (처음 한 번)
 
 ```bash
-python lab4_sources.py           # 인터넷 사진 (인터넷 연결 · 모니터 필요)
-python lab4_sources.py webcam    # 웹캠 (카메라 · 모니터 필요, 결과 창에서 q 키로 종료)
+conda create -n yolo11_env python=3.10 -y
+conda activate yolo11_env
+pip install ultralytics
+```
+
+> [!WARNING]
+> **Jetson에서는 위 설치 명령을 쓰지 마세요.** GPU를 쓰지 못하는 PyTorch가 설치됩니다. 교재 **8.3.3절**의 순서로 설치합니다.
+
+**2. 실습하기** (터미널을 새로 열 때마다 여기부터)
+
+```bash
+conda activate yolo11_env              # 프롬프트 앞에 (yolo11_env) 표시
+cd ai_vision_lab/unit1_yolo11_basics   # 실습 폴더로 이동
+
+python lab1_detect.py                  # 사진 4장에서 물체 찾기
+python lab2_analyze.py                 # 결과를 숫자로 읽기
+python lab3_options.py                 # 옵션 바꿔 보기
+python lab4_sources.py                 # 인터넷 사진
+python lab4_sources.py webcam          # 웹캠 (결과 창에서 q 키로 종료)
 ```
 
 ---
 
-## 3. 기대 결과
-**lab1_detect.py** (예측 로그 제외)
-```
+## 실습 파일
+
+### 교재 실습
+
+| 파일 | 하는 일 | 교재 |
+|---|---|---|
+| `lab1_detect.py` | 사진 4장을 한 번에 예측하고, 박스를 그린 사진을 저장 | 8.3.4 STEP 2 · 3 |
+| `lab2_analyze.py` | 사진마다 물체 개수를 세고, 박스의 신뢰도 · 좌표 꺼내기 | 8.3.4 STEP 4 |
+| `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션에 따른 박스 수 비교 | 8.4.1 |
+| `lab4_sources.py` 🖥️ | 인터넷 사진 / `webcam` 을 붙이면 웹캠 실시간 탐지 | 8.4.2 |
+
+### 더 해 보기
+
+| 파일 | 하는 일 |
+|---|---|
+| `lab1_detect_simple.py` 🖥️ | 사진 한 장만 예측하고 결과를 창으로 보기 |
+| `lab3_options_img.py` 🖥️ | `lab3` 의 결과 사진을 창으로 하나씩 보기 (터미널에서 Enter → 다음 사진, Windows에서는 실행 안 됨) |
+| `yolo11_pretrained_full.py` | `lab1` 과 `lab2` 를 한 파일로 합친 버전 |
+| `terminal_commands.sh` | 설치 · 실행 · CLI 명령 모음 (한 줄씩 복사해서 사용, 교재 8.4.3 · 8.4.4) |
+
+🖥️ 결과를 창으로 보여 주므로 **모니터가 연결된 컴퓨터**에서 실행합니다.
+
+---
+
+## 기대 결과
+
+**`lab1_detect.py`** (예측 로그 제외)
+
+```text
 사진 : ['test1.jpg', 'test2.jpg', 'test3.jpg', 'test4.jpg']
 클래스 수 : 80
 0번, 63번 : person laptop
 결과 폴더 : …/unit1_yolo11_basics/runs/detect/predict
 ```
-**lab2_analyze.py**
-```
+
+**`lab2_analyze.py`**
+
+```text
 test1.jpg {'laptop': 1, 'mouse': 1, 'keyboard': 1, 'cell phone': 1}
 test2.jpg {'giraffe': 1, 'zebra': 4}
 test3.jpg {'sandwich': 2, 'dining table': 1, 'cup': 2, 'bowl': 1}
@@ -60,10 +87,27 @@ test4.jpg {'person': 2, 'horse': 1, 'truck': 1}
 laptop     0.96  (148, 19) - (548, 336)
 ...
 ```
-**lab3_options.py** : test4 사람만 conf=0.25 → 2명, conf=0.5 → 1명 / test2 imgsz=640 → 박스 5개, imgsz=1280 → 7개
 
-신뢰도 숫자는 버전 · 장치에 따라 소수점 둘째 자리에서 조금 다를 수 있고, 박스 수도 달라질 수 있습니다 (Ultralytics 8.4.250, Jetson Orin Nano 기준).
+**`lab3_options.py`**
+
+| 사진 | 옵션 | 결과 |
+|---|---|---|
+| test4 (사람만) | `conf=0.25` → `conf=0.5` | 2명 → 1명 |
+| test2 | `imgsz=640` → `imgsz=1280` | 박스 5개 → 7 ~ 9개 |
+
+신뢰도와 박스 수는 버전 · 장비에 따라 조금 다를 수 있습니다.
 
 ---
 
-**다음 단계** → [`../unit2_rps_finetuning/`](../unit2_rps_finetuning/) · 9장 내 데이터로 YOLO 학습하기 (Colab)
+## 잘 안 될 때
+
+| 증상 | 해결 방법 |
+|---|---|
+| `ModuleNotFoundError: No module named 'ultralytics'` | `conda activate yolo11_env` 를 먼저 실행합니다 |
+| 사진을 찾을 수 없음 | `unit1_yolo11_basics` 폴더에서 실행합니다. `test_image_dir` 폴더가 없으면 `lab1_detect.py` 가 압축 파일을 자동으로 풉니다 |
+| 결과 사진이 보이지 않음 | 다시 실행하면 `predict-2` 처럼 새 폴더에 저장됩니다. 실행할 때 출력되는 `결과 폴더` 를 확인합니다 |
+| 결과 창이 뜨지 않음 | 모니터가 연결된 컴퓨터에서 실행합니다. SSH로 접속했다면 파일로 저장하는 `lab1_detect.py` 를 씁니다 |
+
+---
+
+[처음 화면](../README.md) | 다음: [9장 · 내 데이터로 YOLO 학습하기](../unit2_rps_finetuning/) →
