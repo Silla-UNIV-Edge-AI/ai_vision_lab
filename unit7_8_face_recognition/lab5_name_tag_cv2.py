@@ -26,7 +26,7 @@ for name, path in known_people.items():
     known_face_encodings.append(face_recognition.face_encodings(img)[0])
     known_face_names.append(name)
 
-# ── 2. 찾기: 단체 사진의 얼굴 위치와 바코드 ──
+# ── 2. 찾기: 단체 사진의 얼굴 위치와 임베딩 ──
 test_image = face_recognition.load_image_file('./img/groups/bill-steve-elon.jpg')
 test_locations = face_recognition.face_locations(test_image)
 test_encodings = face_recognition.face_encodings(test_image, test_locations)
