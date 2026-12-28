@@ -60,7 +60,7 @@ pip 라이브러리가 빠졌거나 버전이 다르면 `face_env`를 켠 상태
 pip install face_recognition "opencv-python<5" "setuptools<81"
 ```
 
-## 2. 실습 사진 (교재 14.2.7)
+## 2. 실습 사진 (교재 14.2.2)
 
 실습에 쓰는 사진은 모두 `img` 폴더에 들어 있습니다. 원본 강의(SKT FLY AI 2022)의 사진을 중심으로 구성했습니다.
 
