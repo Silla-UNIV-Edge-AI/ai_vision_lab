@@ -29,9 +29,11 @@ sudo apt update
 sudo apt install -y docker.io nvidia-container-toolkit
 sudo nvidia-ctk runtime configure --runtime=docker   # 컨테이너에서 GPU를 쓰도록 연결
 sudo systemctl restart docker
-sudo usermod -aG docker $USER                        # sudo 없이 docker 쓰기 (이 계정은 관리자 권한과 같아짐)
+sudo usermod -aG docker $USER                        # sudo 없이 docker 쓰기
 sudo reboot                                          # 다시 켜져야 위 설정이 적용됨
 ```
+
+`usermod` 명령을 실행하면 이 계정은 관리자와 같은 권한을 갖게 됩니다. 여러 사람이 함께 쓰는 장비라면 주의합니다.
 
 **2. 설치 확인하기** — 다시 켜진 뒤 실행합니다.
 

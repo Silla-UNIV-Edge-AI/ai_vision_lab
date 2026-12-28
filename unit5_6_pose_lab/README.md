@@ -28,7 +28,7 @@ chmod +x run_docker.sh      # 실행 권한 주기
 
 ```bash
 sudo nvpmodel -m 2 && sudo jetson_clocks    # 성능 모드 켜기 – 속도를 재기 전에
-./run_docker.sh                             # 프롬프트가 root@…:/workspace/unit5_6_pose_lab# 로 바뀜
+./run_docker.sh                             # 들어가기 → 프롬프트가 root@… 로 바뀜
 ```
 
 `-m 2` 는 보통 MAXN SUPER(최대 성능)의 번호입니다. 장비에 따라 다를 수 있으니 교재 2.5.2절의 방법으로 확인합니다.
