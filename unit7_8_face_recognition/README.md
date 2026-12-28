@@ -130,6 +130,7 @@ import ...
 | `ModuleNotFoundError` | `conda activate face_env`를 먼저 실행 |
 | 웹캠 화면이 안 뜸 | `VideoCapture(0)`을 `(1)`로 바꿔 보기 |
 | 한글 이름이 `???`로 깨짐 | `lab5_name_tag_pil.py` 사용 |
+| `OSError: cannot open resource` (`lab5_name_tag_pil.py`) | 한글 글꼴이 없음 → Linux·Jetson은 `sudo apt install fonts-nanum` |
 
 더 많은 해결 방법은 교재 15.5절(문제 해결)과 14.2.6(설치 단계 오류)을 참고하세요.
 
