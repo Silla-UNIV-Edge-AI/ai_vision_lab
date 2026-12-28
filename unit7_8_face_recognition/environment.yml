@@ -6,11 +6,11 @@ channels:
   - conda-forge
 dependencies:
   - python=3.10
-  - dlib=*=cpu*          # GPU(CUDA) 빌드는 Jetson에서 cuDNN 오류가 나므로 CPU 빌드 사용
+  - dlib=*=cpu*          # GPU(CUDA) 빌드 대신 CPU 빌드 사용
   - numpy
   - pillow
   - pip
   - pip:
       - face_recognition
       - setuptools<81      # face_recognition_models 호환 (pkg_resources 필요)
-      - opencv-python<5     # OpenCV 5부터 Haar CascadeClassifier가 빠져서 4.x 사용
+      - opencv-python<5    # OpenCV 5부터 Haar CascadeClassifier가 빠져서 4.x 사용
