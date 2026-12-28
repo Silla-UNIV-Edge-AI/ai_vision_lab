@@ -92,8 +92,8 @@ pip install face_recognition "opencv-python<5" "setuptools<81"
 | 실습 5 | `lab5_name_tag_cv2.py` | 단체 사진에 영어 이름표 붙이기 | 15.2.2 |
 | 실습 5 | `lab5_name_tag_pil.py` | 한글 이름표 붙이기 (Pillow) | 15.2.3 |
 | 실습 6·7 | `lab6_webcam.py` | 웹캠 실시간 얼굴 인식 (Jetson Orin Nano도 동일) | 15.3.3, 15.4절 |
-| 미니 프로젝트 | `smile_selfie.py` | 웃으면 자동으로 찍히는 셀카 (실습 0 응용) | 15.6절 |
-| 미니 프로젝트 | `attendance.py` | 얼굴 인식 출석부 (실습 6 응용) | 15.6절 |
+| 미니 프로젝트 | `smile_selfie.py` | 웃으면 자동으로 찍히는 셀카 (실습 0 응용) | 15.5절 |
+| 미니 프로젝트 | `attendance.py` | 얼굴 인식 출석부 (실습 6 응용) | 15.5절 |
 
 ## 4. 코드 읽는 법
 
@@ -132,9 +132,7 @@ import ...
 | 한글 이름이 `???`로 깨짐 | `lab5_name_tag_pil.py` 사용 |
 | `OSError: cannot open resource` (`lab5_name_tag_pil.py`) | 한글 글꼴이 없음 → Linux·Jetson은 `sudo apt install fonts-nanum` |
 
-더 많은 해결 방법은 교재 15.5절(문제 해결)과 14.2.6(설치 단계 오류)을 참고하세요.
-
 ---
 
-**교재 실습의 마지막 장입니다.** 종합 프로젝트는 교재 15.7을 참고하세요. 수고하셨습니다 🎉
+**교재 실습의 마지막 장입니다.** 종합 프로젝트는 교재 15.6을 참고하세요. 수고하셨습니다 🎉
 전체 흐름 복습은 [최상위 README](../README.md)의 「수업 순서대로 따라 하기」 섹션을 참고하세요.

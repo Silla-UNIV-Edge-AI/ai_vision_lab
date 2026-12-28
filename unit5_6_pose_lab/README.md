@@ -1,6 +1,6 @@
 # 📘 12 · 13장 · YOLO11-pose Jetson 실습
 
-> 교재 12.1 ~ 13.6 | 실행 환경: Jetson Orin Nano (JetPack 6) · Docker 컨테이너 · USB 웹캠
+> 교재 12.1 ~ 13.5 | 실행 환경: Jetson Orin Nano (JetPack 6) · Docker 컨테이너 · USB 웹캠
 
 11장에서 PC로 해 본 자세 추정을 **Jetson Orin Nano**의 GPU로 옮겨, 웹캠으로 실시간 실행하고 관절 각도로 동작을 분석합니다.
 11장 PC 기초 실습([`../unit4_pose_basics/`](../unit4_pose_basics/))을 먼저 해 두세요.
