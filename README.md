@@ -15,10 +15,10 @@
 
 <br>
 
-| 객체 탐지 (8 ~ 10장) | 자세 추정 (11 ~ 13장) |
-|:---:|:---:|
-| <img src="unit4_pose_basics/expected_results/detect.jpg" width="260" alt="버스와 사람에 네모 박스를 그린 객체 탐지 결과"> | <img src="unit4_pose_basics/expected_results/pose.jpg" width="260" alt="사람의 관절 점과 뼈대를 그린 자세 추정 결과"> |
-| 무엇이 **어디에** 있는지 네모로 표시 | 사람의 **관절 17개**를 점과 선으로 표시 |
+| 객체 탐지 (8 ~ 10장) | 자세 추정 (11 ~ 13장) | 얼굴 검출과 인식 (14 · 15장) |
+|:---:|:---:|:---:|
+| <img src="unit4_pose_basics/expected_results/detect.jpg" width="230" alt="버스와 사람에 네모 박스를 그린 객체 탐지 결과"> | <img src="unit4_pose_basics/expected_results/pose.jpg" width="230" alt="사람의 관절 점과 뼈대를 그린 자세 추정 결과"> | <img src="unit7_8_face_recognition/expected_results/face.jpg" width="230" alt="위는 두 얼굴에 네모와 번호를 그린 검출 결과, 아래는 같은 얼굴에 이름을 붙인 인식 결과"> |
+| 무엇이 **어디에** 있는지<br>네모로 표시 | 사람의 **관절 17개**를<br>점과 선으로 표시 | 얼굴을 찾고(위)<br>**누구인지** 알아보기(아래) |
 
 </div>
 

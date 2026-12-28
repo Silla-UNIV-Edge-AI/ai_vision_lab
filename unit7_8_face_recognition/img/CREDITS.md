@@ -12,6 +12,7 @@
 | `groups/team2.jpg` | 11명 단체 사진 | 0-A 비교, 1 | 원본 강의 자료 ① |
 | `groups/bill-steve-elon.jpg` | 빌 게이츠 · 일론 머스크 · 스티브 잡스 | 5 | 원본 강의 자료 ① |
 | `groups/obama-biden.jpg` | 오바마 · 바이든 | 5 (바꿔 보기) | 미국 정부 사진 ② |
+| `../expected_results/face.jpg` | `groups/obama-biden.jpg` 에 실습 1 · 5와 같은 방법으로 네모와 이름을 그린 결과 | 저장소 첫 화면 | 미국 정부 사진 ② |
 
 ① SKT FLY AI Challenger 2022 「AI 프로젝트 수업」(김종현, 2022. 8.) Face Recognition 파트에서 추출했습니다.
    (예제 저장소: https://github.com/SKT-FLY-AI-2022/face_recognition_examples)
