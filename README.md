@@ -147,7 +147,7 @@ python lab4_sources.py webcam      # 웹캠 (q 키로 종료)
 
 <br>
 
-USB 웹캠을 먼저 꽂습니다. Jetson에서 처음이라면 [Docker 설치와 이미지 만들기](unit3_deploy_jetson/README.md#21-준비--docker-설치와-이미지-만들기-jetson마다-처음-한-번)를 먼저 합니다.
+USB 웹캠을 먼저 꽂습니다. Jetson에서 처음이라면 [Docker 설치와 이미지 만들기](unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기)를 먼저 합니다.
 
 ```bash
 cd ~/ai_vision_lab/unit3_deploy_jetson/01_reuse_model
@@ -252,7 +252,7 @@ Jetson에서도 같은 파일과 명령을 씁니다. Miniforge 설치부터 시
 
 켜졌다는 표시는 터미널의 프롬프트 앞부분에 나옵니다. 9장은 `!nvidia-smi` 셀의 출력에서 확인합니다.
 
-- **처음 설치하는 방법** — `yolo11_env` 는 [빠른 시작](#빠른-시작), Docker는 [unit3 README 2.1절](unit3_deploy_jetson/README.md#21-준비--docker-설치와-이미지-만들기-jetson마다-처음-한-번), `face_env` 는 [unit7_8 README 1절](unit7_8_face_recognition/README.md)
+- **처음 설치하는 방법** — `yolo11_env` 는 [빠른 시작](#빠른-시작), Docker는 [10장의 Docker 준비](unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기), `face_env` 는 [14 · 15장의 바로 시작하기](unit7_8_face_recognition/README.md#바로-시작하기)
 - **Jetson에서 8장을 할 때** — 교재 8.3.3절대로 GPU용 `yolo11_env` 를 만듭니다.
 - **Jetson 폴더 위치** — `run_docker.sh` 는 `~/ai_vision_lab` 에서만 동작합니다. 폴더를 홈 폴더에 그대로 둡니다.
 - 장별 환경을 더 자세히 비교한 표는 교재 부록 B에 있습니다.
@@ -271,7 +271,7 @@ Jetson에서도 같은 파일과 명령을 씁니다. Miniforge 설치부터 시
 | 웹캠 창이 닫히지 않음 | 창을 한 번 클릭하고 **영문 입력 상태**에서 `q` 키를 누릅니다 |
 | `.engine` 파일이 열리지 않음 | 만든 장비 · 환경에서만 열립니다. 실행할 곳에서 다시 변환합니다 |
 
-장마다 자주 나오는 오류: [10장 Docker](unit3_deploy_jetson/README.md) · [12 · 13장](unit5_6_pose_lab/README.md#4-잘-안-될-때) · [14 · 15장](unit7_8_face_recognition/README.md#5-자주-만나는-오류)
+장마다 자주 나오는 오류: [8장](unit1_yolo11_basics/README.md#잘-안-될-때) · [9장](unit2_rps_finetuning/README.md#잘-안-될-때) · [10장](unit3_deploy_jetson/README.md#잘-안-될-때) · [11장](unit4_pose_basics/README.md#잘-안-될-때) · [12 · 13장](unit5_6_pose_lab/README.md#잘-안-될-때) · [14 · 15장](unit7_8_face_recognition/README.md#잘-안-될-때)
 
 ---
 
