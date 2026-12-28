@@ -28,7 +28,7 @@
 
 처음이라면 아래 세 단계만 따라 하세요. PC에서 사진 속 물체를 찾는 **8장 첫 실습**입니다.
 
-> **준비물** — Git과 Miniforge. Miniforge 설치는 교재 8.3.2절에 있습니다.
+> **준비물** — Git과 Miniforge. Miniforge 설치는 교재 8.3.2절에 있습니다.<br>
 > 명령은 Windows는 **Miniforge Prompt**, macOS · Linux는 **터미널**에 입력합니다.
 
 **1단계. 코드 내려받기** (홈 폴더에서)
@@ -73,14 +73,14 @@ python lab1_detect.py
 
 > **폴더의 unit 번호 + 7 = 교재의 장 번호** (예: unit1 → 8장, unit5_6 → 12 · 13장)
 
-| 교재 | 폴더 | 배우는 것 | 실행하는 곳 |
+| 교재 | 폴더 | 배우는 것 | 장소 |
 |:---:|---|---|---|
 | **8장** | [`unit1_yolo11_basics`](unit1_yolo11_basics/) | 미리 학습된 YOLO11로 사진 · 웹캠에서 물체 찾기 | PC · Jetson |
 | **9장** | [`unit2_rps_finetuning`](unit2_rps_finetuning/) | 내 데이터로 가위 · 바위 · 보 모델 학습하기 | Colab |
 | **10장** | [`unit3_deploy_jetson`](unit3_deploy_jetson/) | 학습한 모델을 Jetson에서 빠르게 실행하기 (TensorRT) | Jetson |
 | **11장** | [`unit4_pose_basics`](unit4_pose_basics/) | 사람의 관절 17개 찾기, 손을 들었는지 판단하기 | PC |
-| **12 · 13장** | [`unit5_6_pose_lab`](unit5_6_pose_lab/) | 웹캠 실시간 자세 추정, 팔꿈치 각도 · 스쿼트 횟수 | Jetson |
-| **14 · 15장** | [`unit7_8_face_recognition`](unit7_8_face_recognition/) | 얼굴 찾기, 누구인지 알아보기, 출석부 만들기 | PC → Jetson |
+| **12&nbsp;·&nbsp;13장** | [`unit5_6_pose_lab`](unit5_6_pose_lab/) | 웹캠 실시간 자세 추정, 팔꿈치 각도 · 스쿼트 횟수 | Jetson |
+| **14&nbsp;·&nbsp;15장** | [`unit7_8_face_recognition`](unit7_8_face_recognition/) | 얼굴 찾기, 누구인지 알아보기, 출석부 만들기 | PC · Jetson |
 
 폴더 이름을 누르면 그 장의 **파일 목록 · 실행 방법 · 기대 결과**가 나옵니다.
 
@@ -103,23 +103,9 @@ python lab1_detect.py
 
 ## 수업 순서대로 따라 하기
 
-```mermaid
-flowchart LR
-    A["8장<br>물체 찾기"] --> B["9장<br>내 모델 학습"] --> C["10장<br>Jetson에 올리기"]
-    C --> D["11장<br>관절 찾기"] --> E["12 · 13장<br>실시간 동작 분석"]
-    E --> F["14장<br>얼굴 찾기"] --> G["15장<br>누구인지 알아보기"]
-
-    classDef pc fill:#E3F0FF,stroke:#1F4E79,color:#1F2937
-    classDef colab fill:#FFF1DC,stroke:#B26A00,color:#1F2937
-    classDef jetson fill:#E6F4E6,stroke:#2E7D32,color:#1F2937
-    class A,D,F,G pc
-    class B colab
-    class C,E jetson
-```
-
-<div align="center"><sub>파랑 = PC에서 시작 &nbsp;|&nbsp; 주황 = Google Colab &nbsp;|&nbsp; 초록 = Jetson</sub></div>
-
-<br>
+| 1부 · 객체 탐지 | 2부 · 자세 추정 | 3부 · 얼굴 인식 |
+|:---:|:---:|:---:|
+| **8장** 물체 찾기<br>↓<br>**9장** 내 모델 학습<br>↓<br>**10장** Jetson에 올리기 | **11장** 관절 찾기<br>↓<br>**12장** 웹캠 실시간<br>↓<br>**13장** 동작 분석 | **14장** 얼굴 찾기<br>↓<br>**15장** 누구인지 알아보기<br>↓<br>출석부 만들기 |
 
 아래에서 배우는 장을 누르면 실행할 명령이 나옵니다. 경로는 모두 홈 폴더의 `ai_vision_lab` 을 기준으로 합니다.
 
@@ -257,12 +243,14 @@ Jetson에서도 같은 파일과 명령을 씁니다. Miniforge 설치부터 시
 
 장마다 켜야 하는 환경이 다릅니다. **터미널을 새로 열 때마다** 아래 명령으로 환경부터 켭니다.
 
-| 교재 | 장비 | 환경 | 켜는 방법 | 켜졌는지 확인 |
-|:---:|---|---|---|---|
-| **8 · 11장** | PC | conda `yolo11_env` | `conda activate yolo11_env` | 프롬프트 앞에 `(yolo11_env)` |
-| **9장** | Colab | T4 GPU 런타임 | 노트북 열기 | `nvidia-smi` 에 `Tesla T4` |
-| **10 · 12 · 13장** | Jetson | Docker 컨테이너 | `./run_docker.sh` | 프롬프트가 `root@…` |
-| **14 · 15장** | PC · Jetson | conda `face_env` | `conda activate face_env` | 프롬프트 앞에 `(face_env)` |
+| 교재 | 환경 | 켜는 방법 | 켜졌다는 표시 |
+|:---:|---|---|---|
+| **8&nbsp;·&nbsp;11장** | PC<br>conda 가상환경 | `conda activate yolo11_env` | `(yolo11_env)` |
+| **9장** | Google Colab<br>T4 GPU | 노트북 열기 | `Tesla T4` |
+| **10&nbsp;·&nbsp;12&nbsp;·&nbsp;13장** | Jetson<br>Docker 컨테이너 | `./run_docker.sh` | `root@…` |
+| **14&nbsp;·&nbsp;15장** | PC · Jetson<br>conda 가상환경 | `conda activate face_env` | `(face_env)` |
+
+켜졌다는 표시는 터미널의 프롬프트 앞부분에 나옵니다. 9장은 `!nvidia-smi` 셀의 출력에서 확인합니다.
 
 - **처음 설치하는 방법** — `yolo11_env` 는 [빠른 시작](#빠른-시작), Docker는 [unit3 README 2.1절](unit3_deploy_jetson/README.md#21-준비--docker-설치와-이미지-만들기-jetson마다-처음-한-번), `face_env` 는 [unit7_8 README 1절](unit7_8_face_recognition/README.md)
 - **Jetson에서 8장을 할 때** — 교재 8.3.3절대로 GPU용 `yolo11_env` 를 만듭니다.
