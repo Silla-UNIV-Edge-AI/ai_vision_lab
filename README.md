@@ -4,23 +4,90 @@
 
 **「딥러닝과 엣지 AI」 교재 7~14장의 실습 코드와 실습 사진**
 
-객체 탐지 · 자세 추정 · 얼굴 인식을 PC에서 배우고, Jetson Orin Nano에서 실시간으로 실행합니다.
+사진 속 물체 찾기에서 시작해, 웹캠으로 동작을 분석하고 얼굴을 알아보는 엣지 AI까지 만듭니다.
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![Ultralytics](https://img.shields.io/badge/Ultralytics-8.4-111F68)
 ![Jetson](https://img.shields.io/badge/Jetson_Orin_Nano-JetPack_6-76B900?logo=nvidia&logoColor=white)
 ![Use](https://img.shields.io/badge/용도-수업용-lightgrey)
 
-[빠른 시작](#빠른-시작) · [폴더 한눈에 보기](#폴더-한눈에-보기) · [수업 순서](#수업-순서대로-따라-하기) · [실행 환경](#실행-환경) · [잘 안 될 때](#잘-안-될-때)
+[한눈에 보기](#한눈에-보기) · [장별 핵심 내용](#장별-핵심-내용) · [빠른 시작](#빠른-시작) · [실행 환경](#실행-환경) · [장별 실습 명령](#장별-실습-명령) · [잘 안 될 때](#잘-안-될-때)
 
 <br>
 
-| 객체 탐지 (7 ~ 9장) | 자세 추정 (10 ~ 12장) | 얼굴 검출과 인식 (13 · 14장) |
+| 1부 · 객체 탐지<br>7 ~ 9장 | 2부 · 자세 추정<br>10 ~ 12장 | 3부 · 얼굴 검출 및 인식<br>13 · 14장 |
 |:---:|:---:|:---:|
-| <img src="unit4_pose_basics/expected_results/detect.jpg" width="230" alt="버스와 사람에 네모 박스를 그린 객체 탐지 결과"> | <img src="unit4_pose_basics/expected_results/pose.jpg" width="230" alt="사람의 관절 점과 뼈대를 그린 자세 추정 결과"> | <img src="unit7_8_face_recognition/expected_results/face.jpg" width="230" alt="위는 두 얼굴에 네모와 번호를 그린 검출 결과, 아래는 같은 얼굴에 이름을 붙인 인식 결과"> |
-| 무엇이 **어디에** 있는지<br>네모로 표시 | 사람의 **관절 17개**를<br>점과 선으로 표시 | 얼굴을 찾고(위)<br>**누구인지** 알아보기(아래) |
+| <img src="unit3_deploy_jetson/03_thumbs_project/expected_results/thumbs.jpg" width="230" alt="위는 올린 엄지를 Thumbs-up 0.89로, 아래는 내린 엄지를 Thumbs-down 0.84로 찾은 전이학습 모델의 예측 결과"> | <img src="unit4_pose_basics/expected_results/pose.jpg" width="230" alt="사람의 관절 점과 뼈대를 그린 자세 추정 결과"> | <img src="unit7_8_face_recognition/expected_results/face.jpg" width="230" alt="위는 두 얼굴에 네모와 번호를 그린 검출 결과, 아래는 같은 얼굴에 이름을 붙인 인식 결과"> |
+| **무엇이 어디에** 있을까? | **어떤 자세**일까? | **누구**일까? |
+| 내가 학습시킨 모델이<br>엄지 방향을 구분 | 관절 17개를 찾아<br>점과 선으로 표시 | 얼굴을 찾고(위)<br>이름을 표시(아래) |
 
 </div>
+
+---
+
+## 한눈에 보기
+
+**엣지 AI**는 사진과 영상을 인터넷 너머의 서버로 보내지 않고, **카메라가 연결된 장치 안에서 바로** AI를 실행하는 기술입니다. 이 저장소에서는 그 장치로 Jetson Orin Nano를 씁니다.
+
+세 부 모두 진행 순서가 같습니다. **PC나 Colab에서 원리를 익히고 → Jetson에서 웹캠으로 실시간 실행합니다.**
+
+| 이 과정을 마치면 할 수 있는 것 | 교재 |
+|---|:---:|
+| 공개 데이터셋으로 나만의 물체 탐지 모델을 **직접 학습**합니다 | 8 · 9장 |
+| 학습한 모델을 TensorRT로 바꿔 Jetson에서 **더 빠르게 실행**합니다 | 9장 |
+| 관절의 각도를 계산해 **스쿼트 횟수를 자동으로** 셉니다 | 12장 |
+| 웹캠에 비친 사람을 알아보는 **얼굴 인식 출석부**를 만듭니다 | 14장 |
+
+---
+
+## 장별 핵심 내용
+
+> **폴더의 unit 번호 + 6 = 교재의 장 번호** (예: unit1 → 7장, unit5_6 → 11 · 12장)<br>
+> 폴더 이름을 누르면 그 장의 **파일 목록 · 실행 방법 · 기대 결과**가 나옵니다.
+
+### 1부 · 객체 탐지
+
+**물체의 이름(클래스) · 위치(박스) · 확신하는 정도(신뢰도)를 찾습니다.**
+
+| 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
+|:---:|---|---|---|
+| **7&#8288;장** | YOLO는 사진 전체를 한 번에 보고 물체를 찾는다 | 미리 학습된 YOLO11로 사진 · 웹캠에서 물체 찾기 | [`unit1_yolo11_basics`](unit1_yolo11_basics/)<br>PC · Jetson |
+| **8&#8288;장** | **전이학습** – 이미 배운 모델을 내 데이터로 다시 학습시킨다 | 가위 · 바위 · 보 모델 `best.pt` 만들기 | [`unit2_rps_finetuning`](unit2_rps_finetuning/)<br>Colab |
+| **9&#8288;장** | **TensorRT** – 모델을 Jetson의 GPU에 맞게 바꾸면 빨라진다 | 모델 형식별 속도 비교, 엄지 올림 · 내림 프로젝트 | [`unit3_deploy_jetson`](unit3_deploy_jetson/)<br>Jetson · Colab |
+
+### 2부 · 자세 추정
+
+**사람의 관절 17개를 찾고, 그 좌표로 동작을 판단합니다.**
+
+| 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
+|:---:|---|---|---|
+| **10&#8288;장** | 관절마다 번호 · 좌표 · 신뢰도가 나온다 | 관절 좌표를 읽어 손을 들었는지 판단하기 | [`unit4_pose_basics`](unit4_pose_basics/)<br>PC |
+| **11&#8288;장** | 같은 모델을 Jetson의 GPU로 실시간 실행한다 | 웹캠 자세 추정, 사람 수 · FPS 표시 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
+| **12&#8288;장** | 세 점의 좌표로 **관절 각도**를 구한다 | 팔꿈치 각도 재기, 스쿼트 횟수 세기 | [`unit5_6_pose_lab`](unit5_6_pose_lab/)<br>Jetson |
+
+### 3부 · 얼굴 검출 및 인식
+
+**얼굴이 어디에 있는지 찾고(검출), 등록한 사람 가운데 누구인지 알아봅니다(인식).**
+
+| 교재 | 핵심 내용 | 실습으로 하는 것 | 폴더 · 장소 |
+|:---:|---|---|---|
+| **13&#8288;장** | **얼굴 검출** – 얼굴의 위치와 눈 · 코 · 입의 점을 찾는다 | 사람 수 세기, 얼굴만 오려 저장하기 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
+| **14&#8288;장** | **얼굴 임베딩** – 얼굴을 숫자 128개로 바꿔, 서로 가까우면 같은 사람으로 본다 | 이름표 붙이기, 웹캠 얼굴 인식, 출석부 | [`unit7_8_face_recognition`](unit7_8_face_recognition/)<br>PC · Jetson |
+
+<details>
+<summary><b>맨 위 폴더에 있는 파일</b></summary>
+
+<br>
+
+| 파일 | 하는 일 |
+|---|---|
+| `Dockerfile` | Jetson 실습용 Docker 이미지 `ultralytics-jetson:gui` 를 만듭니다 |
+| `setup_container.sh` | 컨테이너를 처음 만들 때 `run_docker.sh` 가 한 번 자동으로 실행합니다 |
+| `CREDITS.md` | 실습 사진의 출처입니다 |
+
+`Dockerfile` 과 `setup_container.sh` 는 8(보충) · 9 · 11 · 12장의 Jetson 실습에서 함께 쓰므로 옮기거나 지우지 않습니다.
+
+</details>
 
 ---
 
@@ -69,45 +136,29 @@ python lab1_detect.py
 
 ---
 
-## 폴더 한눈에 보기
+## 실행 환경
 
-> **폴더의 unit 번호 + 6 = 교재의 장 번호** (예: unit1 → 7장, unit5_6 → 11 · 12장)
+장마다 켜야 하는 환경이 다릅니다. **터미널을 새로 열 때마다** 아래 명령으로 환경부터 켭니다.
 
-| 교재 | 폴더 | 배우는 것 | 장소 |
+| 교재 | 환경 | 켜는 방법 | 켜졌다는 표시 |
 |:---:|---|---|---|
-| **7장** | [`unit1_yolo11_basics`](unit1_yolo11_basics/) | 미리 학습된 YOLO11로 사진 · 웹캠에서 물체 찾기 | PC · Jetson |
-| **8장** | [`unit2_rps_finetuning`](unit2_rps_finetuning/) | 내 데이터로 가위 · 바위 · 보 모델 학습하기 | Colab |
-| **9장** | [`unit3_deploy_jetson`](unit3_deploy_jetson/) | 학습한 모델을 Jetson에서 빠르게 실행하기 (TensorRT) | Jetson |
-| **10장** | [`unit4_pose_basics`](unit4_pose_basics/) | 사람의 관절 17개 찾기, 손을 들었는지 판단하기 | PC |
-| **11&nbsp;·&nbsp;12장** | [`unit5_6_pose_lab`](unit5_6_pose_lab/) | 웹캠 실시간 자세 추정, 팔꿈치 각도 · 스쿼트 횟수 | Jetson |
-| **13&nbsp;·&nbsp;14장** | [`unit7_8_face_recognition`](unit7_8_face_recognition/) | 얼굴 찾기, 누구인지 알아보기, 출석부 만들기 | PC · Jetson |
+| **7&nbsp;·&nbsp;10장** | PC<br>conda 가상환경 | `conda activate yolo11_env` | `(yolo11_env)` |
+| **8장** | Google Colab<br>T4 GPU | 노트북 열기 | `Tesla T4` |
+| **9&nbsp;·&nbsp;11&nbsp;·&nbsp;12장** | Jetson<br>Docker 컨테이너 | `./run_docker.sh` | `root@…` |
+| **13&nbsp;·&nbsp;14장** | PC · Jetson<br>conda 가상환경 | `conda activate face_env` | `(face_env)` |
 
-폴더 이름을 누르면 그 장의 **파일 목록 · 실행 방법 · 기대 결과**가 나옵니다.
+켜졌다는 표시는 터미널의 프롬프트 앞부분에 나옵니다. 8장은 `!nvidia-smi` 셀의 출력에서 확인합니다.
 
-<details>
-<summary><b>맨 위 폴더에 있는 파일</b></summary>
-
-<br>
-
-| 파일 | 하는 일 |
-|---|---|
-| `Dockerfile` | Jetson 실습용 Docker 이미지 `ultralytics-jetson:gui` 를 만듭니다 |
-| `setup_container.sh` | 컨테이너를 처음 만들 때 `run_docker.sh` 가 한 번 자동으로 실행합니다 |
-| `CREDITS.md` | 실습 사진의 출처입니다 |
-
-`Dockerfile` 과 `setup_container.sh` 는 8(보충) · 9 · 11 · 12장의 Jetson 실습에서 함께 쓰므로 옮기거나 지우지 않습니다.
-
-</details>
+- **처음 설치하는 방법** — `yolo11_env` 는 [빠른 시작](#빠른-시작), Docker는 [9장의 Docker 준비](unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기), `face_env` 는 [13 · 14장의 바로 시작하기](unit7_8_face_recognition/README.md#바로-시작하기)
+- **Jetson에서 7장을 할 때** — 교재 7.2.4절대로 GPU용 `yolo11_env` 를 만듭니다.
+- **Jetson 폴더 위치** — `run_docker.sh` 는 `~/ai_vision_lab` 에서만 동작합니다. 폴더를 홈 폴더에 그대로 둡니다.
+- 장별 환경을 더 자세히 비교한 표는 교재 부록 B에 있습니다.
 
 ---
 
-## 수업 순서대로 따라 하기
+## 장별 실습 명령
 
-| 1부 · 객체 탐지 | 2부 · 자세 추정 | 3부 · 얼굴 인식 |
-|:---:|:---:|:---:|
-| **7장** 물체 찾기<br>↓<br>**8장** 내 모델 학습<br>↓<br>**9장** Jetson에 올리기 | **10장** 관절 찾기<br>↓<br>**11장** 웹캠 실시간<br>↓<br>**12장** 동작 분석 | **13장** 얼굴 찾기<br>↓<br>**14장** 누구인지 알아보기<br>↓<br>출석부 만들기 |
-
-아래에서 배우는 장을 누르면 실행할 명령이 나옵니다. 경로는 모두 홈 폴더의 `ai_vision_lab` 을 기준으로 합니다.
+배우는 장을 누르면 실행할 명령이 나옵니다. 경로는 모두 홈 폴더의 `ai_vision_lab` 을 기준으로 합니다.
 
 <details>
 <summary><b>7장 · 미리 학습된 모델로 물체 찾기</b> — PC</summary>
@@ -239,26 +290,6 @@ Jetson에서도 같은 파일과 명령을 씁니다. Miniforge 설치부터 시
 
 ---
 
-## 실행 환경
-
-장마다 켜야 하는 환경이 다릅니다. **터미널을 새로 열 때마다** 아래 명령으로 환경부터 켭니다.
-
-| 교재 | 환경 | 켜는 방법 | 켜졌다는 표시 |
-|:---:|---|---|---|
-| **7&nbsp;·&nbsp;10장** | PC<br>conda 가상환경 | `conda activate yolo11_env` | `(yolo11_env)` |
-| **8장** | Google Colab<br>T4 GPU | 노트북 열기 | `Tesla T4` |
-| **9&nbsp;·&nbsp;11&nbsp;·&nbsp;12장** | Jetson<br>Docker 컨테이너 | `./run_docker.sh` | `root@…` |
-| **13&nbsp;·&nbsp;14장** | PC · Jetson<br>conda 가상환경 | `conda activate face_env` | `(face_env)` |
-
-켜졌다는 표시는 터미널의 프롬프트 앞부분에 나옵니다. 8장은 `!nvidia-smi` 셀의 출력에서 확인합니다.
-
-- **처음 설치하는 방법** — `yolo11_env` 는 [빠른 시작](#빠른-시작), Docker는 [9장의 Docker 준비](unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기), `face_env` 는 [13 · 14장의 바로 시작하기](unit7_8_face_recognition/README.md#바로-시작하기)
-- **Jetson에서 7장을 할 때** — 교재 7.2.4절대로 GPU용 `yolo11_env` 를 만듭니다.
-- **Jetson 폴더 위치** — `run_docker.sh` 는 `~/ai_vision_lab` 에서만 동작합니다. 폴더를 홈 폴더에 그대로 둡니다.
-- 장별 환경을 더 자세히 비교한 표는 교재 부록 B에 있습니다.
-
----
-
 ## 잘 안 될 때
 
 | 증상 | 해결 방법 |
@@ -278,7 +309,7 @@ Jetson에서도 같은 파일과 명령을 씁니다. Miniforge 설치부터 시
 ## 알아 두면 좋은 점
 
 - **파일 맨 위 설명** — 실습 파일은 대부분 맨 위에 준비물 · 실행 방법 · 기대 결과가 적혀 있습니다. 장 · 절 번호는 모두 교재의 번호입니다.
-- **실습 번호** — 자세 추정(10 ~ 12장)은 실습 1 ~ 7, 얼굴 인식(13 · 14장)은 실습 0 ~ 7로 따로 셉니다.
+- **실습 번호** — 자세 추정(10 ~ 12장)은 실습 1 ~ 7, 얼굴 검출 및 인식(13 · 14장)은 실습 0 ~ 7로 따로 셉니다.
 - **모델 파일** — `yolo11n.pt` 는 unit1 폴더에, 학습을 마친 예시 모델 `best.pt` 는 unit2 · unit3 폴더에 들어 있습니다. `yolo11n-pose.pt` 처럼 폴더에 없는 모델은 처음 실행할 때 자동으로 내려받습니다(인터넷 필요).
 - **데이터셋** — 8 · 9장의 학습 사진은 용량이 커서 넣지 않았습니다. 노트북이 Roboflow에서 직접 받습니다.
 - **결과 숫자** — 신뢰도와 속도는 버전 · 장비에 따라 조금씩 다릅니다. 다시 실행하면 결과 폴더가 `predict-2` , `predict-3` 으로 늘어납니다.
