@@ -12,8 +12,12 @@ runs/
 # 자동으로 내려받는 사전 학습 모델 (직접 학습한 best.pt 는 커밋함)
 yolo11n.pt
 yolo11n-pose.pt
+yolo11n-cls.pt
+yolo11n-obb.pt
+yolo11n-seg.pt
 
-# 실습을 실행하면 생기는 결과 그림 (expected_results/ 의 그림은 커밋함)
+# 실습을 실행하면 생기는 결과 그림/영상 (expected_results/ 의 그림은 커밋함)
+/unit1_yolo11_basics/output.mp4
 /unit4_pose_basics/detect.jpg
 /unit4_pose_basics/numbers.jpg
 /unit4_pose_basics/pose.jpg
@@ -50,3 +54,6 @@ desktop.ini
 # 결과물 임시 파일
 *_result.jpg
 *_result.png
+
+# 얼굴 인식 실습 산출물 (lab3_crop_faces.py 등이 생성)
+unit7_8_face_recognition/faces/
