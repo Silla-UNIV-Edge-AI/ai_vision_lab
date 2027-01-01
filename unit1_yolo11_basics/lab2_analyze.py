@@ -11,7 +11,8 @@ from collections import Counter
 from ultralytics import YOLO
 
 model = YOLO('yolo11n.pt')
-results = model(source='test_image_dir/*.jpg', verbose=False)   # 저장 · 로그 없이 예측
+# 결과 사진 저장, 로그 없이 예측
+results = model(source='test_image_dir/*.jpg', save=True, verbose=False)
 
 # ① 사진마다 찾은 물체 세기
 for r in results:
