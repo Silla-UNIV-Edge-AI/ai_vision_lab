@@ -1,8 +1,8 @@
 """
 [실습 7] TensorRT로 속도 높이기 (Jetson 전용)
-교재: 13장 13.4
+교재: 12장 12.4
 
-▶ 준비 : Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감) – 교재 12.1.2
+▶ 준비 : Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감) – 교재 11.1.2
 ▶ 실행 : python3 lab7_tensorrt.py
 ▶ 결과 : yolo11n-pose.engine 생성 후 웹캠 실행 (q 키로 종료)
 """

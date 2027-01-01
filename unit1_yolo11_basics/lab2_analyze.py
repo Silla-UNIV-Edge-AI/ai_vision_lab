@@ -1,17 +1,18 @@
 """
-[STEP 4] 탐지 결과를 코드로 읽기 – 이름별 개수 · 박스 좌표 · 신뢰도
-교재: 8장 8.3.4 STEP 4
+[7.3.4] 탐지 결과를 코드로 읽기 – 이름별 개수 · 박스 좌표 · 신뢰도
+교재: 7장 7.3.4
 
 ▶ 준비 : 같은 폴더에 test_image_dir(실습 사진 4장)가 있어야 함
 ▶ 실행 : python lab2_analyze.py
-▶ 결과 : 사진별 {이름: 개수}와 test1.jpg의 박스 정보 출력
+▶ 결과 : 사진별 {이름: 개수}와 test1.jpg의 박스 정보 출력, 결과 사진 4장은 runs/detect의 새 폴더에 저장
 """
 import os
 from collections import Counter
 from ultralytics import YOLO
 
 model = YOLO('yolo11n.pt')
-results = model(source='test_image_dir/*.jpg', verbose=False)   # 저장 · 로그 없이 예측
+# 결과 사진 저장, 로그 없이 예측
+results = model(source='test_image_dir/*.jpg', save=True, verbose=False)
 
 # ① 사진마다 찾은 물체 세기
 for r in results:

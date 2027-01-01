@@ -1,12 +1,12 @@
-# 10장 · 학습한 모델을 Jetson에서 실행하기
+# 9장 · 학습한 모델을 Jetson에서 실행하기
 
-← 이전: [9장](../unit2_rps_finetuning/) | [처음 화면](../README.md) | 다음: [11장](../unit4_pose_basics/) →
+← 이전: [8장](../unit2_rps_finetuning/) | [처음 화면](../README.md) | 다음: [10장](../unit4_pose_basics/) →
 
-9장에서 만든 `best.pt` 를 Jetson Orin Nano로 옮기고, TensorRT로 변환해 빠르게 실행합니다.
+8장에서 만든 `best.pt` 를 Jetson Orin Nano로 옮기고, TensorRT로 변환해 빠르게 실행합니다.
 
 | 교재 | 실행하는 곳 | 환경 | 준비물 |
 |:---:|---|---|---|
-| 10.1 ~ 10.5절 | Jetson Orin Nano (10.5절 학습은 Colab) | Docker 컨테이너 | USB 웹캠 · 모니터 · 인터넷 |
+| 9.1 ~ 9.5절 | Jetson Orin Nano (9.5절 학습은 Colab) | Docker 컨테이너 | USB 웹캠 · 모니터 · 인터넷 |
 
 [Docker 준비](#docker-설치와-이미지-만들기) · [실습하기](#실습하기) · [파일](#파일) · [엄지 프로젝트](#03_thumbs_project--엄지-올림--내림-프로젝트) · [컨테이너 사용법](#컨테이너-사용법) · [잘 안 될 때](#잘-안-될-때)
 
@@ -58,11 +58,11 @@ JetPack · 모니터 · 웹캠 · 성능 모드는 교재 **부록 A**(수업 �
 
 규칙은 하나입니다. **`./run_docker.sh` 로 컨테이너에 들어가 명령을 실행하고, `exit` 로 나옵니다.** USB 웹캠은 먼저 꽂아 둡니다.
 
-**1. 저장한 모델 다시 쓰기** (10.1 · 10.2절)
+**1. 저장한 모델 다시 쓰기** (9.1 · 9.2절)
 
 ```bash
 cd ~/ai_vision_lab/unit3_deploy_jetson/01_reuse_model
-cp ~/Downloads/best.pt .                 # 9장에서 받은 모델 (없으면 건너뛰기 – 예시 best.pt 가 있음)
+cp ~/Downloads/best.pt .                 # 8장에서 받은 모델 (없으면 건너뛰기 – 예시 best.pt 가 있음)
 chmod +x ../*/run_docker.sh              # 실행 권한 주기 (처음 한 번)
 ./run_docker.sh                          # 들어가기 → 프롬프트가 root@… 로 바뀜
 
@@ -72,7 +72,7 @@ python3 reuse_model_webcam.py            # 웹캠 (q 키로 종료)
 exit
 ```
 
-**2. TensorRT로 변환하고 속도 비교하기** (10.3 · 10.4절)
+**2. TensorRT로 변환하고 속도 비교하기** (9.3 · 9.4절)
 
 ```bash
 cd ~/ai_vision_lab/unit3_deploy_jetson/02_jetson_export
@@ -86,7 +86,7 @@ python3 speed_compare.py                                         # 세 형식의
 exit
 ```
 
-**3. 엄지 올림 · 내림 프로젝트** (10.5절) → [아래에서 자세히](#03_thumbs_project--엄지-올림--내림-프로젝트)
+**3. 엄지 올림 · 내림 프로젝트** (9.5절) → [아래에서 자세히](#03_thumbs_project--엄지-올림--내림-프로젝트)
 
 ---
 
@@ -96,35 +96,35 @@ exit
 
 | 파일 | 하는 일 | 교재 |
 |---|---|---|
-| `reuse_model_image.py` | 사진 1장 예측 | 10.1.2 |
-| `prepare_my_hand.py` | 손 사진 3장을 한 창에 나란히 예측 | 10.1.3 |
-| `reuse_model_webcam.py` | 웹캠 실시간 예측 | 10.1.4 |
-| `colab_cli_commands.txt` | 학습 · 검증 · 추론을 명령 한 줄로 (Colab용) | 10.2 |
+| `reuse_model_image.py` | 사진 1장 예측 | 9.1.2 |
+| `prepare_my_hand.py` | 손 사진 3장을 한 창에 나란히 예측 | 9.1.3 |
+| `reuse_model_webcam.py` | 웹캠 실시간 예측 | 9.1.4 |
+| `colab_cli_commands.txt` | 학습 · 검증 · 추론을 명령 한 줄로 (Colab용) | 9.2 |
 
 **`02_jetson_export`** — 변환과 속도 비교
 
 | 파일 | 하는 일 | 교재 |
 |---|---|---|
-| `jetson_export_and_run.sh` | 성능 모드 → 변환 → 실행 → 속도 비교 명령 모음 (한 줄씩 복사) | 10.3 · 10.4 ③ |
-| `speed_compare.py` | `.pt` · `.onnx` · `.engine` 의 속도를 재서 표로 보기 | 10.4 ③ |
-| `timing_template.py` | 전처리 · 추론 · 후처리 시간을 나누어 재는 틀 | 10.4 ④ |
+| `jetson_export_and_run.sh` | 성능 모드 → 변환 → 실행 → 속도 비교 명령 모음 (한 줄씩 복사) | 9.3 · 9.4 ③ |
+| `speed_compare.py` | `.pt` · `.onnx` · `.engine` 의 속도를 재서 표로 보기 | 9.4 ③ |
+| `timing_template.py` | 전처리 · 추론 · 후처리 시간을 나누어 재는 틀 | 9.4 ④ |
 
 **`03_thumbs_project`** — 응용 프로젝트
 
 | 파일 | 하는 일 | 교재 |
 |---|---|---|
-| `Thumbs_finetuning_step_by_step.ipynb` | 엄지 모델 학습 노트북 (Colab) | 10.5.2 ~ 10.5.4 |
-| `predict.py` | 사진 · 웹캠 예측 | 10.5.5 |
-| `run_examples.sh` | STEP 9 · 10의 명령 모음 (한 줄씩 복사) | 10.5.5 |
-| `download_dataset.py` · `train.ipynb` · `requirements.txt` | (선택) Jetson에서 직접 학습할 때 | 10.5.5 |
+| `Thumbs_finetuning_step_by_step.ipynb` | 엄지 모델 학습 노트북 (Colab) | 9.5.2 ~ 9.5.4 |
+| `predict.py` | 사진 · 웹캠 예측 | 9.5.5 |
+| `run_examples.sh` | STEP 9 · 10의 명령 모음 (한 줄씩 복사) | 9.5.5 |
+| `download_dataset.py` · `train.ipynb` · `requirements.txt` | (선택) Jetson에서 직접 학습할 때 | 9.5.5 |
 
-`run_docker.sh` 는 폴더마다 같은 파일이 들어 있습니다(교재 10.1.1절). 9장 보충 · 12 · 13장의 것과도 같습니다.
+`run_docker.sh` 는 폴더마다 같은 파일이 들어 있습니다(교재 9.1.1절). 8장 보충 · 11 · 12장의 것과도 같습니다.
 
 ---
 
 ## 03_thumbs_project – 엄지 올림 · 내림 프로젝트
 
-9장과 같은 방법으로 학습하고, Jetson에서 예측합니다.
+8장과 같은 방법으로 학습하고, Jetson에서 예측합니다.
 
 | 단계 | 하는 곳 | 하는 일 |
 |:---:|---|---|
@@ -216,4 +216,4 @@ python3 predict.py --webcam
 
 ---
 
-← 이전: [9장](../unit2_rps_finetuning/) | [처음 화면](../README.md) | 다음: [11장 · 사람의 관절 찾기](../unit4_pose_basics/) →
+← 이전: [8장](../unit2_rps_finetuning/) | [처음 화면](../README.md) | 다음: [10장 · 사람의 관절 찾기](../unit4_pose_basics/) →

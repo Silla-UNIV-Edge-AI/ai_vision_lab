@@ -1,6 +1,6 @@
 """
 [실습 7] pose 모델의 속도(.pt · .engine)를 재서 표로 보기
-교재: 13장 13.4 (10.4 ③의 speed_compare.py 에서 모델 이름 · task · imgsz · show_boxes 를 바꾼 코드)
+교재: 12장 12.4 (9.4 ③의 speed_compare.py 에서 모델 이름 · task · imgsz · show_boxes 를 바꾼 코드)
 
 ▶ 준비 : lab7_tensorrt.py 를 먼저 실행해 yolo11n-pose.engine 을 만들어 둠
 ▶ 실행 : python3 speed_compare.py   (컨테이너 안)

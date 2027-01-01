@@ -1,11 +1,11 @@
 #!/bin/bash
-# [10.4 ③] Jetson Orin Nano에서 제 성능을 내는 실행 순서
+# [9.4 ③] Jetson Orin Nano에서 제 성능을 내는 실행 순서
 # ※ 한꺼번에 실행하는 스크립트가 아닙니다. 이 폴더(02_jetson_export)의 터미널에 한 줄씩 복사해서 실행하세요.
 #   ([호스트] = Jetson 터미널에서, [컨테이너] = ./run_docker.sh 로 들어간 컨테이너 안에서)
 echo "한 줄씩 복사해서 실행하세요: cat $0"
 exit 0
 
-# 0) [호스트] 10.4절 실습 폴더로 이동하고 10.1절의 모델 가져오기
+# 0) [호스트] 9.4절 실습 폴더로 이동하고 9.1절의 모델 가져오기
 cd ~/ai_vision_lab/unit3_deploy_jetson/02_jetson_export
 cp ../01_reuse_model/best.pt .
 
@@ -29,7 +29,7 @@ yolo predict model=best.pt     source=0 imgsz=416 show=True
 yolo predict model=best.onnx   source=0 imgsz=416 show=True
 yolo predict model=best.engine source=0 imgsz=416 show=True
 
-# 5) [컨테이너] 세 형식의 속도를 재서 표로 보기 (웹캠 창이 함께 뜸) → 교재 10.4 ③의 출력 결과와 비교
+# 5) [컨테이너] 세 형식의 속도를 재서 표로 보기 (웹캠 창이 함께 뜸) → 교재 9.4 ③의 출력 결과와 비교
 python3 speed_compare.py
 exit                       # 나오기 → Jetson 터미널로 돌아옴
 

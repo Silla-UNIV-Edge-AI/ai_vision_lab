@@ -1,6 +1,6 @@
 """
-[8.4.1] 예측 옵션 바꿔 보기 – classes · conf · imgsz (결과 사진을 화면으로 확인)
-교재: 8장 8.4.1
+[7.5.1] 예측 옵션 바꿔 보기 – classes · conf · imgsz (결과 사진을 화면으로 확인)
+교재: 7장 7.5.1
 
 ▶ 준비 : 같은 폴더에 test_image_dir(실습 사진 4장)가 있어야 함
 ▶ 실행 : python lab3_options_img.py

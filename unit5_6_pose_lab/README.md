@@ -1,12 +1,12 @@
-# 12 · 13장 · 웹캠으로 동작 분석하기 (Jetson)
+# 11 · 12장 · 웹캠으로 동작 분석하기 (Jetson)
 
-← 이전: [11장](../unit4_pose_basics/) | [처음 화면](../README.md) | 다음: [14 · 15장](../unit7_8_face_recognition/) →
+← 이전: [10장](../unit4_pose_basics/) | [처음 화면](../README.md) | 다음: [13 · 14장](../unit7_8_face_recognition/) →
 
-11장의 관절 찾기를 Jetson의 GPU로 실시간 실행하고, 관절 각도로 스쿼트 횟수를 셉니다.
+10장의 관절 찾기를 Jetson의 GPU로 실시간 실행하고, 관절 각도로 스쿼트 횟수를 셉니다.
 
 | 교재 | 실행하는 곳 | 환경 | 준비물 |
 |:---:|---|---|---|
-| 12.1 ~ 13.5절 | Jetson Orin Nano (JetPack 6) | 10장과 같은 Docker 컨테이너 | USB 웹캠 · 모니터 · 인터넷 |
+| 11.1 ~ 12.5절 | Jetson Orin Nano (JetPack 6) | 9장과 같은 Docker 컨테이너 | USB 웹캠 · 모니터 · 인터넷 |
 
 [바로 시작하기](#바로-시작하기) · [실습 파일](#실습-파일) · [실습별 확인할 것](#실습별-확인할-것) · [잘 안 될 때](#잘-안-될-때)
 
@@ -14,7 +14,7 @@
 
 ## 바로 시작하기
 
-10장을 하지 않았다면 [Docker 설치와 이미지 만들기](../unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기)를 먼저 합니다.
+9장을 하지 않았다면 [Docker 설치와 이미지 만들기](../unit3_deploy_jetson/README.md#docker-설치와-이미지-만들기)를 먼저 합니다.
 
 **1. 준비 확인하기** (처음 한 번, Jetson 터미널)
 
@@ -36,13 +36,13 @@ sudo nvpmodel -m 2 && sudo jetson_clocks    # 성능 모드 켜기 – 속도를
 **3. 실습하기** (컨테이너 안)
 
 ```bash
-# 12장
+# 11장
 python3 jetson_check.py            # GPU 확인 · 추론 시간
 python3 jetson_check_cv.py         # 결과를 창으로 보기
 python3 lab3_webcam.py             # 실습 3
 python3 lab3b_realtime_info.py     # 실습 3-B
 
-# 13장
+# 12장
 python3 angle.py                   # 실습 4
 python3 lab5_arm_angle.py          # 실습 5
 python3 lab6_squat.py              # 실습 6
@@ -59,18 +59,18 @@ exit                               # 나오기
 
 | 실습 | 파일 | 하는 일 | 끝내기 | 교재 |
 |:---:|---|---|:---:|:---:|
-| **첫 실행** | `jetson_check.py` | GPU 확인, 같은 사진을 5번 추론하며 시간 재기 → `result_jetson.jpg` | 저절로 | 12.2.1 |
-| **첫 실행** | `jetson_check_cv.py` | 같은 확인을 하고 결과를 창으로 보기 | 아무 키 | 12.2.2 |
-| **3** | `lab3_webcam.py` | 웹캠 실시간 자세 추정 | `q` | 12.3 |
-| **3-B** | `lab3b_realtime_info.py` | 사람 수 · 추론 시간 · FPS · 코 좌표 표시 | `q` | 12.4 |
-| **4** | `angle.py` | 세 점으로 각도를 구하는 함수 `get_angle(a, b, c)` | 저절로 | 13.1 |
-| **5** | `lab5_arm_angle.py` | 오른쪽 팔꿈치 각도 (6 · 8 · 10번) | `q` | 13.2 |
-| **6** | `lab6_squat.py` | 오른쪽 무릎 각도(12 · 14 · 16번)로 스쿼트 횟수 세기 | `q` | 13.3 |
-| **7** | `lab7_tensorrt.py` | TensorRT 엔진으로 변환한 뒤 웹캠 실행 | `q` | 13.4 |
-| **7** | `speed_compare.py` | `.pt` 와 `.engine` 의 속도 비교 | `.engine` 창에서 `q` | 13.4 |
+| **첫 실행** | `jetson_check.py` | GPU 확인, 같은 사진을 5번 추론하며 시간 재기 → `result_jetson.jpg` | 저절로 | 11.2.1 |
+| **첫 실행** | `jetson_check_cv.py` | 같은 확인을 하고 결과를 창으로 보기 | 아무 키 | 11.2.2 |
+| **3** | `lab3_webcam.py` | 웹캠 실시간 자세 추정 | `q` | 11.3 |
+| **3-B** | `lab3b_realtime_info.py` | 사람 수 · 추론 시간 · FPS · 코 좌표 표시 | `q` | 11.4 |
+| **4** | `angle.py` | 세 점으로 각도를 구하는 함수 `get_angle(a, b, c)` | 저절로 | 12.1 |
+| **5** | `lab5_arm_angle.py` | 오른쪽 팔꿈치 각도 (6 · 8 · 10번) | `q` | 12.2 |
+| **6** | `lab6_squat.py` | 오른쪽 무릎 각도(12 · 14 · 16번)로 스쿼트 횟수 세기 | `q` | 12.3 |
+| **7** | `lab7_tensorrt.py` | TensorRT 엔진으로 변환한 뒤 웹캠 실행 | `q` | 12.4 |
+| **7** | `speed_compare.py` | `.pt` 와 `.engine` 의 속도 비교 | `.engine` 창에서 `q` | 12.4 |
 
 - `lab5` 와 `lab6` 은 `angle.py` 를 불러 쓰므로 **같은 폴더**에 있어야 합니다.
-- 관절의 왼쪽 · 오른쪽은 화면이 아니라 **사람 기준**입니다. 번호는 교재 11.3절에 있습니다.
+- 관절의 왼쪽 · 오른쪽은 화면이 아니라 **사람 기준**입니다. 번호는 교재 10.3절에 있습니다.
 - 결과 화면에는 박스 없이 **관절 점과 뼈대만** 나옵니다. 박스도 보려면 코드의 `boxes=False` 를 지웁니다.
 
 ---
@@ -80,7 +80,7 @@ exit                               # 나오기
 **첫 실행 · `jetson_check.py`**
 - `GPU 사용 가능: True` 와 GPU 이름(Orin)이 나옵니다.
 - `찾은 사람 수: 4 명` 이면 PC와 같은 결과입니다.
-- 1 ~ 2회차에는 준비 시간이 섞일 수 있습니다. **3 ~ 5회차**의 평균으로 11장 PC와 비교합니다.
+- 1 ~ 2회차에는 준비 시간이 섞일 수 있습니다. **3 ~ 5회차**의 평균으로 10장 PC와 비교합니다.
 
 **실습 3 · 5 · 6 · 7**
 - 화면 왼쪽 위에 FPS가, 창 제목에 모델 이름이 나옵니다. 이 FPS는 전처리 + 추론 + 후처리 시간으로 계산한 값입니다.
@@ -159,4 +159,4 @@ docker rm -f ai_vision     # 컨테이너 지우기
 
 ---
 
-← 이전: [11장](../unit4_pose_basics/) | [처음 화면](../README.md) | 다음: [14 · 15장 · 얼굴을 찾고 알아보기](../unit7_8_face_recognition/) →
+← 이전: [10장](../unit4_pose_basics/) | [처음 화면](../README.md) | 다음: [13 · 14장 · 얼굴을 찾고 알아보기](../unit7_8_face_recognition/) →

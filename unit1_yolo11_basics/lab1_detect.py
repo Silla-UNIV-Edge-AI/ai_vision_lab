@@ -1,5 +1,5 @@
 """
-사전 학습 모델(yolo11n.pt)로 사진 4장을 한 번에 탐지하고 결과 사진을 저장하는 예제 (교재 8.3.4 STEP 2)
+사전 학습 모델(yolo11n.pt)로 사진 4장을 한 번에 탐지하고 결과 사진을 저장하는 예제 (교재 7.3.2)
 
 ▶ 준비 : 같은 폴더에 test_image_dir(실습 사진 4장) 또는 test_image_dir.zip이 있어야 함
 ▶ 실행 : python lab1_detect.py
