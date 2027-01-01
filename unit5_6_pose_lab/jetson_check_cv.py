@@ -1,8 +1,8 @@
 """
-[12.2.2] Jetson 첫 실행 – GPU 확인과 추론 시간 재기 (결과를 화면 창으로 보기)
-교재: 12장 12.2.2
+[11.2.2] Jetson 첫 실행 – GPU 확인과 추론 시간 재기 (결과를 화면 창으로 보기)
+교재: 11장 11.2.2
 
-▶ 준비 : Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감) – 교재 12.1.2, bus.jpg
+▶ 준비 : Docker 컨테이너 안에서 실행 (./run_docker.sh 로 들어감) – 교재 11.1.2, bus.jpg
 ▶ 실행 : python3 jetson_check_cv.py
 ▶ 결과 : GPU 사용 여부 · 회차별 추론 시간 출력, 결과 창 (창을 클릭하고 아무 키나 누르면 종료)
 """
@@ -23,7 +23,7 @@ for i in range(5):
     print(f"{i + 1}회차 추론 시간: {result.speed['inference']:.1f} ms")
     times.append(sum(result.speed.values()))          # 전처리 + 모델 추론 + 후처리
 
-# 3) 결과를 화면에 보여 주기 – 11장 PC 결과(사람 4명)와 같은지 확인
+# 3) 결과를 화면에 보여 주기 – 10장 PC 결과(사람 4명)와 같은지 확인
 print("찾은 사람 수:", len(result.boxes), "명")
 cv2.imshow("Jetson Pose", result.plot(boxes=False))   # 관절 점 + 뼈대만 (박스 없음)
 fps = 3000 / sum(times[2:])                           # 3~5회차 평균 (1~2회차는 준비 시간이 들어가 뺌)

@@ -1,12 +1,12 @@
-# 11장 · 사람의 관절 찾기 (PC 기초 실습)
+# 10장 · 사람의 관절 찾기 (PC 기초 실습)
 
-← 이전: [10장](../unit3_deploy_jetson/) | [처음 화면](../README.md) | 다음: [12 · 13장](../unit5_6_pose_lab/) →
+← 이전: [9장](../unit3_deploy_jetson/) | [처음 화면](../README.md) | 다음: [11 · 12장](../unit5_6_pose_lab/) →
 
 사진 속 사람의 관절 17개를 찾고, 좌표를 읽어 손을 들었는지 판단합니다.
 
 | 교재 | 실행하는 곳 | 환경 | 준비물 |
 |:---:|---|---|---|
-| 11.8절 | PC | 8장에서 만든 conda `yolo11_env` | 모니터 · 인터넷 (모델을 처음 받을 때) |
+| 10.8절 | PC | 7장에서 만든 conda `yolo11_env` | 모니터 · 인터넷 (모델을 처음 받을 때) |
 
 [바로 시작하기](#바로-시작하기) · [실습 파일](#실습-파일) · [기대 결과](#기대-결과) · [잘 안 될 때](#잘-안-될-때)
 
@@ -14,7 +14,7 @@
 
 ## 바로 시작하기
 
-새로 설치할 것은 없습니다. 환경이 없다면 [8장의 바로 시작하기](../unit1_yolo11_basics/README.md#바로-시작하기)를 먼저 합니다.
+새로 설치할 것은 없습니다. 환경이 없다면 [7장의 바로 시작하기](../unit1_yolo11_basics/README.md#바로-시작하기)를 먼저 합니다.
 
 ```bash
 conda activate yolo11_env            # 프롬프트 앞에 (yolo11_env) 표시
@@ -38,12 +38,12 @@ python lab2b_pose_logic_cv.py        # 실습 2-B CV
 
 | 실습 | 파일 | 하는 일 | 결과 | 교재 |
 |:---:|---|---|---|:---:|
-| **1** | `lab1_first_pose.py` | 물체 탐지와 관절 찾기 비교 | `detect.jpg` · `pose.jpg` | 11.8.2 |
-| **1-CV** | `lab1_first_pose_cv.py` | 결과를 파일 대신 창으로 보기 | 창 | 11.8.3 |
-| **2** | `lab2_keypoints.py` | 관절 17개의 번호 · 좌표 · 신뢰도 읽기 | `numbers.jpg` | 11.8.4 |
-| **2-CV** | `lab2_keypoints_cv.py` | 모든 사람의 점과 뼈대를 직접 그리기 | 창 | 11.8.5 |
-| **2-B** | `lab2b_pose_logic.py` | 좌표로 오른손을 들었는지 판단 | 터미널 출력 | 11.8.6 |
-| **2-B CV** | `lab2b_pose_logic_cv.py` | 판단 결과를 사진 위에 그리기 | 창 | 11.8.7 |
+| **1** | `lab1_first_pose.py` | 물체 탐지와 관절 찾기 비교 | `detect.jpg` · `pose.jpg` | 10.8.2 |
+| **1-CV** | `lab1_first_pose_cv.py` | 결과를 파일 대신 창으로 보기 | 창 | 10.8.3 |
+| **2** | `lab2_keypoints.py` | 관절 17개의 번호 · 좌표 · 신뢰도 읽기 | `numbers.jpg` | 10.8.4 |
+| **2-CV** | `lab2_keypoints_cv.py` | 모든 사람의 점과 뼈대를 직접 그리기 | 창 | 10.8.5 |
+| **2-B** | `lab2b_pose_logic.py` | 좌표로 오른손을 들었는지 판단 | 터미널 출력 | 10.8.6 |
+| **2-B CV** | `lab2b_pose_logic_cv.py` | 판단 결과를 사진 위에 그리기 | 창 | 10.8.7 |
 
 ### 바꿔 본 결과
 
@@ -51,8 +51,8 @@ python lab2b_pose_logic_cv.py        # 실습 2-B CV
 
 | 파일 | 바뀐 점 | 교재 |
 |---|---|:---:|
-| `lab2_keypoints_cv_modify.py` | 몸통에 X자 선(5-12, 6-11)을 자홍색으로 추가 | 11.8.5 |
-| `lab2b_pose_logic_cv_modify.py` | 가운데 사람의 양손을 판단 (UP 초록 · DOWN 빨강) | 11.8.7 |
+| `lab2_keypoints_cv_modify.py` | 몸통에 X자 선(5-12, 6-11)을 자홍색으로 추가 | 10.8.5 |
+| `lab2b_pose_logic_cv_modify.py` | 가운데 사람의 양손을 판단 (UP 초록 · DOWN 빨강) | 10.8.7 |
 
 ---
 
@@ -94,4 +94,4 @@ python lab2b_pose_logic_cv.py        # 실습 2-B CV
 
 ---
 
-← 이전: [10장](../unit3_deploy_jetson/) | [처음 화면](../README.md) | 다음: [12 · 13장 · 웹캠으로 동작 분석하기](../unit5_6_pose_lab/) →
+← 이전: [9장](../unit3_deploy_jetson/) | [처음 화면](../README.md) | 다음: [11 · 12장 · 웹캠으로 동작 분석하기](../unit5_6_pose_lab/) →

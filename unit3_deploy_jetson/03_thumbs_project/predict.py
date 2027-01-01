@@ -1,10 +1,10 @@
 """
-[10.5 STEP 9 · 10] Thumbs-up / Thumbs-down 예측 – 사진 또는 USB 웹캠
-교재: 10장 10.5.5
+[9.5 STEP 9 · 10] Thumbs-up / Thumbs-down 예측 – 사진 또는 USB 웹캠
+교재: 9장 9.5.5
 
 ▶ 준비 : Colab에서 학습한 best.pt 를 이 폴더에 복사 → best.engine 으로 변환
          (모델은 best.engine → best.onnx → best.pt 순으로 있는 것을 자동 선택)
-▶ 실행 : (Docker 컨테이너 안에서는 python3 predict.py … – 교재 10.5.5)
+▶ 실행 : (Docker 컨테이너 안에서는 python3 predict.py … – 교재 9.5.5)
     python predict.py 사진.jpg                    # 결과 → 사진과 같은 폴더에 사진_result.jpg
     python predict.py 사진.jpg --show             # 결과 창으로 보기
     python predict.py --webcam                    # USB 웹캠 실시간 (q 종료, FPS 표시)
@@ -40,7 +40,7 @@ candidates = [args.model] if args.model else [
     "best.pt", f"{weights}/best.pt"]
 model_path = next((m for m in candidates if os.path.exists(m)), None)
 if model_path is None:
-    raise SystemExit("모델 파일이 없습니다. Colab에서 받은 best_thumbs.pt 를 이 폴더에 best.pt 로 복사하세요 (교재 10.5.5 STEP 9).")
+    raise SystemExit("모델 파일이 없습니다. Colab에서 받은 best_thumbs.pt 를 이 폴더에 best.pt 로 복사하세요 (교재 9.5.5 STEP 9).")
 print("모델:", model_path)
 model = YOLO(model_path, task="detect")
 

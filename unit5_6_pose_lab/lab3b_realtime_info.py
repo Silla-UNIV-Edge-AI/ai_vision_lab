@@ -1,6 +1,6 @@
 """
 [실습 3-B] 실시간 정보 표시 – 사람 수 · 추론 시간 · FPS
-교재: 12장 12.4
+교재: 11장 11.4
 
 ▶ 준비 : Docker 컨테이너 안에서 실행, USB 웹캠 (/dev/video0)
 ▶ 실행 : python3 lab3b_realtime_info.py
@@ -11,7 +11,7 @@ import time
 import cv2
 from ultralytics import YOLO
 
-name = "yolo11n-pose.pt"            # 13장 실습 7 뒤에는 "yolo11n-pose.engine"으로 바꿔 비교
+name = "yolo11n-pose.pt"            # 12장 실습 7 뒤에는 "yolo11n-pose.engine"으로 바꿔 비교
 engine = "TensorRT" if name.endswith(".engine") else "PyTorch"
 model = YOLO(name)
 cap = cv2.VideoCapture(0)
@@ -35,7 +35,7 @@ while True:
     cv2.putText(image, info, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 5)        # 검은 테두리
     cv2.putText(image, info, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 100, 255), 2)    # 주홍 글자 (BGR)
 
-    # 5) 첫 번째 사람의 코(0번)가 잘 보이면 좌표 표시 – 11장 실습 2의 숫자를 실시간으로
+    # 5) 첫 번째 사람의 코(0번)가 잘 보이면 좌표 표시 – 10장 실습 2의 숫자를 실시간으로
     if people > 0 and result.keypoints.conf[0][0] > 0.5:
         x, y = result.keypoints.xy[0][0].tolist()
         label, pos = f"nose ({x:.0f}, {y:.0f})", (int(x) + 10, int(y) - 25)

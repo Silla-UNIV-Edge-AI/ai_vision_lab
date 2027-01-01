@@ -1,12 +1,12 @@
-# 8장 · 객체 탐지와 YOLO 첫걸음
+# 7장 · 객체 탐지와 YOLO11 첫걸음
 
-[처음 화면](../README.md) | 다음: [9장](../unit2_rps_finetuning/) →
+[처음 화면](../README.md) | 다음: [8장](../unit2_rps_finetuning/) →
 
 미리 학습된 YOLO11 모델로 사진과 웹캠에서 물체를 찾습니다. 모델을 새로 학습하지 않습니다.
 
 | 교재 | 실행하는 곳 | 환경 | 준비물 |
 |:---:|---|---|---|
-| 8.3 · 8.4절 | PC (Jetson도 가능) | conda `yolo11_env` | 웹캠 (마지막 실습에만) |
+| 7.2 · 7.3 · 7.5절 | PC (Jetson도 가능) | conda `yolo11_env` | 웹캠 (마지막 실습에만) |
 
 [바로 시작하기](#바로-시작하기) · [실습 파일](#실습-파일) · [기대 결과](#기대-결과) · [잘 안 될 때](#잘-안-될-때)
 
@@ -23,7 +23,7 @@ pip install ultralytics
 ```
 
 > [!WARNING]
-> **Jetson에서는 위 설치 명령을 쓰지 마세요.** GPU를 쓰지 못하는 PyTorch가 설치됩니다. 교재 **8.3.3절**의 순서로 설치합니다.
+> **Jetson에서는 위 설치 명령을 쓰지 마세요.** GPU를 쓰지 못하는 PyTorch가 설치됩니다. 교재 **7.2.4절**의 순서로 설치합니다.
 
 **2. 실습하기** (터미널을 새로 열 때마다 여기부터)
 
@@ -46,10 +46,10 @@ python lab4_sources.py webcam          # 웹캠 (결과 창에서 q 키로 종�
 
 | 파일 | 하는 일 | 교재 |
 |---|---|---|
-| `lab1_detect.py` | 사진 4장을 한 번에 예측하고, 박스를 그린 사진을 저장 | 8.3.4 STEP 2 · 3 |
-| `lab2_analyze.py` | 사진마다 물체 개수를 세고, 박스의 신뢰도 · 좌표 꺼내기 | 8.3.4 STEP 4 |
-| `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션에 따른 박스 수 비교 | 8.4.1 |
-| `lab4_sources.py` 🖥️ | 인터넷 사진 / `webcam` 을 붙이면 웹캠 실시간 탐지 | 8.4.2 |
+| `lab1_detect.py` | 사진 4장을 한 번에 예측하고, 박스를 그린 사진을 저장 | 7.3.2 |
+| `lab2_analyze.py` | 사진마다 물체 개수를 세고, 박스의 신뢰도 · 좌표 꺼내기 | 7.3.4 |
+| `lab3_options.py` | `classes` · `conf` · `imgsz` 옵션에 따른 박스 수 비교 | 7.5.1 |
+| `lab4_sources.py` 🖥️ | 인터넷 사진 / `webcam` 을 붙이면 웹캠 실시간 탐지 | 7.5.2 |
 
 ### 더 해 보기
 
@@ -58,7 +58,7 @@ python lab4_sources.py webcam          # 웹캠 (결과 창에서 q 키로 종�
 | `lab1_detect_simple.py` 🖥️ | 사진 한 장만 예측하고 결과를 창으로 보기 |
 | `lab3_options_img.py` 🖥️ | `lab3` 의 결과 사진을 창으로 하나씩 보기 (터미널에서 Enter → 다음 사진, Windows에서는 실행 안 됨) |
 | `yolo11_pretrained_full.py` | `lab1` 과 `lab2` 를 한 파일로 합친 버전 |
-| `terminal_commands.sh` | 설치 · 실행 · CLI 명령 모음 (한 줄씩 복사해서 사용, 교재 8.4.3 · 8.4.4) |
+| `terminal_commands.sh` | 설치 · 실행 · CLI 명령 모음 (한 줄씩 복사해서 사용, 교재 7.5.3 · 7.5.4) |
 
 🖥️ 결과를 창으로 보여 주므로 **모니터가 연결된 컴퓨터**에서 실행합니다.
 
@@ -111,4 +111,4 @@ laptop     0.96  (148, 19) - (548, 336)
 
 ---
 
-[처음 화면](../README.md) | 다음: [9장 · 내 데이터로 YOLO 학습하기](../unit2_rps_finetuning/) →
+[처음 화면](../README.md) | 다음: [8장 · 내 데이터로 YOLO 학습하기](../unit2_rps_finetuning/) →

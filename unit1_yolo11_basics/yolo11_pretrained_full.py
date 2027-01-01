@@ -1,6 +1,6 @@
 """
-[8장 전체 실습 코드] 8.3 STEP 2~4를 한 파일로 합친 버전
-교재: 8장 8.3.4 STEP 2~4 (단계별 설명은 8.3.4, 교재에는 전체 코드를 따로 싣지 않음)
+[7장 첫 실습 전체 코드] lab1_detect.py(7.3.2)와 lab2_analyze.py(7.3.4)를 한 파일로 합친 버전
+교재: 7장 7.3.2 · 7.3.4 (교재에는 전체 코드를 따로 싣지 않음)
 
 ▶ 준비 : pip install ultralytics, test_image_dir.zip을 같은 폴더에 두기
 ▶ 실행 : python yolo11_pretrained_full.py

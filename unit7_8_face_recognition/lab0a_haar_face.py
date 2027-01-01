@@ -1,6 +1,6 @@
 """
 [실습 0-A] 사진 속 얼굴 찾기 – Haar Cascade
-교재: 14장 14.3.4
+교재: 13장 13.3.4
 
 ▶ 준비 : img/haar/single.jpg  (한 사람 사진 – 오바마 공식 사진)
 ▶ 실행 : python lab0a_haar_face.py

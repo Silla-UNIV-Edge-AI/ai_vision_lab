@@ -1,5 +1,5 @@
 """
-[10.4 ③] 세 형식(.pt · .onnx · .engine)의 속도를 재서 표로 보기
+[9.4 ③] 세 형식(.pt · .onnx · .engine)의 속도를 재서 표로 보기
 
 ▶ 실행 : python3 speed_compare.py   (컨테이너 안, best.* 세 파일이 있는 폴더에서)
 """
