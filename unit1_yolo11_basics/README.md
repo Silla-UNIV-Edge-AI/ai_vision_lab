@@ -78,6 +78,7 @@ python lab4_sources.py webcam          # 웹캠 (결과 창에서 q 키로 종�
 **`lab2_analyze.py`**
 
 ```text
+Results saved to runs/detect/predict-2
 test1.jpg {'laptop': 1, 'mouse': 1, 'keyboard': 1, 'cell phone': 1}
 test2.jpg {'giraffe': 1, 'zebra': 4}
 test3.jpg {'sandwich': 2, 'dining table': 1, 'cup': 2, 'bowl': 1}
